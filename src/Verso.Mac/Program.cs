@@ -11,7 +11,13 @@ public sealed class App : Application
     public static int Main(string[] args)
     {
         var builder = AppBuilder.Configure<App>().UseSkia();
-        if (OperatingSystem.IsMacOS()) builder.UseAvaloniaNative();
+        if (OperatingSystem.IsMacOS())
+        {
+            builder.UseAvaloniaNative();
+            if (System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture == System.Runtime.InteropServices.Architecture.X64
+                || args.Contains("--software-rendering"))
+                builder.With(new AvaloniaNativePlatformOptions { RenderingMode = [AvaloniaNativeRenderingMode.Software] });
+        }
         else builder.UseWin32();
         return builder.StartWithClassicDesktopLifetime(args);
     }
