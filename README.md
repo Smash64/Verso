@@ -59,6 +59,16 @@ AI 编写会从原文和已有译文中提取需要统一的名称、术语和�
 | 词汇 | 细分类、候选管理、批量操作 | 名称、术语、短语、单条编辑、全部应用 |
 | 偏好设置 | 主题、界面语言、数据位置、托盘 | 简体中文、固定主题和工作区 |
 
+## 预览版实测
+
+| 安装包 | 验证记录 | 界面 |
+| --- | --- | --- |
+| Apple 芯片 | [交叉构建与架构核验](https://github.com/Smash64/Verso/actions/runs/49335846742/job/151817317307) · [按 SHA-256 核对 DMG 并在 Apple 芯片启动](https://github.com/Smash64/Verso/actions/runs/49338331682/job/151838746161) | [工作台](docs/images/mac-arm64.png) |
+| Intel Mac | [挂载 DMG 并启动客户端](https://github.com/Smash64/Verso/actions/runs/49332144041/job/151803957494) | [工作台](docs/images/mac-workbench.png) |
+| Windows x64 | [核心验证与两种 ZIP 构建](https://github.com/Smash64/Verso/actions/runs/49332144041/job/151803958640) | [书库](docs/images/library.png) · [词汇表](docs/images/glossary.png) |
+
+部分合并构建中，Apple 芯片任务因运行环境容量不足被取消。上表链接到各自完成的任务。两个 Mac 版本均从只读挂载的磁盘映像启动，导入测试书、保存译文、重新打开数据库、导出双语 EPUB 并重新导入。未使用个人账户发起付费翻译。
+
 ## 从源码构建
 
 安装 .NET 10 SDK 后，在仓库根目录运行。macOS 打包脚本按当前 CPU 架构构建。
