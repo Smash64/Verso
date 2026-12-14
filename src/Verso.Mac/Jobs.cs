@@ -84,11 +84,14 @@ sealed partial class Workspace
     {
         save?.Invoke();
         if(string.IsNullOrWhiteSpace(config.Model)){ShowTab(4);Say("请先选择翻译模型");return;}
-        var b=book!;
-        if(jobs.Any(j=>j.BookId==b.Id&&j.Target==lang&&j.Kind==kind&&j.Chapter==index&&j.Paragraph==paragraph&&j.State is "等待中" or "进行中"))
+        Enqueue(new(book!.Id,book.Title,lang,kind,index,paragraph,config));
+    }
+    void Enqueue(Job task)
+    {
+        if(jobs.Any(j=>j.BookId==task.BookId&&j.Target==task.Target&&j.Kind==task.Kind&&j.Chapter==task.Chapter&&j.Paragraph==task.Paragraph&&j.State is "等待中" or "进行中"))
         {Say("该任务已加入队列");return;}
-        jobs.Add(new(b.Id,b.Title,lang,kind,index,paragraph,config));
-        Persist();Say("已加入队列 · "+b.Title);Pump();
+        jobs.Add(task);
+        Persist();Say("已加入队列 · "+task.Title);Pump();
     }
     Control Tasks()
     {
@@ -126,7 +129,11 @@ sealed partial class Workspace
                 catch(Exception ex){job.State="中断";job.Detail=ex.Message;}
                 finally{cancel.Dispose();cancel=null;running=null;}
                 Persist();Say($"{job.Title} · {job.State} · {job.Detail}");
-                if(tab==3 || (book?.Id==job.BookId&&lang==job.Target&&tab==1&&save==null))ShowTab(tab);
+                if(tab==3 || (book?.Id==job.BookId&&lang==job.Target&&tab==1&&save==null))
+                {
+                    if(tab==1&&chapter==job.Chapter)anchor=job.Paragraph;
+                    ShowTab(tab);
+                }
             }
         });
     }
@@ -152,6 +159,22 @@ sealed partial class Workspace
                 PreferredNames=s.Terms.Where(x=>x.Active&&x.Category=="名称").ToDictionary(x=>x.Source,x=>x.Target)
             };
             var data=store.ReadEdition(b.Id,target);
+            if(job.Kind=="书签")
+            {
+                var titles=Titles(b,target);
+                var pending=b.Bookmarks.Where(m=>EpubService.SavedBookmarkTitle(b,m,data,titles)==null)
+                    .Select(m=>new TranslationUnit(m.Id,m.Title)).ToArray();
+                if(pending.Length==0){Progress(job,"所有书签均已翻译");return;}
+                await TranslationEngine.RunAsync(pending,options,TranslationOperation.Translate,Call,
+                    x=>Progress(job,$"书签 · {x.Completed}/{x.Total}"),token,c=>{
+                        if(c is {IsComplete:true,FormatValid:true,Issue:null} && !string.IsNullOrWhiteSpace(c.Text))
+                        {
+                            titles[c.Id]=c.Text.Trim();
+                            store.SaveSetting(BookmarkKey(b,target),titles);
+                        }
+                    });
+                return;
+            }
             var notes=store.FocusNotes(b.Id,target);
             var map=b.Chapters.Where((_,i)=>job.Chapter<0||job.Chapter==i).SelectMany(c=>c.Paragraphs)
                 .Where(p=>(job.Paragraph==null?!data.ContainsKey(p.Id):job.Paragraph==p.Id)&&notes.GetValueOrDefault(p.Id)?.Candidate==null).ToDictionary(p=>p.Id);
@@ -170,7 +193,8 @@ sealed partial class Workspace
                     previous=p;
                 }
             }
-            if(units.Count>0)await TranslationEngine.RunAsync(units,options,TranslationOperation.Translate,Call,
+            var operation=job.Paragraph!=null&&data.ContainsKey(job.Paragraph)?TranslationOperation.Alternatives:TranslationOperation.Translate;
+            if(units.Count>0)await TranslationEngine.RunAsync(units,options,operation,Call,
                 progress:x=>Progress(job,$"翻译 · {x.Completed}/{x.Total}"),cancellationToken:token,onCandidate:c=>{
                     var expected=LocalStore.FocusVersion(data.GetValueOrDefault(c.Id),notes.GetValueOrDefault(c.Id)??new());
                     store.FocusResults(b.Id,target,[new(map[c.Id],c,null,expected,Model:job.Service.Model)]);
