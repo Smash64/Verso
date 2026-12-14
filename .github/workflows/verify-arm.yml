@@ -1,0 +1,53 @@
+name: Test cross-built DMG on Apple Silicon
+on:
+  workflow_dispatch:
+    inputs:
+      build:
+        description: Main workflow run ID
+        required: true
+      sha256:
+        description: Expected digest of the exact disk image
+        required: true
+permissions:
+  actions: read
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/download-artifact@v6
+        with:
+          name: Cross-built-arm64
+          path: artifacts
+          run-id: ${{ inputs.build }}
+          github-token: ${{ github.token }}
+      - name: Check disk image and run the packaged application
+        env:
+          DIGEST: ${{ inputs.sha256 }}
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          dmg=(artifacts/*-arm64.dmg)
+          test "${#dmg[@]}" -eq 1
+          test "$(shasum -a 256 "$dmg" | cut -d ' ' -f1)" = "$DIGEST"
+          hdiutil verify "$dmg"
+          dotnet run --project tests/Verso.OfflineChecks -c Release
+          dotnet run --no-build --project tests/Verso.OfflineChecks -c Release -- --test-keychain
+          dotnet run --no-build --project tests/Verso.OfflineChecks -c Release -- --fixture "$RUNNER_TEMP/book.epub"
+          mount="$RUNNER_TEMP/volume"
+          hdiutil attach -readonly -nobrowse -mountpoint "$mount" "$dmg"
+          trap 'sleep 3; hdiutil detach "$mount" || (sleep 8; hdiutil detach "$mount")' EXIT
+          codesign --verify --strict --deep "$mount/Verso.app"
+          "$mount/Verso.app/Contents/MacOS/Verso.Mac" --smoke-test "$RUNNER_TEMP/book.epub" "$PWD/arm64.png"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Apple-Silicon-screen
+          path: arm64.png
+          if-no-files-found: error
