@@ -15,7 +15,10 @@ bin="$app/Contents/MacOS"
 resources="$app/Contents/Resources"
 icons="$temp/Verso.iconset"
 mkdir -p "$bin" "$resources" "$icons"
-dotnet publish src/Verso.Mac -c Release --self-contained true -r "osx-$cpu" -p:DebugType=None -o "$bin"
+dotnet publish src/Verso.Mac -c Release --self-contained true -r "osx-$cpu" -p:DebugType=None -p:PublishSingleFile=true -o "$bin"
+for file in "$bin"/*.txt; do
+  if [[ -f "$file" ]]; then mv "$file" "$resources/"; fi
+done
 for size in 16 32 128 256 512; do
   for scale in 1 2; do
     suffix=""

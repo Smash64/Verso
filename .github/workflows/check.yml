@@ -14,8 +14,8 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 10.0.x
       - run: dotnet run --project tests/Verso.OfflineChecks -c Release
@@ -25,7 +25,7 @@ jobs:
         run: bash Publish-Mac.sh
       - if: runner.os == 'Windows'
         run: ./Publish-Windows.ps1
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: Verso-${{ matrix.runner }}
           if-no-files-found: error
