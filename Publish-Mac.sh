@@ -6,6 +6,8 @@ case "$(uname -m)" in
   x86_64) cpu=x64 ;;
   *) exit 2 ;;
 esac
+host_cpu=$cpu
+if [[ "${1:-}" == "--cross-arm64" ]]; then cpu=arm64; fi
 version=0.2.6
 out="$PWD/artifacts"
 mkdir -p "$out"
@@ -64,7 +66,17 @@ detach_volume() {
 }
 trap detach_volume EXIT
 codesign --verify --strict --deep "$mount/Verso.app"
-"$mount/Verso.app/Contents/MacOS/Verso.Mac" --smoke-test "$temp/test.epub" "$out/Verso-macOS-$cpu.png"
-test -s "$out/Verso-macOS-$cpu.png"
+exe="$mount/Verso.app/Contents/MacOS/Verso.Mac"
+if [[ "$cpu" == "arm64" ]]; then
+  for binary in "$exe" "$mount/Verso.app/Contents/MacOS/"*.dylib; do
+    lipo -verify_arch arm64 "$binary"
+  done
+fi
+if [[ "$host_cpu" == "$cpu" ]]; then
+  "$exe" --smoke-test "$temp/test.epub" "$out/Verso-macOS-$cpu.png"
+  test -s "$out/Verso-macOS-$cpu.png"
+else
+  echo "::notice::Cross-built disk image verified. Native UI test still required."
+fi
 trap - EXIT
 detach_volume

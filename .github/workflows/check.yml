@@ -1,5 +1,6 @@
 name: Core and EPUB
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths-ignore: ['docs/**', '**.md']
@@ -34,3 +35,10 @@ jobs:
             artifacts/*.dmg
             artifacts/*.png
             artifacts/*.zip
+      - if: matrix.runner == 'macos-15-intel'
+        run: bash Publish-Mac.sh --cross-arm64
+      - if: matrix.runner == 'macos-15-intel'
+        uses: actions/upload-artifact@v6
+        with:
+          name: Cross-built-arm64
+          path: artifacts/*-arm64.dmg
