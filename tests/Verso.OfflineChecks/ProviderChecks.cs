@@ -132,6 +132,8 @@ internal static class ProviderChecks
         using var reader = new StringReader(init + "\n" + run + "\n");
         Equal(await AntigravityProvider.ReadTurnAsync(reader, workspace, model, true, default), new ProviderReply("translation", 20, 8, 1));
         using var unsafeTools = new StringReader(init.Replace("[]", "[\"run_command\"]") + "\n" + run);
+        using var wrongDirectory = new StringReader(init.Replace("verso-antigravity-synthetic", "verso-other") + "\n" + run);
+        await ThrowsAsync<InvalidOperationException>(() => AntigravityProvider.ReadTurnAsync(wrongDirectory, workspace, model, true, default));
         await ThrowsAsync<InvalidOperationException>(() => AntigravityProvider.ReadTurnAsync(unsafeTools, workspace, model, true, default));
         using var fakeResult = new StringReader(run);
         await ThrowsAsync<InvalidOperationException>(() => AntigravityProvider.ReadTurnAsync(fakeResult, workspace, model, true, default));

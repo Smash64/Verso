@@ -19,5 +19,7 @@ jobs:
         with:
           dotnet-version: 10.0.x
       - run: dotnet run --project tests/Verso.OfflineChecks -c Release
+      - if: runner.os == 'macOS'
+        run: dotnet run --no-build --project tests/Verso.OfflineChecks -c Release -- --test-keychain
       - if: runner.os == 'Windows'
         run: dotnet build src/Verso.App -c Release

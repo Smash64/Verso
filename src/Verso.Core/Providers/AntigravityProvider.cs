@@ -211,8 +211,10 @@ public sealed partial class AntigravityProvider(string executable, string isolat
         var tools = ProviderHttp.Property(init, "tools");
         return ProviderHttp.String(init, "agent") == AgentName && ProviderHttp.String(init, "model") == model &&
                ProviderHttp.String(init, "permission_mode") is "request-review" or "strict" &&
-               string.Equals(ProviderHttp.String(init, "cwd")?.Replace('/', '\\').TrimEnd('\\'),
-                   Path.GetFullPath(workspace).TrimEnd('\\'), StringComparison.OrdinalIgnoreCase) &&
+               ProviderHttp.String(init, "cwd") is { } cwd && Path.IsPathFullyQualified(cwd) &&
+               string.Equals(Path.TrimEndingDirectorySeparator(Path.GetFullPath(cwd)),
+                   Path.TrimEndingDirectorySeparator(Path.GetFullPath(workspace)),
+                   OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal) &&
                tools.ValueKind == JsonValueKind.Array && tools.EnumerateArray().All(tool =>
                    tool.ValueKind == JsonValueKind.String && tool.GetString() == "send_message");
     }
