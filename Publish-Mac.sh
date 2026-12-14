@@ -54,7 +54,17 @@ hdiutil verify "$dmg"
 dotnet run -c Release --project tests/Verso.OfflineChecks -- --fixture "$temp/test.epub"
 mount="$temp/volume"
 hdiutil attach -readonly -nobrowse -mountpoint "$mount" "$dmg"
-trap 'hdiutil detach "$mount"' EXIT
+detach_volume() {
+  # Spotlight and the window server can briefly hold the app after exit.
+  for delay in 1 2 4 8 12; do
+    sleep "$delay"
+    if hdiutil detach "$mount"; then return 0; fi
+  done
+  return 1
+}
+trap detach_volume EXIT
 codesign --verify --strict --deep "$mount/Verso.app"
 "$mount/Verso.app/Contents/MacOS/Verso.Mac" --smoke-test "$temp/test.epub" "$out/Verso-macOS-$cpu.png"
 test -s "$out/Verso-macOS-$cpu.png"
+trap - EXIT
+detach_volume
