@@ -69,7 +69,7 @@ codesign --verify --strict --deep "$mount/Verso.app"
 exe="$mount/Verso.app/Contents/MacOS/Verso.Mac"
 if [[ "$cpu" == "arm64" ]]; then
   for binary in "$exe" "$mount/Verso.app/Contents/MacOS/"*.dylib; do
-    lipo -verify_arch arm64 "$binary"
+    lipo "$binary" -verify_arch arm64
   done
 fi
 if [[ "$host_cpu" == "$cpu" ]]; then
