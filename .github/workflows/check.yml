@@ -12,7 +12,7 @@ jobs:
       matrix:
         runner: [macos-15, macos-15-intel, windows-latest]
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -21,5 +21,15 @@ jobs:
       - run: dotnet run --project tests/Verso.OfflineChecks -c Release
       - if: runner.os == 'macOS'
         run: dotnet run --no-build --project tests/Verso.OfflineChecks -c Release -- --test-keychain
+      - if: runner.os == 'macOS'
+        run: bash Publish-Mac.sh
       - if: runner.os == 'Windows'
-        run: dotnet build src/Verso.App -c Release
+        run: ./Publish-Windows.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Verso-${{ matrix.runner }}
+          if-no-files-found: error
+          path: |
+            artifacts/*.dmg
+            artifacts/*.png
+            artifacts/*.zip
