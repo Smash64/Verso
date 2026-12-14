@@ -1,0 +1,593 @@
+Verso · 译书工作台	Verso · Book Translation Studio
+展开选项	Show options
+书库	Library
+工作台	Workbench
+任务	Tasks
+词汇表	Glossary
+设置	Settings
+界面语言	Interface language
+多选	Select multiple
+退出多选	Done selecting
+导入一本或多本 EPUB	Import one or more EPUB books
+导入 EPUB	Import EPUB
+按翻译状态筛选	Filter by translation status
+搜索书名或作者	Search by title or author
+书库书籍	Library books
+导入 EPUB 开始翻译	Import an EPUB to start translating
+没有符合当前筛选的图书	No books match the current filters
+打开对照工作台	Open workbench
+编写／编辑词汇表	Create or edit glossary
+在文件资源管理器中显示	Show in File Explorer
+导出 EPUB…	Export EPUB…
+目标语言	Target language
+筛选	Filter
+全部段落	All paragraphs
+待处理	Needs attention
+未翻译	Untranslated
+与原文相同	Matches original
+已审校	Reviewed
+保留原文	Keep original
+翻译所选章节	Translate selected chapters
+书签与目录	Bookmarks and contents
+字号	Font size
+全选	Select all
+章节	Chapters
+章节列表	Chapters
+段落	Paragraphs
+原文	Original
+译文	Translation
+保存译文	Save translation
+暂停当前任务	Pause current job
+继续所选任务或批次	Resume selected job or batch
+翻译任务记录	Translation jobs
+先从书库打开一本书	Open a book from the library
+词汇表目标语言	Glossary target language
+语体	Register
+目标语体	Target register
+虚构名称	Fictional names
+虚构名称命名策略	Fictional naming strategy
+翻译及审校时使用此词汇表	Use this glossary for translation and revision
+添加条目	Add entry
+编辑所选条目	Edit selected entry
+移除所选条目	Remove selected entry
+搜索词汇	Search glossary
+词汇表条目	Glossary entries
+文风说明	Style notes
+主题颜色	Color theme
+AI 服务与模型	AI services and models
+使用 AI 翻译或生成词汇表时，仅向你选定的服务发送需要处理的正文与素材。	Verso sends the necessary text and materials to your selected service when you translate or generate a glossary with AI.
+AI 服务	AI service
+通过默认浏览器登录。Verso 使用账户邮箱区分授权，将身份与令牌加密存放在此 Windows 用户下。可退出登录或在 ChatGPT 管理授权。	Sign in using your default browser. Verso distinguishes accounts by email and encrypts credentials under your Windows user. Sign out here or manage access in ChatGPT.
+添加账户	Add account
+退出登录	Sign out
+管理 ChatGPT 用量	Manage ChatGPT usage
+ChatGPT 账户	ChatGPT account
+兼容 API 地址（含版本路径）	Compatible API address (including version path)
+API 基础地址	API base URL
+API 密钥	API key
+保存密钥	Save key
+移除密钥	Remove key
+Google Antigravity 官方 CLI（agy.exe）路径	Official Google Antigravity CLI (agy.exe) path
+浏览…	Browse…
+Antigravity 可执行文件路径	Antigravity executable path
+在官方 CLI 完成登录。Verso 检查本机 CLI 所支持的权限隔离。	Sign in with the official CLI. Verso checks whether your installed CLI supports restricted permissions.
+模型	Model
+刷新模型	Refresh models
+离开设置时自动保存服务与模型。	Your service and model are saved when you leave Settings.
+查看本地数据目录	Open local data folder
+简体中文	Chinese (Simplified)
+繁體中文	Chinese (Traditional)
+英语	English
+法语	French
+德语	German
+意大利语	Italian
+西班牙语	Spanish
+葡萄牙语	Portuguese
+日语	Japanese
+韩语	Korean
+俄语	Russian
+阿拉伯语	Arabic
+其他语种	Other languages
+其他语种（{0}）	Other language ({0})
+未标注	Unspecified
+未标注语种	Unspecified language
+自动	Automatic
+偏正式	Formal
+偏亲近	Familiar
+保留原名	Keep names as written
+音译	Transliterate
+按含义翻译	Translate by meaning
+全部	All
+名称	Names
+术语	Terms
+短语	Phrases
+淡紫	Lavender
+墨绿	Forest green
+灰调	Gray
+旧韵	Sepia
+草木	Sage
+浅粉	Blush
+天青	Sky blue
+日光	Daylight
+暖黄	Warm yellow
+冰灰	Ice gray
+黑白	Black and white
+落霞	Sunset
+，当前主题	, current theme
+打开 Verso	Open Verso
+退出 Verso	Quit Verso
+关闭 Verso	Quit Verso
+无法打开本地工作区	Could not open the local workspace
+取消	Cancel
+关闭弹窗	Close dialog
+关闭	Close
+保存	Save
+继续	Continue
+开始	Start
+删除	Delete
+删除所选任务	Delete selected jobs
+删除所选书籍	Delete selected books
+删除书籍	Delete books
+删除任务	Delete jobs
+已选 {0} 本	{0} books selected
+已选 {0} 项	{0} selected
+从 Verso 书库删除所选 {0} 本书及其本地译文、词汇表和任务。原始 EPUB 和导出文件将保留。\n\n{1}	Remove {0} selected books and their local translations, glossaries and jobs from the Verso library. Original EPUBs and exported files will be kept.\n\n{1}
+已删除 {0} 本书。{1} 份工作区副本因占用或路径异常而保留。	Removed {0} books. {1} workspace copies were kept because their paths were invalid or in use.
+已删除 {0} 本书。	Removed {0} books.
+删除所选 {0} 项任务及其待采用候选。书籍和已保存的译文将保留。\n\n{1}	Delete {0} selected jobs and their pending suggestions. Books and saved translations will be kept.\n\n{1}
+已删除 {0} 项任务。	Deleted {0} jobs.
+批次 {0} · 第 {1}/{2} 本	Batch {0} · Book {1}/{2}
+请在书库选择要翻译的书。	Select books to translate in the library.
+未保存的修改	Unsaved edits
+结束当前请求。已保存的结果可在下次打开时继续。	Stop the current request. You can resume from the latest saved results.
+待翻译	Awaiting translation
+进行中	In progress
+待核对	Needs review
+已完成	Complete
+完成	Complete
+等待	Queued
+已暂停	Paused
+待重试	Needs retry
+已翻译	Translated
+有待保存的修改	Unsaved changes
+译文已保存	Translation saved
+{0} 次请求	{0} requests
+连接超时。已保存收到并通过检查的译文。	The connection timed out. Completed, validated translations are saved.
+网络连接中断。已保存收到并通过检查的译文。	The network connection was interrupted. Completed, validated translations are saved.
+API 额度或速率已达上限，请查看服务控制台后继续。	The API quota or rate limit was reached. Check the service dashboard before resuming.
+ChatGPT 额度或速率已达上限，请查看 ChatGPT 使用量后继续。	The ChatGPT quota or rate limit was reached. Check ChatGPT usage before resuming.
+Verso 的 ChatGPT 用量已达上限，请在 ChatGPT 设置中查看应用用量后继续。	Verso reached its ChatGPT usage limit. Check app usage in ChatGPT settings before resuming.
+机器翻译	Machine translation
+润色版本	Revised translation
+采用的候选	Accepted suggestion
+导入的双语译文	Imported bilingual translation
+编辑版本	Edited translation
+{0} 段	{0} paragraphs
+{0}/{1} 段	{0}/{1} paragraphs
+yyyy 年 MM 月	MMMM yyyy
+账户用量	Account usage
+部分已翻译	Partially translated
+ChatGPT · 登录账户	ChatGPT · Account
+Google Antigravity · 官方 CLI	Google Antigravity · Official CLI
+其他 OpenAI 兼容 API	Other OpenAI-compatible API
+使用当前 ChatGPT 账户授予的模型与用量。	Use models and usage authorized by the current ChatGPT account.
+请选用支持隔离权限的官方 agy.exe。	Select an official agy.exe version with permission isolation.
+密钥随服务地址保存在此 Windows 用户下。	API keys are stored for the service address under this Windows user.
+此地址已有保存的密钥。	This service address has a saved key.
+无法读取此地址的密钥。	Could not read the key for this service address.
+密钥已保存。请点「刷新模型」验证连接。	Key saved. Refresh models to verify the connection.
+此地址的密钥已移除。	The key for this service address was removed.
+正在等待浏览器授权。可在任务页暂停。	Waiting for browser authorization. You can pause it on the Tasks page.
+授权已取消或超时。	Authorization canceled or timed out.
+正在读取可用模型…	Loading available models…
+当前服务未返回可选模型。	The service returned no available models.
+{0} 个可用模型。	Available models: {0}.
+ChatGPT 已连接 · {0}	ChatGPT connected · {0}
+ChatGPT 计划 · {0}	ChatGPT plan · {0}
+已连接 ChatGPT	Connected to ChatGPT
+此应用中符合条件的 AI 请求将计入你的 ChatGPT 计划。你可以在「管理 ChatGPT 用量」查看和管理。	Eligible model requests in Verso use your ChatGPT plan. See Manage ChatGPT usage for details.
+使用 ChatGPT 登录后可启用在线翻译和审校。离线阅读与编辑可直接使用。	Sign in with ChatGPT to translate and review online. Reading and editing work offline.
+ChatGPT 已登录。请授权套餐用量，以启用翻译与审校。	You are signed in to ChatGPT. Authorize plan usage to translate and review.
+ChatGPT 会话已过期，请重新登录。	Your ChatGPT session expired. Sign in again.
+ChatGPT 会话将在下一次请求时刷新。	The ChatGPT session will refresh on the next request.
+无法读取本地 ChatGPT 连接。	Could not read the local ChatGPT connection.
+请提供 HTTPS API 基础地址，或 HTTP 本机地址。地址应包含服务所需的版本路径。	Enter an HTTPS API base URL or a local HTTP address. Include the version path required by the service.
+请先填写 API 密钥。	Enter an API key first.
+已切换 ChatGPT 账户。请刷新该账户的模型。	ChatGPT account changed. Refresh models for this account.
+已退出当前 ChatGPT 账户	Signed out of the current ChatGPT account
+刷新已取消	Refresh canceled
+输入	Input
+输出	Output
+导出 EPUB	Export EPUB
+仅译文	Translation only
+双语对照	Bilingual parallel text
+主文（每段先显示）	Main text (first in each pair)
+原文 · {0}	Original · {0}
+译文 · {0}	Translation · {0}
+主文 · {0}	Main text · {0}
+对照文 · {0}	Comparison · {0}
+段落顺序预览	Paragraph order preview
+原文段落	Original paragraph
+译文段落	Translated paragraph
+选择保存位置	Choose save location
+正在构建 EPUB…	Building EPUB…
+EPUB 已导出到 {0}	Exported EPUB to {0}
+导入结果	Import results
+EPUB 书籍 (*.epub)	EPUB books (*.epub)
+正在导入 EPUB · {0}/{1}	Importing EPUB · {0}/{1}
+翻译	Translate
+沿用批次	Use batch settings
+逐本调整	Per-book settings
+确认翻译批次	Confirm translation batch
+开始批次	Start batch
+翻译批次已完成	Translation batch complete
+翻译批次已暂停	Translation batch paused
+当前没有运行中的任务。	No jobs are running.
+正在停止请求…	Stopping request…
+已有请求进行中，可到任务页暂停。	A request is already running. You can pause it on the Tasks page.
+已有请求进行中。可到任务页暂停。	A request is already running. You can pause it on the Tasks page.
+所选任务已经完成。	The selected job is already complete.
+所选任务的译文均已保存。	Translations for the selected job are already saved.
+请切回创建此任务的 ChatGPT 账户后继续。	Switch to the ChatGPT account that created this job to resume it.
+上次退出前未完成	Interrupted in the previous session
+已保留写入的段落	Saved paragraphs were kept
+请求已取消	Request canceled
+这本 EPUB 没有可跳转的目录书签。	This EPUB has no table of contents bookmarks.
+跳转到所选	Jump to selection
+翻译未翻译书签（{0}）	Translate missing bookmarks ({0})
+排序	Sort
+文学	Literature
+哲学	Philosophy
+人文社科	Humanities and social science
+学术	Academic
+通用	General
+词汇表已保存	Glossary saved
+类别	Category
+译名	Translation
+添加词汇条目	Add glossary entry
+编辑词汇条目	Edit glossary entry
+保存条目	Save entry
+这个原文已有条目，请编辑现有条目。	This source term is already in the glossary. Edit the existing entry.
+移除词汇条目	Remove glossary entry
+移除条目	Remove entry
+AI 编写／修订词汇表	Draft or revise glossary with AI
+生成建议	Generate suggestions
+词汇建议	Suggested glossary entries
+请输入有效的语言代码，例如 zh-Hans 或 en。	Enter a valid language code, e.g. zh-Hans or en.
+格式分隔标记已发生变化。请修正标记后再保存。	Inline formatting markers changed. Correct them before saving.
+无法读取当前窗口的位置。	Could not read the window position.
+无法切换为全屏。	Could not enter full screen.
+Windows 无法恢复原来的窗口位置。	Windows could not restore the previous window position.
+操作未完成（{0}）。	The operation did not finish ({0}).
+模型 ID	Model ID
+账户渠道	Account usage
+版本 {0}	Version {0}
+费用待核对	Cost unavailable
+未选择模型	No model selected
+{0}\n{1} 章 · {2} 段 · {3} 段尚无译文	{0}\n{1} chapters · {2} paragraphs · {3} untranslated
+将向 {0} · {1} 发送{2}。	Verso will send {2} to {0} · {1}.
+目录中尚无译文的书签标题和本书术语与文风设置	untranslated bookmark titles and their glossary and style settings
+所选章节	Selected chapters
+整本书	Entire book
+退出全屏	Exit full screen
+导入 EPUB…	Import EPUB…
+仅支持 EPUB 文件	Only EPUB files are supported
+已导入 {0} 本，以下 {1} 项导入失败。	Books imported: {0}. Items that failed: {1}.
+请在设置选择 AI 服务和模型。	Choose an AI service and model in Settings.
+忠实原文	Close to the original
+自然流畅	Natural and fluent
+文学表达	Literary
+{0} 次请求 · 输入 {1} · 输出 {2} tokens	{0} requests · {1} input · {2} output tokens
+查看翻译范围	Review translation scope
+模型未返回三种完整且不同的表达。	The model returned fewer than three complete, distinct renditions.
+选择章节	Select chapters
+翻译/重译	Translate / retranslate
+候选译文	Translation candidates
+包含在 EPUB 中的内容	Include in the EPUB
+主文（原文）	Source text
+词汇对照表	Bilingual glossary
+文风	Style guide
+主文字体偏大	Enlarge the primary text
+词汇对照表和文风各有一个书末书签。	The glossary and style guide each get a table-of-contents entry at the end of the book.
+请至少选择一项导出内容。	Select at least one part to export.
+选择文件夹…	Choose folder…
+语调与文风	Voice and style
+语调	Tone
+叙述视角	Point of view
+句子节奏	Sentence rhythm
+幽默	Humor
+节奏	Pacing
+标志性手法	Signature devices
+频率	Frequency
+空项优先	Missing first
+显示低频条目	Show infrequent entries
+发送术语的最低次数	Minimum term occurrences
+中性	Neutral
+备注／使用场景	Notes and context
+姓名处理	Name rendering
+采用译名	Use target spelling
+短语使用频率	Phrase frequency
+很少	Rarely
+有时	Sometimes
+经常	Often
+译文中的其他旧译名（每行一个）	Other earlier spellings in the translation (one per line)
+同步替换本书此语言的已存译文	Update matching passages in this edition
+请填写原文。	Enter a source term.
+请先暂停本书的翻译，再修改译书资料。	Pause this book’s translation before editing its materials.
+词汇表已保存，已统一 {0} 个段落的译名。	Glossary saved. Updated terminology in {0} paragraphs.
+词汇、命名与文风	Glossary, names and style
+自动编写词汇表	Build glossary
+分析语调与文风	Analyze voice and style
+翻译前审阅	Review before translation
+译文推敲	Translation review effort
+低	Low
+高	High
+沿用本书设置	Use book preference
+提取范围、模型与系列	Scope, models and series
+仅基于所选章节编写	Use selected chapters only
+不继承	None
+继承同语种的系列词汇与文风	Inherit series materials in this language
+审核名称和术语 · {0} · 第 {1} 组	Reviewing names and terms · {0} · part {1}
+分析文风 · {0}	Analyzing style · {0}
+采用	Include
+出现次数	Occurrences
+审阅译书资料	Review translation materials
+采用资料	Use these materials
+翻译设置	Translation setup
+为本书单独设置译前资料	Override preparation for this book
+译前资料已暂存，继续任务即可审阅。	Preparation saved. Resume the task to review it.
+已有译名	Earlier spellings
+已审阅	Reviewed
+待审阅	To review
+仅待审阅	Unreviewed only
+认可所选条目	Approve entry
+AI编写	Draft with AI
+暂停所选等待任务	Pause selected waiting jobs
+尚未发送	Not submitted yet
+已暂停 {0} 项等待任务。	Paused {0} waiting jobs.
+已保留写入的进度	Saved progress was kept
+已加入等待队列。队列已暂停，可在任务页继续。	Job queued. Resume the paused queue in Tasks.
+已将 {0} 项任务加入队列。	Queued {0} jobs.
+请先在设置里连接 ChatGPT，再提交任务。	Connect ChatGPT in Settings before submitting a job.
+选择可用模型	Select an available model
+请选择可用模型	Select an available model
+正在使用已配置的模型	Using the configured model
+模型列表不可用。可使用设置中已配置的模型。	The model list is unavailable. The model configured in Settings can still be selected.
+无法读取模型。请检查服务设置后刷新。	Could not load models. Check the service settings and refresh.
+沿用批次模型	Use batch model
+沿用翻译模型	Use translation model
+提取模型	Glossary model
+文风模型	Style model
+章节范围	Chapters to translate
+详细信息	Details
+已选 {0} / {1} 章	{0} of {1} chapters selected
+翻译全部	Translate all
+跳过全部	Skip all
+恢复默认选择	Restore default selection
+封面	Cover
+书名页	Title page
+版权页	Copyright page
+目录	Table of contents
+题献	Dedication
+前言	Preface
+注释	Notes
+参考文献	Bibliography
+正文	Main text
+请为《{0}》选择模型。	Select a model for {0}.
+请至少选择一个章节。	Select at least one chapter.
+《{0}》的所选章节均已有译文。	All selected chapters of {0} already have translations.
+《{0}》的所选章节已在队列中。	The selected chapters of {0} are already queued.
+{0} 章 · {1} 段	{0} chapters · {1} paragraphs
+任务将加入等待队列，各书的内容只会发送给为其选择的服务。	These jobs will be queued. Book content will be sent only to its selected service.
+将依次处理所选书籍，各书的内容只会发送给为其选择的服务。	Books will be processed in order. Each book will be sent only to its selected service.
+确认翻译	Confirm translation
+翻译范围	Translation scope
+开始翻译	Start translation
+加入队列	Add to queue
+该词汇表任务已在队列中。	This glossary job is already queued.
+请选择要编写或继承的资料。	Select materials to generate or inherit.
+词汇建议已暂存，继续任务即可审阅。	Glossary suggestions have been saved. Resume to review them.
+编写词汇表	Draft glossary
+队列已暂停。选中任务后可继续。	The queue is paused. Select a task and resume.
+待审校	Awaiting review
+处理中	Working
+失败	Failed
+有候选	Candidate
+已修改	Edited
+对比候选	Compare
+重试	Retry
+翻译此段	Translate
+重译此段	Retranslate
+取消保留	Undo keep
+取消审校	Reopen
+完成审校	Approve
+保存位置已变化。	Save destination changed.
+已保存	Saved
+保存失败	Save failed
+完整章节	Full chapters
+共 {0} 段，其中 {1} 段未在正文显示。	{0} paragraphs including {1} hidden here.
+跳过已有候选 {0} 段，排队或处理中 {1} 段。	Skipping {0} with candidates and {1} already queued or running.
+翻译空白段落并重试失败项	Translate blank paragraphs and retry failures
+为已有译文生成候选（含手改稿）	Generate candidates for existing drafts including manual edits
+为已审校译文生成候选	Generate candidates for approved drafts
+为保留原文的段落生成候选	Generate candidates for retained originals
+确认翻译范围	Confirm translation scope
+开始 · {0} 段	Start · {0} paragraphs
+所选范围已有候选或已在队列中。	Already queued or awaiting candidate review.
+已保留原文	Original retained
+将保留 {0} 段原文，归档 {1} 段已有稿，移除 {2} 个候选。8 秒内可撤销。	Keep {0} originals, archive {1} drafts and discard {2} candidates. Undo within 8 seconds.
+请先填写译文。	Enter a translation first.
+保留当前译文，自动清空本段 {0} 条历史译文，并移除未采用的候选。可在 8 秒内撤销。	Keep this translation and clear {0} earlier drafts and any unused candidate. Undo within 8 seconds.
+已完成审校	Approved
+本章已处理完	Chapter complete
+撤销	Undo
+请返回原书及对应语言后撤销。	Return to the same book and language to undo.
+已超时或稿件已变化，未覆盖后续编辑。	Expired or edited since. No changes made.
+当前译文	Current translation
+暂无译文	No translation yet
+请核对候选的完整性及格式。	Check the candidate for omissions and formatting.
+第 {0} 段 · 对比候选	Paragraph {0} · Compare
+采用候选	Use candidate
+放弃候选	Discard candidate
+历史版本	Earlier drafts
+暂无历史译文	No earlier drafts
+删除此版本	Delete this version
+已删除	Deleted
+恢复	Restore
+第 {0} 段 · 历史译文	Paragraph {0} · History
+连续滚动	Continuous
+逐章滚动	By chapter
+自动滚动	Auto-scroll
+仅原文	Original only
+慢	Slow
+中	Medium
+快	Fast
+切换浅色	Light mode
+切换深色	Dark mode
+暂停	Pause
+请先从书库打开一本书	Open a book from the library
+当前范围无匹配段落	No matching paragraphs
+搜索段落	Search paragraphs
+搜索章节	Search chapters
+已选 {0}	{0} selected
+请选择范围	Select a range
+已选 {0} 段	{0} paragraphs
+已选 {0} 章	{0} chapters
+翻译所选段落或当前段落	Translate selected or current paragraph
+翻译所选章节或当前页面（本章）	Translate selected or current chapter
+保留所选段落或当前段落的原文	Keep selected or current paragraph in the original
+保留所选章节或本章的原文	Keep selected or current chapter in the original
+‹ 上一段	‹ Previous
+‹ 上一章	‹ Previous
+下一段 ›	Next ›
+下一章 ›	Next ›
+有待处理候选	Candidate pending
+候选内容不完整	Incomplete candidate
+数字可能不一致	Check numbers
+译文语种可能不符	Check language
+本段已有更新，请重新打开核对。	Updated elsewhere. Reopen to check.
+全屏阅读	Full-screen reading
+导航	Navigation
+疑似异常	Check needed
+缩小字号	Smaller type
+放大字号	Larger type
+展开或收起目录	Toggle contents
+历史译文	History
+显示全部段落	Show all paragraphs
+列表	List
+网格	Grid
+清空	Clear
+退出	Exit
+搜索	Search
+未找到匹配项	No matches
+滚动模式	Scrolling
+速度	Speed
+阅读布局	Layout
+退出全屏 · Esc	Exit full screen · Esc
+第 {0} 章 · 第 {1} 段	Ch. {0} · ¶ {1}
+第 {0} 章	Chapter {0}
+{0} · {1}/{2} 段已处理 · {3}	{0} · {1}/{2} processed · {3}
+翻译中 · {0} · {1} / {2} 段已处理	Translating · {0} · {1}/{2} processed
+翻译结果解析失败，请重试。	Could not parse the translation. Retry.
+调整分栏宽度	Adjust column widths
+未翻译 {0} 段，导出时保留原文。候选不参与导出。	{0} untranslated paragraphs will keep their original text. Candidates are excluded.
+推理强度	Reasoning effort
+模型默认	Default
+极低	Minimal
+轻度	Low
+中等	Medium
+超高	Extra high
+最高	Max
+翻页模式	Page turn
+单页	Single page
+双页	Two pages
+数据保存位置	Data location
+书库副本、译文和历史、任务进度、词汇表、文风、阅读记录、偏好设置和临时文件随工作区保存。	The workspace stores book copies, translations and revisions, job progress, glossaries, style guides, reading history, preferences and temporary files.
+取消迁移	Cancel move
+完全退出并重启后迁移至	Move on next launch to
+任务不会立即中断。请在任务完成后从托盘退出并重新打开。原书、导出文件和加密登录凭据保持原位。	Jobs can continue. When finished, quit from the tray and reopen Verso. Originals, exports and encrypted credentials stay in place.
+校验通过后清理旧数据库、书库和资料副本	Remove old database, book and material copies after verification
+重启时迁移	Move on next launch
+词汇表和文风副本自动同步到工作区下的 Materials 文件夹。	Glossary and style copies sync automatically to the Materials folder in the workspace.
+请选择要暂停的任务。	Select the task to pause.
+智能调节	Adaptive
+速度优先	Faster
+质量优先	Higher quality
+均衡	Balanced
+审核名称和术语 · {0} · {1}/{2} 组 · {3} 条	Glossary · {0} · {1}/{2} groups · {3} entries
+核对译名分歧 · {0} · {1} 条	Reviewing conflicting translations · {0} · {1} entries
+补齐缺失译名 · {0} · {1} 条	Filling missing translations · {0} · {1} entries
+译后编写并保存	Generate and save after translation
+生成后自动保存。点击「全部应用」才修改已有译文。	Automatically saved. Use Apply all to update existing translations.
+译后编写时，先使用已有词表翻译，再按所选范围提取词条。取消勾选可在译前编写。	Translate with the existing glossary first, then extract entries for the chosen scope. Uncheck to generate before translation.
+全部应用	Apply all
+对本书当前语言的全部译文统一已知译名，保留原文段落不变。	Standardize known variants in this edition. Passages marked Keep original stay unchanged.
+显示已收起条目	Show archived entries
+AI 已保存	AI saved
+已收起	Archived
+仅 AI 编写	AI entries only
+编写并保存	Generate and save
+没有可安全替换的旧译名，译文未变。	No safe matches. Translations are unchanged.
+本地精简	Compact locally
+恢复 {0} 条	Restore {0} entries
+本地筛选整本书的词条，包括旧版批量审阅的记录。只收起，不删除，不改译文。	Filter this book locally, including entries bulk approved in earlier versions. Archives entries without deleting them or changing the text.
+没有需要收起的条目。	No entries to archive.
+已收起 {0} 条，译文未变。	Archived {0} entries. Translations are unchanged.
+撤销词表修改	Undo glossary change
+导出词汇表 JSON	Export glossary JSON
+使用规则	Rules
+＋ 新增词条	＋ Add entry
+工作区	Workspace
+词条分类	Categories
+收录策略	Inclusion rules
+搜索原词、译名、别名…	Search terms, translations, aliases…
+批量采用	Accept selected
+移入候选池	Set aside
+忽略	Ignore
+全选当前结果	Select all results
+原词 / 分类	Source / category
+出现	Hits
+状态	Status
+暂无匹配词条	No matching entries
+上一条	Previous entry
+下一条	Next entry
+词条详情	Entry details
+采用并继续	Accept and continue
+统一译名	Preferred translation
+上一处	Previous occurrence
+下一处	Next occurrence
+编辑词条	Edit entry
+优先级	Priority
+出现次数 ↓	Hits ↓
+跨章数 ↓	Chapters ↓
+原词 A–Z	Source A–Z
+全部原因	All reasons
+译名冲突	Conflict
+缺少译名	Missing
+需要确认	To check
+已采用	Accepted
+候选池	Candidates
+已忽略	Ignored
+全部词条	All entries
+人物	People
+地名	Places
+机构	Organizations
+书刊与作品	Publications
+专业概念	Concepts
+固定表达	Expressions
+其他名称	Other names
+{0} 个词条	{0} entries
+已启用词汇表	Glossary enabled
+词汇表已停用	Glossary disabled
+显示 {0} / {1} 条	Showing {0} / {1}
+恢复整类翻译	Restore category
+整类保留原文	Keep originals
+保存译名	Save translation
+出现 {0} 次 · 分布于 {1} 章	{0} hits · {1} chapters
+书中语境	Context
+暂无匹配段落	No matching passage
+已选 {0} 条	{0} selected
+请先填写译名。	Enter a translation first.
+只同步勾选的段落。全部取消勾选可仅保存词表。	Only checked passages will change. Uncheck all to save just the glossary.
+预览译文同步	Preview changes
+「{0}」共 {1} 条，包含筛选之外的词条。保留之前的译名，可随时恢复。	{0} · {1} entries including filtered results. Previous translations can be restored.

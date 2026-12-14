@@ -1,0 +1,817 @@
+<Window x:Class="Verso.App.MainWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:ui="clr-namespace:Verso.App"
+ Title="{ui:LocalizedText 'Verso · 译书工作台'}" Icon="Assets/Verso.ico" MinWidth="620" MinHeight="520"
+ WindowStartupLocation="CenterScreen" Background="{DynamicResource Page}" Foreground="{DynamicResource Ink}"
+ FontFamily="Segoe UI Variable Text, Microsoft YaHei UI, Segoe UI" FontSize="14"
+ AllowDrop="True" PreviewDragEnter="FileDragOver" PreviewDragOver="FileDragOver" PreviewDrop="FilesDropped"
+ PreviewKeyDown="HandleKey" Closing="HandleClose" SizeChanged="HandleSize">
+ <Window.Resources>
+  <Style x:Key="EpubAction" TargetType="Button" BasedOn="{StaticResource Primary}">
+   <Setter Property="MinHeight" Value="26"/><Setter Property="Padding" Value="7,2"/>
+   <Setter Property="Margin" Value="0"/><Setter Property="FontSize" Value="13"/>
+  </Style>
+ </Window.Resources>
+ <Grid>
+ <Grid x:Name="Workspace" Background="{DynamicResource Page}">
+  <Grid.RowDefinitions><RowDefinition x:Name="NavigationRow" Height="64"/><RowDefinition Height="*"/><RowDefinition x:Name="FooterRow" Height="38"/></Grid.RowDefinitions>
+  <Border x:Name="NavigationHeader" Background="{DynamicResource Paper}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1">
+   <DockPanel Margin="22,0">
+    <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,6,0">
+     <Image MouseLeftButtonDown="BrandClick" Cursor="Hand" Source="Assets/Verso.png" Width="30" Height="30" RenderOptions.BitmapScalingMode="HighQuality"/>
+     <TextBlock MouseLeftButtonDown="BrandClick" Cursor="Hand" Text="Verso" FontFamily="{StaticResource HeadingFont}" FontSize="24" FontWeight="Bold" Margin="10,0,0,0" VerticalAlignment="Center"/>
+    </StackPanel>
+    <StackPanel x:Name="GlobalTabs" Orientation="Horizontal" VerticalAlignment="Center">
+     <RadioButton x:Name="LibraryTab" Content="{ui:LocalizedText '书库'}" Style="{StaticResource Navigation}" GroupName="Page" Tag="Library" Checked="Navigate" IsChecked="True"/>
+     <RadioButton x:Name="WorkbenchTab" Content="{ui:LocalizedText '工作台'}" Style="{StaticResource Navigation}" GroupName="Page" Tag="Workbench" Checked="Navigate"/>
+     <RadioButton x:Name="MaterialsTab" Content="{ui:LocalizedText '词汇表'}" Style="{StaticResource Navigation}" GroupName="Page" Tag="Materials" Checked="Navigate"/>
+     <RadioButton x:Name="TasksTab" Content="{ui:LocalizedText '任务'}" Style="{StaticResource Navigation}" GroupName="Page" Tag="Tasks" Checked="Navigate"/>
+     <RadioButton x:Name="SettingsTab" Content="{ui:LocalizedText '设置'}" Style="{StaticResource Navigation}" GroupName="Page" Tag="Settings" Checked="Navigate"/>
+    </StackPanel>
+   </DockPanel>
+  </Border>
+
+  <Grid x:Name="LibraryPage" Grid.Row="1" Margin="22,15">
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+   <DockPanel Margin="0,0,0,11">
+    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+     <Button x:Name="LibrarySelectButton" Content="{ui:LocalizedText '多选'}" Click="LibraryMultiSelectClick" Style="{StaticResource CompactButton}"/>
+     <StackPanel x:Name="LibrarySelectionActions" Orientation="Horizontal" Visibility="Collapsed">
+      <TextBlock x:Name="LibrarySelectedCount" VerticalAlignment="Center" Margin="0,0,7,0" Style="{StaticResource Caption}"/>
+      <Button x:Name="LibraryDeleteButton" Content="&#xE74D;" Style="{StaticResource IconButton}" Foreground="{DynamicResource Warning}"
+              ToolTip="{ui:LocalizedText '删除所选书籍'}" AutomationProperties.Name="{ui:LocalizedText '删除所选书籍'}" Click="DeleteBooksClick" IsEnabled="False"/>
+      <Button Content="&#xE72B;" Style="{StaticResource IconButton}" ToolTip="{ui:LocalizedText '退出多选'}" AutomationProperties.Name="{ui:LocalizedText '退出多选'}" Click="LibraryMultiSelectClick"/>
+     </StackPanel>
+     <Button x:Name="ImportButton" Content="{ui:LocalizedText '导入 EPUB…'}" Style="{StaticResource EpubAction}" ToolTip="{ui:LocalizedText '导入一本或多本 EPUB'}" Click="ImportClick"/>
+    </StackPanel>
+    <TextBlock Text="{ui:LocalizedText '书库'}" FontFamily="{StaticResource HeadingFont}" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center"/>
+   </DockPanel>
+   <DockPanel Grid.Row="1" Margin="0,0,0,10">
+    <Button x:Name="LibraryTranslateButton" DockPanel.Dock="Right" Width="{Binding ActualWidth, ElementName=ImportButton}" Height="{Binding ActualHeight, ElementName=ImportButton}" Content="{ui:LocalizedText '翻译'}" Style="{StaticResource EpubAction}" Click="BatchClick" IsEnabled="False"/>
+    <ComboBox x:Name="LibraryFilter" DockPanel.Dock="Left" Width="138" DisplayMemberPath="Label" Style="{StaticResource CompactChoice}"
+              SelectionChanged="LibraryFilterChanged" AutomationProperties.Name="{ui:LocalizedText '按翻译状态筛选'}" Margin="0,0,7,0"/>
+    <Grid MaxWidth="310" HorizontalAlignment="Left" MinWidth="160">
+     <TextBox x:Name="LibrarySearch" MinHeight="27" VerticalContentAlignment="Center" Padding="6,2"
+              TextChanged="LibraryFilterChanged" AutomationProperties.Name="{ui:LocalizedText '搜索书名或作者'}"/>
+     <TextBlock Text="{ui:LocalizedText '搜索书名或作者'}" IsHitTestVisible="False" Margin="7,0,0,0" VerticalAlignment="Center">
+      <TextBlock.Style><Style TargetType="TextBlock" BasedOn="{StaticResource Caption}">
+       <Setter Property="Visibility" Value="Collapsed"/>
+       <Style.Triggers><DataTrigger Binding="{Binding Text, ElementName=LibrarySearch}" Value="">
+        <Setter Property="Visibility" Value="Visible"/>
+       </DataTrigger></Style.Triggers>
+      </Style></TextBlock.Style>
+     </TextBlock>
+    </Grid>
+   </DockPanel>
+   <Grid Grid.Row="2">
+    <Grid.ColumnDefinitions>
+     <ColumnDefinition Width="*"/>
+     <ColumnDefinition x:Name="LibraryDetailsGap" Width="12"/>
+     <ColumnDefinition x:Name="LibraryDetailsColumn" Width="0.44*" MinWidth="228" MaxWidth="335"/>
+    </Grid.ColumnDefinitions>
+    <Grid>
+     <ListBox x:Name="Books" SelectionMode="Single" MouseDoubleClick="LibraryRowDoubleClick" PreviewKeyDown="LibraryKey"
+              SelectionChanged="LibrarySelectionChanged" AutomationProperties.Name="{ui:LocalizedText '书库书籍'}"
+              ScrollViewer.CanContentScroll="True" VirtualizingPanel.IsVirtualizingWhenGrouping="True">
+      <ListBox.GroupStyle><GroupStyle><GroupStyle.HeaderTemplate><DataTemplate>
+       <Border Margin="4,6,12,5" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource Line}" Padding="0,0,0,5">
+        <TextBlock Text="{Binding Name}" Style="{StaticResource Caption}" FontWeight="SemiBold"/>
+       </Border>
+      </DataTemplate></GroupStyle.HeaderTemplate></GroupStyle></ListBox.GroupStyle>
+      <ListBox.ItemTemplate><DataTemplate>
+       <Border Background="{DynamicResource Paper}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="8" Padding="7">
+        <Grid>
+         <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="34"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+         <CheckBox IsChecked="{Binding IsSelected, Mode=OneWay, RelativeSource={RelativeSource AncestorType=ListBoxItem}}"
+                   IsHitTestVisible="False" Focusable="False" VerticalAlignment="Center" Margin="0,0,8,0">
+          <CheckBox.Style><Style TargetType="CheckBox">
+           <Setter Property="Visibility" Value="Collapsed"/>
+           <Style.Triggers><DataTrigger Binding="{Binding SelectionMode, RelativeSource={RelativeSource AncestorType=ListBox}}" Value="Multiple">
+            <Setter Property="Visibility" Value="Visible"/>
+           </DataTrigger></Style.Triggers>
+          </Style></CheckBox.Style>
+         </CheckBox>
+         <Border Grid.Column="1" Background="{DynamicResource Selection}" CornerRadius="4" Height="48" ClipToBounds="True">
+          <Grid><TextBlock Text="&#xE82D;" FontFamily="Segoe MDL2 Assets" Foreground="{DynamicResource Accent}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+           <Image Stretch="UniformToFill" Loaded="LibraryCoverLoaded" DataContextChanged="LibraryCoverContextChanged"/>
+          </Grid>
+         </Border>
+         <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="9,0,7,0">
+          <TextBlock Text="{Binding Title}" FontFamily="{StaticResource HeadingFont}" FontSize="15" FontWeight="SemiBold"
+                     TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+          <TextBlock Text="{Binding Detail}" Style="{StaticResource Caption}" Margin="0,3,0,0" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+         </StackPanel>
+         <StackPanel Grid.Column="3" VerticalAlignment="Center" HorizontalAlignment="Right">
+          <TextBlock Text="{Binding StatusLabel}" HorizontalAlignment="Right" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" FontSize="12"/>
+          <TextBlock Text="{Binding Progress}" HorizontalAlignment="Right" Style="{StaticResource Caption}" Margin="0,3,0,0"/>
+         </StackPanel>
+        </Grid>
+       </Border>
+      </DataTemplate></ListBox.ItemTemplate>
+      <ListBox.ItemContainerStyle><Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+       <Setter Property="Padding" Value="2"/><Setter Property="Margin" Value="0,1,6,1"/>
+      </Style></ListBox.ItemContainerStyle>
+     </ListBox>
+     <TextBlock x:Name="LibraryEmpty" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="14">
+      <Run x:Name="LibraryEmptyText" Text="{ui:LocalizedText '导入 EPUB 开始翻译'}"/>
+     </TextBlock>
+    </Grid>
+    <Border x:Name="LibraryDetails" Grid.Column="2" Style="{StaticResource Card}" Padding="13" Visibility="Collapsed">
+     <ScrollViewer VerticalScrollBarVisibility="Auto">
+      <StackPanel>
+       <Border Width="90" Height="123" CornerRadius="6" Background="{DynamicResource Selection}" ClipToBounds="True" Margin="0,0,0,10">
+        <Grid><TextBlock Text="&#xE82D;" FontFamily="Segoe MDL2 Assets" FontSize="28" Foreground="{DynamicResource Accent}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+         <Image x:Name="DetailCover" Stretch="UniformToFill"/>
+        </Grid>
+       </Border>
+       <TextBlock x:Name="DetailTitle" TextAlignment="Center" FontFamily="{StaticResource HeadingFont}" FontSize="16" FontWeight="SemiBold"/>
+       <TextBlock x:Name="DetailAuthor" TextAlignment="Center" Style="{StaticResource Caption}" Margin="0,5,0,0"/>
+       <TextBlock x:Name="DetailState" HorizontalAlignment="Center" Foreground="{DynamicResource Accent}" FontSize="12" FontWeight="SemiBold" Margin="0,7,0,10"/>
+       <ItemsControl x:Name="DetailEditions" Margin="0,0,0,8">
+        <ItemsControl.ItemTemplate><DataTemplate>
+         <Border BorderThickness="0,1,0,0" BorderBrush="{DynamicResource Line}" Padding="0,7">
+          <StackPanel><TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="13"/><TextBlock Text="{Binding Detail}" Style="{StaticResource Caption}"/></StackPanel>
+         </Border>
+        </DataTemplate></ItemsControl.ItemTemplate>
+       </ItemsControl>
+       <Button x:Name="OpenBookButton" Content="{ui:LocalizedText '打开对照工作台'}" Style="{StaticResource Primary}" Click="OpenSelectedBook" Margin="0,0,0,6"/>
+       <Button Content="{ui:LocalizedText '编写／编辑词汇表'}" Click="LibraryGlossaryClick" Margin="0,0,0,6"/>
+       <Button Content="{ui:LocalizedText '在文件资源管理器中显示'}" Click="RevealBookClick" Margin="0"/>
+      </StackPanel>
+     </ScrollViewer>
+    </Border>
+   </Grid>
+  </Grid>
+
+  <Grid x:Name="WorkbenchPage" Grid.Row="1" Background="{DynamicResource Paper}" Visibility="Collapsed">
+   <Grid.Resources>
+    <Style x:Key="Small" TargetType="Button" BasedOn="{StaticResource CompactButton}">
+     <Setter Property="Foreground" Value="{DynamicResource Accent}"/><Setter Property="Background" Value="Transparent"/>
+     <Setter Property="BorderBrush" Value="Transparent"/><Setter Property="Padding" Value="5,2"/>
+     <Setter Property="Margin" Value="1,0"/>
+    </Style>
+    <Style x:Key="Prose" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+     <Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/>
+     <Setter Property="VerticalContentAlignment" Value="Top"/><Setter Property="Padding" Value="0"/>
+     <Setter Property="TextWrapping" Value="Wrap"/><Setter Property="AcceptsReturn" Value="True"/>
+     <Setter Property="FontFamily" Value="Georgia, SimSun, Cambria, Microsoft YaHei UI"/>
+     <Setter Property="FontWeight" Value="{Binding Weight}"/><Setter Property="SpellCheck.IsEnabled" Value="False"/>
+    </Style>
+    <ItemsPanelTemplate x:Key="TilePanel"><UniformGrid Columns="4" VerticalAlignment="Top"/></ItemsPanelTemplate>
+    <ItemsPanelTemplate x:Key="ListPanel"><VirtualizingStackPanel/></ItemsPanelTemplate>
+    <Style x:Key="FlatRow" TargetType="ListBoxItem">
+     <Setter Property="Focusable" Value="False"/>
+     <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem"><ContentPresenter/></ControlTemplate></Setter.Value></Setter>
+    </Style>
+   </Grid.Resources>
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+    <DockPanel x:Name="FocusHeader" Margin="22,9,18,0" VerticalAlignment="Center">
+     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+      <Button x:Name="ReadOpen" Style="{StaticResource IconButton}" Click="ImmersiveClick" ToolTip="{ui:LocalizedText '全屏阅读'}" AutomationProperties.Name="{ui:LocalizedText '全屏阅读'}" BorderBrush="Transparent">
+       <Path Data="M7,0 L0,0 0,7 M11,0 L18,0 18,7 M0,11 L0,18 7,18 M11,18 L18,18 18,11" Stroke="{DynamicResource Accent}" StrokeThickness="1.8" StrokeLineJoin="Round"/>
+      </Button>
+      <Button x:Name="ExportButton" Style="{StaticResource Primary}" Height="34" FontSize="14" Content="{ui:LocalizedText '导出 EPUB…'}" Click="ExportClick" Margin="0"/>
+     </StackPanel>
+     <Border Padding="0,0,8,0">
+      <TextBlock x:Name="BookHeading" Text="{ui:LocalizedText '工作台'}" FontSize="19" FontFamily="{StaticResource HeadingFont}" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+     </Border>
+    </DockPanel>
+   <Border Grid.Row="1" MinHeight="54" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="14,6">
+    <DockPanel VerticalAlignment="Center">
+     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+      <ComboBox Height="34" FontSize="14" x:Name="Filters" Width="124" Margin="4,0,7,0" SelectionChanged="FilterChanged" AutomationProperties.Name="{ui:LocalizedText '筛选'}">
+       <ComboBoxItem Content="{ui:LocalizedText '全部段落'}" IsSelected="True"/>
+       <ComboBoxItem Content="{ui:LocalizedText '未翻译'}"/>
+       <ComboBoxItem Content="{ui:LocalizedText '与原文相同'}"/>
+       <ComboBoxItem Content="{ui:LocalizedText '疑似异常'}"/>
+       <ComboBoxItem Content="{ui:LocalizedText '待审校'}"/>
+      </ComboBox>
+      <Button Height="34" FontSize="14" Content="A−" Style="{StaticResource Small}" Click="FontClick" Tag="-1" ToolTip="{ui:LocalizedText '缩小字号'}"/>
+      <Button Height="34" FontSize="14" Content="A＋" Style="{StaticResource Small}" Click="FontClick" Tag="1" ToolTip="{ui:LocalizedText '放大字号'}"/>
+     </StackPanel>
+     <WrapPanel VerticalAlignment="Center">
+      <Button Height="34" FontSize="14" Style="{StaticResource IconButton}" Width="34" Content="&#xE700;" Background="Transparent" BorderBrush="Transparent" Click="ToggleDirectory" ToolTip="{ui:LocalizedText '展开或收起目录'}" AutomationProperties.Name="{ui:LocalizedText '展开或收起目录'}"/>
+      <Button Height="34" FontSize="14" Style="{StaticResource IconButton}" Width="34" Background="Transparent" BorderBrush="Transparent" Click="BookmarksClick" ToolTip="{ui:LocalizedText '书签与目录'}" AutomationProperties.Name="{ui:LocalizedText '书签与目录'}">
+       <Path Data="M 2,1 L 15,1 15,18 8.5,13 2,18 Z" Stroke="{DynamicResource Ink}" StrokeThickness="1.5" StrokeLineJoin="Round"/>
+      </Button>
+      <Grid Width="144" Height="34" Margin="4,0,12,0" PreviewMouseLeftButtonDown="ScopeDown" PreviewMouseLeftButtonUp="ScopeUp" Cursor="Hand">
+       <Border Background="{DynamicResource Selection}" CornerRadius="10"/>
+       <Border Width="70" Margin="2" HorizontalAlignment="Left" Background="{DynamicResource Accent}" CornerRadius="8">
+        <Border.RenderTransform><TranslateTransform x:Name="ScopeSlide"/></Border.RenderTransform>
+       </Border>
+       <UniformGrid Columns="2">
+        <Button Height="34" FontSize="14" x:Name="ChapterSwitch" Content="{ui:LocalizedText '章节'}" Style="{StaticResource Small}" Click="ScopeClick" Foreground="{DynamicResource PrimaryInk}"/>
+        <Button Height="34" FontSize="14" x:Name="ParagraphSwitch" Content="{ui:LocalizedText '段落'}" Style="{StaticResource Small}" Click="ScopeClick"/>
+       </UniformGrid>
+      </Grid>
+      <TextBlock x:Name="ScopeLabel" VerticalAlignment="Center" Foreground="{DynamicResource Muted}" FontSize="14" Width="128" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}"/>
+      <StackPanel Orientation="Horizontal"><Button Height="34" FontSize="14" x:Name="TranslateSelectionButton" Content="{ui:LocalizedText '翻译/重译'}" Style="{StaticResource Primary}" Click="TranslateFocus"/>
+      <Button Height="34" FontSize="14" x:Name="KeepButton" Content="{ui:LocalizedText '保留原文'}" Foreground="{DynamicResource Accent}" Click="KeepFocus"/></StackPanel>
+      <StackPanel Orientation="Horizontal" Margin="5,0,0,0">
+     <TextBlock Text="{ui:LocalizedText '目标语言'}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+     <ComboBox Height="34" FontSize="14" x:Name="Languages" Width="146" IsEditable="True" LostKeyboardFocus="LanguageEntry" SelectionChanged="LanguageChanged" Margin="0,0,7,0" AutomationProperties.Name="{ui:LocalizedText '目标语言'}" DisplayMemberPath="Label" SelectedValuePath="Code"/>
+     <Grid>
+      <Button x:Name="ModelChip" Height="34" MaxWidth="184" Padding="10,2" Click="OpenModelPanel" AutomationProperties.Name="{ui:LocalizedText '模型'}">
+       <StackPanel Orientation="Horizontal">
+        <Path Data="M8,0 L1,9 6,9 4,15 13,5 8,5 Z" Fill="{DynamicResource Accent}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+        <TextBlock x:Name="ModelCaption" MaxWidth="146" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+       </StackPanel>
+      </Button>
+      <Popup x:Name="ModelPanel" PlacementTarget="{Binding ElementName=ModelChip}" Placement="Bottom" VerticalOffset="4" AllowsTransparency="True" StaysOpen="False" PopupAnimation="Fade" PreviewKeyDown="ModelPanelKey">
+       <Border Background="{DynamicResource Paper}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="14" Padding="14,10" Width="248">
+        <StackPanel>
+         <Grid>
+          <TextBlock x:Name="EffortCaption" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="{DynamicResource Accent}" FontSize="16"/>
+          <Button Style="{StaticResource IconButton}" HorizontalAlignment="Right" Content="&#xE72C;" Click="ResetEffort" ToolTip="{ui:LocalizedText '智能调节'}" AutomationProperties.Name="{ui:LocalizedText '智能调节'}"/>
+         </Grid>
+         <ComboBox Height="34" FontSize="14" x:Name="WorkbenchModel" Margin="0,5" DisplayMemberPath="Label" SelectedValuePath="Id" DropDownOpened="OpenWorkbenchModels" SelectionChanged="ChooseWorkbenchModel" AutomationProperties.Name="{ui:LocalizedText '模型'}"/>
+         <Border Background="{DynamicResource FocusTint}" CornerRadius="16" Padding="8,2" Margin="0,4,0,0">
+          <Slider x:Name="EffortChoice" Minimum="0" Maximum="0" Height="30" IsSnapToTickEnabled="True" TickFrequency="1"
+                  SmallChange="1" LargeChange="1" IsMoveToPointEnabled="True" FocusVisualStyle="{x:Null}"
+                  ValueChanged="EffortChanged" AutomationProperties.Name="{ui:LocalizedText '推理强度'}">
+           <Slider.Template>
+            <ControlTemplate TargetType="Slider">
+             <Grid Background="Transparent">
+              <Grid.Resources>
+               <Style TargetType="RepeatButton">
+                <Setter Property="Focusable" Value="False"/>
+                <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RepeatButton">
+                 <Grid Background="Transparent"><Border Background="{TemplateBinding Background}" Margin="11,0,-6,0" Height="3" CornerRadius="1.5"/></Grid>
+                </ControlTemplate></Setter.Value></Setter>
+               </Style>
+              </Grid.Resources>
+              <Border Margin="10,0" Background="{DynamicResource Line}" Height="3" CornerRadius="1.5"/>
+              <Track x:Name="PART_Track">
+               <Track.DecreaseRepeatButton><RepeatButton Command="Slider.DecreaseLarge" Background="{DynamicResource Accent}"/></Track.DecreaseRepeatButton>
+               <Track.IncreaseRepeatButton><RepeatButton Command="Slider.IncreaseLarge" Background="Transparent"/></Track.IncreaseRepeatButton>
+               <Track.Thumb>
+                <Thumb Width="22" Height="26">
+                 <Thumb.Template><ControlTemplate TargetType="Thumb">
+                  <Grid Background="Transparent">
+                   <Ellipse x:Name="Halo" Fill="{DynamicResource Accent}" Width="22" Height="22" Opacity="0"/>
+                   <Ellipse x:Name="Knob" Width="16" Height="16" Fill="{DynamicResource Paper}" Stroke="{DynamicResource Accent}" StrokeThickness="2.5">
+                    <Ellipse.Effect><DropShadowEffect BlurRadius="4" ShadowDepth="1" Opacity=".16"/></Ellipse.Effect>
+                   </Ellipse>
+                  </Grid>
+                  <ControlTemplate.Triggers>
+                   <Trigger Property="IsMouseOver" Value="True">
+                    <Trigger.EnterActions><BeginStoryboard><Storyboard>
+                     <DoubleAnimation Storyboard.TargetName="Halo" Storyboard.TargetProperty="Opacity" To=".2" Duration="0:0:0.12"/>
+                    </Storyboard></BeginStoryboard></Trigger.EnterActions>
+                    <Trigger.ExitActions><BeginStoryboard><Storyboard>
+                     <DoubleAnimation Storyboard.TargetName="Halo" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.18"/>
+                    </Storyboard></BeginStoryboard></Trigger.ExitActions>
+                   </Trigger>
+                   <Trigger Property="IsDragging" Value="True"><Setter TargetName="Knob" Property="StrokeThickness" Value="5"/></Trigger>
+                  </ControlTemplate.Triggers>
+                 </ControlTemplate></Thumb.Template>
+                </Thumb>
+               </Track.Thumb>
+              </Track>
+              <ItemsControl ItemsSource="{TemplateBinding Tag}" IsHitTestVisible="False" Margin="11,0">
+               <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+               <ItemsControl.ItemTemplate><DataTemplate>
+                <Ellipse Width="4" Height="4" Fill="{DynamicResource Accent}" HorizontalAlignment="Right" Margin="0,0,-2,0" Opacity=".65"/>
+               </DataTemplate></ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <Border x:Name="FocusRing" CornerRadius="15" BorderBrush="{DynamicResource Accent}" BorderThickness="1" Opacity="0" IsHitTestVisible="False"/>
+             </Grid>
+             <ControlTemplate.Triggers>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="FocusRing" Property="Opacity" Value=".25"/></Trigger>
+             </ControlTemplate.Triggers>
+            </ControlTemplate>
+           </Slider.Template>
+          </Slider>
+         </Border>
+         <ComboBox x:Name="EffortMode" Margin="0,6,0,0" Height="32" Visibility="Collapsed"
+                   SelectionChanged="EffortModeChanged" AutomationProperties.Name="{ui:LocalizedText '智能调节'}"/>
+        </StackPanel>
+       </Border>
+      </Popup>
+     </Grid>
+      </StackPanel>
+     </WrapPanel>
+    </DockPanel>
+   </Border>
+   <Grid Grid.Row="2" ClipToBounds="True">
+    <Grid.ColumnDefinitions><ColumnDefinition x:Name="ChapterColumn" Width="275"/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <Grid Grid.Column="1" x:Name="ColumnHeaders">
+     <Grid.RowDefinitions><RowDefinition Height="46"/><RowDefinition/></Grid.RowDefinitions>
+       <Grid.ColumnDefinitions><ColumnDefinition Width="44*" MinWidth="180"/><ColumnDefinition Width="56*" MinWidth="258"/></Grid.ColumnDefinitions>
+       <GridSplitter x:Name="PaperDivider" Grid.RowSpan="2" Margin="0,0,-11,0" Width="22"
+                     HorizontalAlignment="Right" VerticalAlignment="Stretch" Cursor="SizeWE"
+                     ResizeBehavior="CurrentAndNext" ResizeDirection="Columns" ShowsPreview="False"
+                     Panel.ZIndex="1" FocusVisualStyle="{x:Null}" AutomationProperties.Name="{ui:LocalizedText '调整分栏宽度'}"
+                     MouseEnter="DividerEnter" MouseMove="DividerMove" MouseLeave="DividerLeave"
+                     DragCompleted="DividerReleased">
+        <GridSplitter.Template>
+         <ControlTemplate TargetType="GridSplitter">
+          <Grid Background="Transparent" ClipToBounds="True">
+           <Grid x:Name="Grip" Height="76" VerticalAlignment="Top" Opacity="0" IsHitTestVisible="False">
+            <Grid.RenderTransform><TranslateTransform/></Grid.RenderTransform>
+            <Border Width="2" CornerRadius="1" Background="{DynamicResource Accent}">
+             <Border.OpacityMask>
+              <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+               <GradientStop Color="Transparent" Offset="0"/>
+               <GradientStop Color="Black" Offset=".44"/>
+               <GradientStop Color="Black" Offset=".56"/>
+               <GradientStop Color="Transparent" Offset="1"/>
+              </LinearGradientBrush>
+             </Border.OpacityMask>
+            </Border>
+            <Ellipse Width="18" Height="24" Fill="{DynamicResource Selection}"/>
+            <Path HorizontalAlignment="Center" VerticalAlignment="Center" Data="M 3,0 Q 3,4 6,7 Q 3,10 3,14 Q 3,10 0,7 Q 3,4 3,0 Z"
+                  Stretch="Uniform" Width="6" Height="14" Fill="{DynamicResource Accent}"/>
+            <Path HorizontalAlignment="Center" VerticalAlignment="Center" Data="M 3,0 L 0,3 3,6 M 13,0 L 16,3 13,6"
+                  Stroke="{DynamicResource Accent}" StrokeThickness="1.2" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+           </Grid>
+          </Grid>
+         </ControlTemplate>
+        </GridSplitter.Template>
+       </GridSplitter>
+       <TextBlock x:Name="SourceHeading" Margin="20,0,4,0" VerticalAlignment="Center" FontWeight="SemiBold"/>
+       <DockPanel Grid.Column="1" VerticalAlignment="Center" Margin="16,0,8,0">
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+         <Button x:Name="RetrySave" Visibility="Collapsed" Style="{StaticResource Small}" Click="RetrySaveClick" Content="{ui:LocalizedText '重试'}"/>
+         <TextBlock x:Name="DraftStatus" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" Style="{StaticResource Caption}" Margin="4,0,8,0" VerticalAlignment="Center"/>
+         <Button x:Name="Previous" Style="{StaticResource Small}" Tag="-1" Click="MoveClick"/>
+         <Button x:Name="Next" Style="{StaticResource Small}" Tag="1" Click="MoveClick"/>
+        </StackPanel>
+        <TextBlock x:Name="TargetHeading" VerticalAlignment="Center" FontWeight="SemiBold"/>
+       </DockPanel>
+       <Border Grid.ColumnSpan="2" VerticalAlignment="Bottom" Height="1" Background="{DynamicResource Line}"/>
+     <ListBox Grid.ColumnSpan="2" x:Name="PaperRows" Tag="{Binding ColumnDefinitions,ElementName=ColumnHeaders}" ScrollViewer.PanningMode="VerticalOnly" Grid.Row="1" ItemContainerStyle="{StaticResource FlatRow}" VirtualizingPanel.ScrollUnit="Pixel"
+       VirtualizingPanel.VirtualizationMode="Standard" ScrollViewer.CanContentScroll="True" PreviewMouseWheel="ScrollPage">
+      <ListBox.ItemTemplate>
+       <DataTemplate>
+        <Border x:Name="Pair" Background="Transparent" PreviewMouseDown="PairDown">
+         <Grid>
+          <Grid.ColumnDefinitions>
+           <ColumnDefinition Width="{Binding Tag[0].Width,RelativeSource={RelativeSource AncestorType=ListBox}}"/>
+           <ColumnDefinition Width="{Binding Tag[1].Width,RelativeSource={RelativeSource AncestorType=ListBox}}"/>
+          </Grid.ColumnDefinitions>
+          <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+          <Border x:Name="SourceCell" Padding="20,7,18,9">
+           <StackPanel>
+            <TextBlock Text="{Binding IndexLabel}" Style="{StaticResource Caption}" Height="31" VerticalAlignment="Center" Padding="2,6"/>
+            <TextBox IsReadOnly="True" Text="{Binding Source,Mode=OneWay}" Style="{StaticResource Prose}" FontSize="{Binding Size}" TextBlock.LineHeight="{Binding TargetHeight}" AutomationProperties.Name="{ui:LocalizedText '原文'}"/>
+           </StackPanel>
+          </Border>
+          <Border x:Name="Destination" Grid.Column="1" Background="Transparent" MouseLeave="DestinationLeave" Padding="18,7,16,9" PreviewTouchDown="TouchLine">
+           <DockPanel>
+            <DockPanel DockPanel.Dock="Top" MinHeight="31" LastChildFill="True" Margin="0,0,0,3">
+             <WrapPanel x:Name="LineTools" DockPanel.Dock="Right" VerticalAlignment="Top">
+              <WrapPanel.Style><Style TargetType="WrapPanel"><Setter Property="Opacity" Value="0"/><Setter Property="IsHitTestVisible" Value="False"/>
+               <Style.Triggers><Trigger Property="IsHitTestVisible" Value="True">
+                <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.10"/></Storyboard></BeginStoryboard></Trigger.EnterActions>
+                <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.12"/></Storyboard></BeginStoryboard></Trigger.ExitActions>
+               </Trigger></Style.Triggers>
+              </Style></WrapPanel.Style>
+              <Button Style="{StaticResource Small}" Content="{ui:LocalizedText '保留原文'}" Click="KeepParagraphClick" IsEnabled="{Binding Available}"/>
+              <Button Style="{StaticResource Small}" Content="{Binding ActionLabel}" Click="TranslateFocus" IsEnabled="{Binding Available}"/>
+              <Button Style="{StaticResource Small}" Content="{Binding ReviewLabel}" IsEnabled="{Binding CanReview}" Click="ReviewClick"/>
+              <Button Style="{StaticResource Small}" Content="{ui:LocalizedText '历史译文'}" Click="HistoryClick"/>
+             </WrapPanel>
+             <TextBlock Text="{Binding Status}" Foreground="{DynamicResource Muted}" FontSize="12" Padding="2,6" ToolTip="{Binding Detail}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
+            </DockPanel>
+            <TextBlock DockPanel.Dock="Top" Visibility="{Binding Warning}" Text="{Binding Detail}" ToolTip="{Binding Detail}" Foreground="{DynamicResource Accent}" FontSize="13" Margin="2,0,0,6" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
+            <TextBox x:Name="Editor" Text="{Binding Text,UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource Prose}" FontSize="{Binding Size}" TextBlock.LineHeight="{Binding TargetHeight}"
+              GotKeyboardFocus="EditorEnter" LostKeyboardFocus="EditorLeave" AutomationProperties.Name="{ui:LocalizedText '译文'}"/>
+           </DockPanel>
+          </Border>
+         </Grid>
+        </Border>
+        <DataTemplate.Triggers>
+         <DataTrigger Binding="{Binding Active}" Value="True"><Setter TargetName="Pair" Property="Background" Value="{DynamicResource FocusTint}"/></DataTrigger>
+         <Trigger SourceName="Pair" Property="IsMouseOver" Value="True"><Setter TargetName="Pair" Property="Background" Value="{DynamicResource FocusTint}"/></Trigger>
+         <DataTrigger Binding="{Binding Narrow}" Value="True">
+          <Setter TargetName="SourceCell" Property="Grid.ColumnSpan" Value="2"/><Setter TargetName="SourceCell" Property="Padding" Value="20,8,20,2"/>
+          <Setter TargetName="Destination" Property="Grid.Row" Value="1"/><Setter TargetName="Destination" Property="Grid.Column" Value="0"/><Setter TargetName="Destination" Property="Grid.ColumnSpan" Value="2"/>
+         </DataTrigger>
+         <Trigger SourceName="Destination" Property="IsMouseOver" Value="True"><Setter TargetName="LineTools" Property="IsHitTestVisible" Value="True"/></Trigger>
+         <Trigger SourceName="LineTools" Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="LineTools" Property="IsHitTestVisible" Value="True"/></Trigger>
+         <DataTrigger Binding="{Binding Touched}" Value="True"><Setter TargetName="LineTools" Property="IsHitTestVisible" Value="True"/></DataTrigger>
+        </DataTemplate.Triggers>
+       </DataTemplate>
+      </ListBox.ItemTemplate>
+     </ListBox>
+     <StackPanel x:Name="EmptyPaper" Grid.ColumnSpan="2" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+      <TextBlock x:Name="EmptyTitle" Foreground="{DynamicResource Muted}" Margin="0,0,0,12"/>
+      <Button x:Name="ResetFilter" Click="ResetClick" Content="{ui:LocalizedText '显示全部段落'}"/>
+     </StackPanel>
+    </Grid>
+    <Border x:Name="ChapterSidebar" Background="{DynamicResource FocusSide}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,1,0" Padding="12,14,10,0" HorizontalAlignment="Left" Width="275">
+     <DockPanel>
+      <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+       <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+        <Button x:Name="DirectoryView" Style="{StaticResource IconButton}" Click="SetDirectory"/>
+        <Button x:Name="Multi" Style="{StaticResource CompactButton}" Click="ToggleMulti">
+         <Grid>
+          <TextBlock x:Name="MultiLabel" Text="{ui:LocalizedText '多选'}" VerticalAlignment="Center"/>
+          <TextBlock x:Name="MultiBack" Text="&#xE72B;" FontFamily="Segoe MDL2 Assets" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
+         </Grid>
+        </Button>
+       </StackPanel>
+       <TextBlock x:Name="NavTitle" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="16"/>
+      </DockPanel>
+      <WrapPanel DockPanel.Dock="Top" x:Name="MultiTools" Visibility="Collapsed" Margin="0,0,0,8">
+       <TextBlock x:Name="MultiCount" VerticalAlignment="Center" Margin="2,0,6,0"/>
+       <Button Style="{StaticResource Small}" Click="SelectNav" Tag="All" Content="{ui:LocalizedText '全选'}"/>
+       <Button Style="{StaticResource Small}" Click="SelectNav" Tag="None" Content="{ui:LocalizedText '清空'}"/>
+      </WrapPanel>
+      <Border DockPanel.Dock="Top" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="8" Background="{DynamicResource Paper}" Margin="0,0,3,10">
+       <Grid>
+        <TextBlock x:Name="SearchHint" Margin="10,0" VerticalAlignment="Center" Foreground="{DynamicResource Muted}" IsHitTestVisible="False"/>
+        <TextBox x:Name="NavSearch" TextChanged="SearchChanged" Background="Transparent" BorderThickness="0" AutomationProperties.Name="{ui:LocalizedText '搜索'}"/>
+       </Grid>
+      </Border>
+      <Grid>
+       <TextBlock x:Name="NavEmpty" Text="{ui:LocalizedText '未找到匹配项'}" Foreground="{DynamicResource Muted}" TextWrapping="NoWrap" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,22"/>
+       <ListBox x:Name="DirectoryRows" ItemContainerStyle="{StaticResource FlatRow}" VirtualizingPanel.ScrollUnit="Pixel">
+        <ListBox.ItemTemplate>
+         <DataTemplate>
+          <Button x:Name="NavButton" Padding="0" HorizontalContentAlignment="Stretch" BorderThickness="0" Margin="2" ToolTip="{Binding Preview}" AutomationProperties.Name="{Binding Preview}" Click="ChooseItem">
+           <Button.Style><Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/></Style></Button.Style>
+           <Button.Template><ControlTemplate TargetType="Button">
+            <Border x:Name="Frame" Padding="4,6" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="7">
+             <ContentPresenter/>
+            </Border>
+            <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource Accent}"/></Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource Focus}"/></Trigger></ControlTemplate.Triggers>
+           </ControlTemplate></Button.Template>
+           <Grid>
+            <StackPanel>
+             <DockPanel x:Name="NavLine"><TextBlock x:Name="Num" Text="{Binding Number}" Foreground="{DynamicResource Accent}" Margin="2,0,8,0"/><TextBlock x:Name="Caption" Text="{Binding Title}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/></DockPanel>
+             <TextBlock x:Name="NavDetail" Text="{Binding Detail}" HorizontalAlignment="Left" Margin="27,3,0,0" FontSize="11" Foreground="{DynamicResource Muted}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
+            </StackPanel>
+            <CheckBox x:Name="Mark" IsChecked="{Binding Checked,Mode=OneWay}" Visibility="{Binding Mark}" HorizontalAlignment="Right" VerticalAlignment="Top" IsHitTestVisible="False" Focusable="False"><CheckBox.LayoutTransform><ScaleTransform ScaleX=".72" ScaleY=".72"/></CheckBox.LayoutTransform></CheckBox>
+           </Grid>
+          </Button>
+          <DataTemplate.Triggers>
+           <DataTrigger Binding="{Binding Tiles}" Value="True">
+            <Setter TargetName="NavLine" Property="HorizontalAlignment" Value="Center"/>
+            <Setter TargetName="Caption" Property="Visibility" Value="Collapsed"/><Setter TargetName="Num" Property="HorizontalAlignment" Value="Center"/><Setter TargetName="Num" Property="Margin" Value="0"/>
+            <Setter TargetName="NavDetail" Property="HorizontalAlignment" Value="Center"/><Setter TargetName="NavDetail" Property="Margin" Value="0,3,0,0"/><Setter TargetName="NavDetail" Property="FontSize" Value="10"/>
+            <Setter TargetName="NavButton" Property="Background" Value="{DynamicResource Paper}"/><Setter TargetName="NavButton" Property="BorderBrush" Value="{DynamicResource Line}"/>
+           </DataTrigger>
+           <DataTrigger Binding="{Binding Current}" Value="True"><Setter TargetName="NavButton" Property="Background" Value="{DynamicResource Selection}"/></DataTrigger>
+           <DataTrigger Binding="{Binding Checked}" Value="True"><Setter TargetName="NavButton" Property="BorderBrush" Value="{DynamicResource Accent}"/></DataTrigger>
+          </DataTemplate.Triggers>
+         </DataTemplate>
+        </ListBox.ItemTemplate>
+       </ListBox>
+      </Grid>
+     </DockPanel>
+    </Border>
+   </Grid>
+   <StackPanel x:Name="UndoNotices" Grid.Row="2" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,14"/>
+  </Grid>
+  <Grid x:Name="TasksPage" Grid.Row="1" Visibility="Collapsed" Margin="22,20">
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+   <TextBlock Text="{ui:LocalizedText '任务'}" Style="{StaticResource Heading}" Margin="0,0,0,14"/>
+   <WrapPanel Grid.Row="1" Margin="0,0,0,10">
+     <Button x:Name="JobPauseButton" Content="{ui:LocalizedText '暂停当前任务'}" Click="PauseClick" IsEnabled="False"/>
+     <Button x:Name="JobPauseWaitingButton" Content="{ui:LocalizedText '暂停所选等待任务'}" Click="PauseWaitingClick" Visibility="Collapsed"/>
+    <Button x:Name="JobResumeButton" Content="{ui:LocalizedText '继续所选任务或批次'}" Style="{StaticResource Primary}" Click="ResumeClick" IsEnabled="False"/>
+    <Button x:Name="JobDeleteButton" Content="&#xE74D;" Style="{StaticResource IconButton}" Foreground="{DynamicResource Warning}"
+            ToolTip="{ui:LocalizedText '删除所选任务'}" AutomationProperties.Name="{ui:LocalizedText '删除所选任务'}" Click="DeleteJobsClick" IsEnabled="False"/>
+    <TextBlock x:Name="JobSelectedCount" VerticalAlignment="Center" Margin="4,0,0,0" Style="{StaticResource Caption}"/>
+   </WrapPanel>
+   <Grid Grid.Row="2">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+    <TextBlock x:Name="QueueStateNotice" Style="{StaticResource Caption}" Margin="0,0,0,8" Visibility="Collapsed"/>
+    <Border Grid.Row="1" Style="{StaticResource Card}">
+     <ListBox x:Name="Jobs" SelectionMode="Multiple" SelectionChanged="JobSelectionChanged" AutomationProperties.Name="{ui:LocalizedText '翻译任务记录'}">
+      <ListBox.ItemTemplate><DataTemplate>
+       <DockPanel Margin="2">
+        <CheckBox DockPanel.Dock="Left" IsChecked="{Binding IsSelected, Mode=OneWay, RelativeSource={RelativeSource AncestorType=ListBoxItem}}"
+                  IsHitTestVisible="False" Focusable="False" VerticalAlignment="Center" Margin="0,0,8,0"/>
+        <TextBlock Text="{Binding Detail}" TextWrapping="Wrap"/>
+       </DockPanel>
+      </DataTemplate></ListBox.ItemTemplate>
+     </ListBox>
+    </Border>
+   </Grid>
+  </Grid>
+
+  <Grid x:Name="MaterialsPage" Grid.Row="1" Margin="16,10" Visibility="Collapsed" SizeChanged="GlossarySize" PreviewKeyDown="GlossaryKey">
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+   <DockPanel Margin="0,0,0,6">
+    <RadioButton Style="{StaticResource Navigation}" Content="{ui:LocalizedText '词汇表'}" Tag="全部" GroupName="SheetMode" IsChecked="True" Checked="MaterialSectionChanged" x:Name="SheetTab"/>
+    <RadioButton Style="{StaticResource Navigation}" Content="{ui:LocalizedText '语调与文风'}" Tag="文风" GroupName="SheetMode" Checked="MaterialSectionChanged"/>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+     <Button x:Name="UndoSheet" Style="{StaticResource IconButton}" Content="&#xE7A7;" ToolTip="{ui:LocalizedText '撤销词表修改'}" AutomationProperties.Name="{ui:LocalizedText '撤销词表修改'}" Click="UndoSheetClick"/>
+     <Button  Style="{StaticResource IconButton}" Content="&#xE896;" ToolTip="{ui:LocalizedText '导出词汇表 JSON'}" AutomationProperties.Name="{ui:LocalizedText '导出词汇表 JSON'}" Click="ExportSheetClick"/>
+     <Button  Content="{ui:LocalizedText '使用规则'}" Style="{StaticResource CompactButton}" Click="ToggleRules"/>
+    </StackPanel>
+   </DockPanel>
+   <DockPanel Grid.Row="1" Margin="2,1,0,11" x:Name="SheetHeader">
+    <WrapPanel DockPanel.Dock="Right" x:Name="SheetActions" VerticalAlignment="Center">
+     <Button  Content="{ui:LocalizedText '＋ 新增词条'}" Style="{StaticResource CompactButton}" Click="AddTermClick"/>
+         <Button x:Name="CompactMaterialsButton"  Height="34" Margin="0,0,8,0"
+            ToolTip="{ui:LocalizedText '本地筛选整本书的词条，包括旧版批量审阅的记录。只收起，不删除，不改译文。'}"
+            Click="CompactMaterialsClick"/>
+
+         <Button x:Name="ApplyAllMaterialsButton"  Height="34" Margin="0,0,8,0"
+            Content="{ui:LocalizedText '全部应用'}" ToolTip="{ui:LocalizedText '对本书当前语言的全部译文统一已知译名，保留原文段落不变。'}"
+            Click="ApplyAllMaterialsClick"/>
+
+         <Button x:Name="GenerateMaterialsButton"  Style="{StaticResource Primary}" Height="34" FontSize="14"
+            Margin="0" Padding="12,4" AutomationProperties.Name="{ui:LocalizedText 'AI编写'}" Click="GenerateMaterialsClick">
+     <StackPanel Orientation="Horizontal">
+      <Path Width="16" Height="16" Stretch="Uniform" Margin="0,0,7,0" VerticalAlignment="Center"
+            Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+            Data="M8,3 Q9,10 15,11 Q9,12 8,19 Q7,12 1,11 Q7,10 8,3 Z M16,0 Q16.5,4 20,4.5 Q16.5,5 16,9 Q15.5,5 12,4.5 Q15.5,4 16,0 Z M17,13 Q17.5,16 20,16.5 Q17.5,17 17,20 Q16.5,17 14,16.5 Q16.5,16 17,13 Z"/>
+      <TextBlock Text="{ui:LocalizedText 'AI编写'}" VerticalAlignment="Center"/>
+     </StackPanel>
+    </Button>
+
+    </WrapPanel>
+    <Border Background="{DynamicResource Accent}" Width="40" Height="56" CornerRadius="4" Margin="0,0,13,0" x:Name="SheetSpine">
+     <Grid><TextBlock Text="V" FontFamily="{StaticResource HeadingFont}" Foreground="White" FontSize="24" VerticalAlignment="Center" HorizontalAlignment="Center"/><Image x:Name="SheetCover" Stretch="UniformToFill"/></Grid>
+    </Border>
+    <StackPanel VerticalAlignment="Center">
+     <TextBlock x:Name="MaterialBook" Style="{StaticResource Heading}" FontSize="21" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+     <DockPanel Margin="0,4,0,0">
+      <TextBlock x:Name="SheetSource" Style="{StaticResource Caption}" VerticalAlignment="Center" Margin="0,0,7,0"/>
+     <ComboBox x:Name="MaterialLanguage" Width="113" Style="{StaticResource CompactChoice}" DisplayMemberPath="Label" SelectedValuePath="Code"
+               SelectionChanged="MaterialLanguageChanged" AutomationProperties.Name="{ui:LocalizedText '词汇表目标语言'}" Margin="0,0,12,0"/>
+
+      <TextBlock x:Name="SheetMeta" Style="{StaticResource Caption}" VerticalAlignment="Center" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
+     </DockPanel>
+    </StackPanel>
+   </DockPanel>
+   <Border x:Name="SheetRules" Grid.Row="2" Style="{StaticResource Card}" Padding="9" Margin="0,0,0,8" Visibility="Collapsed">
+    <WrapPanel>
+          <TextBlock Text="{ui:LocalizedText '语体'}" VerticalAlignment="Center" Margin="0,0,5,0"/>
+     <ComboBox x:Name="MaterialRegister" Style="{StaticResource CompactChoice}" Width="124" SelectionChanged="MaterialPolicyChanged" AutomationProperties.Name="{ui:LocalizedText '目标语体'}" Margin="0,0,12,0"/>
+     <TextBlock Text="{ui:LocalizedText '虚构名称'}" VerticalAlignment="Center" Margin="0,0,5,0"/>
+     <ComboBox x:Name="MaterialNaming" Style="{StaticResource CompactChoice}" Width="124" SelectionChanged="MaterialPolicyChanged" AutomationProperties.Name="{ui:LocalizedText '虚构名称命名策略'}" Margin="0,0,12,0"/>
+     <CheckBox x:Name="UseGlossary" Content="{ui:LocalizedText '翻译及审校时使用此词汇表'}" VerticalAlignment="Center" Checked="MaterialPolicyChanged" Unchecked="MaterialPolicyChanged"/>
+
+     <TextBlock Text="{ui:LocalizedText '发送术语的最低次数'}" VerticalAlignment="Center" Margin="6,0"/>
+     <ComboBox x:Name="TermThreshold" Width="57" Style="{StaticResource CompactChoice}" SelectionChanged="MaterialPolicyChanged"/>
+    </WrapPanel>
+   </Border>
+   <Grid Grid.Row="3" x:Name="SheetBody">
+    <Grid.ColumnDefinitions><ColumnDefinition x:Name="SheetSideWidth" Width="185"/><ColumnDefinition Width="60*"/><ColumnDefinition x:Name="SheetDetailWidth" Width="33*" MaxWidth="470"/></Grid.ColumnDefinitions>
+    <Border x:Name="SheetSide" Style="{StaticResource Card}" Padding="9,14" CornerRadius="13,0,0,13">
+     <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel>
+      <TextBlock Text="{ui:LocalizedText '工作区'}" Style="{StaticResource Caption}" Margin="9,0,0,7"/>
+      <StackPanel x:Name="SheetViews"/>
+      <Border Height="1" Background="{DynamicResource Line}" Margin="6,12"/>
+      <TextBlock Text="{ui:LocalizedText '词条分类'}" Style="{StaticResource Caption}" Margin="9,0,0,7"/>
+      <StackPanel x:Name="SheetCategories"/>
+      <Button Content="{ui:LocalizedText '收录策略'}" Click="ToggleRules" Margin="5,16,5,0"/>
+     </StackPanel></ScrollViewer>
+    </Border>
+    <Border Grid.Column="1" Style="{StaticResource Card}" CornerRadius="0,13,13,0" Padding="12,12,9,6">
+     <DockPanel>
+      <DockPanel DockPanel.Dock="Top" Margin="1,0,0,10">
+       <Button x:Name="SideToggle" Style="{StaticResource IconButton}" Content="&#xE700;" ToolTip="{ui:LocalizedText '工作区'}" AutomationProperties.Name="{ui:LocalizedText '工作区'}" Click="ToggleSide"/>
+       <Button x:Name="KeepCategory" Click="KeepCategoryClick" DockPanel.Dock="Right" Style="{StaticResource CompactButton}"/>
+       <TextBlock x:Name="SheetTitle" Style="{StaticResource SectionTitle}" VerticalAlignment="Center" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
+      </DockPanel>
+      <DockPanel DockPanel.Dock="Top" Margin="0,0,0,9">
+       <ComboBox x:Name="TermSort" DockPanel.Dock="Right" Width="102" Style="{StaticResource CompactChoice}" SelectionChanged="MaterialFilterChanged" AutomationProperties.Name="{ui:LocalizedText '排序'}"/>
+       <ComboBox x:Name="TermIssue" DockPanel.Dock="Right" Width="108" Style="{StaticResource CompactChoice}" SelectionChanged="MaterialFilterChanged" Margin="6,0" AutomationProperties.Name="{ui:LocalizedText '筛选'}"/>
+       <Border CornerRadius="7" Background="{DynamicResource Paper}" BorderBrush="{DynamicResource Line}" BorderThickness="1">
+        <DockPanel><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE721;" VerticalAlignment="Center" Margin="9,0,1,0" Foreground="{DynamicResource Muted}"/>
+         <Grid><TextBox x:Name="TermSearch" BorderThickness="0" Background="Transparent" Padding="6,1" TextChanged="MaterialFilterChanged" AutomationProperties.Name="{ui:LocalizedText '搜索词汇'}"/>
+          <TextBlock x:Name="SheetHint" Text="{ui:LocalizedText '搜索原词、译名、别名…'}" Margin="7,0" VerticalAlignment="Center" IsHitTestVisible="False" Style="{StaticResource Caption}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+         </Grid></DockPanel></Border>
+      </DockPanel>
+      <WrapPanel x:Name="SheetBatch" DockPanel.Dock="Top" Visibility="Collapsed">
+       <TextBlock x:Name="SheetChosen" VerticalAlignment="Center" Margin="6,0"/>
+       <Button  Content="{ui:LocalizedText '批量采用'}" Style="{StaticResource CompactButton}" Click="AcceptMany"/><Button  Content="{ui:LocalizedText '移入候选池'}" Style="{StaticResource CompactButton}" Click="ParkMany"/><Button  Content="{ui:LocalizedText '忽略'}" Style="{StaticResource CompactButton}" Click="IgnoreMany"/>
+       <Button x:Name="DeleteSheetSelection" Content="&#xE74D;" Style="{StaticResource IconButton}" Foreground="#D32F38"
+               ToolTip="{ui:LocalizedText '移除所选条目'}" AutomationProperties.Name="{ui:LocalizedText '移除所选条目'}" Click="DeleteSheetSelectionClick"/>
+      </WrapPanel>
+      <Grid DockPanel.Dock="Top" Margin="8,5,15,8">
+       <Grid.ColumnDefinitions><ColumnDefinition Width="27"/><ColumnDefinition Width="1.15*"/><ColumnDefinition/><ColumnDefinition Width="46"/><ColumnDefinition Width="78"/></Grid.ColumnDefinitions>
+       <CheckBox x:Name="SelectSheet" Click="SelectSheetClick" ToolTip="{ui:LocalizedText '全选当前结果'}"/>
+       <TextBlock Grid.Column="1" Text="{ui:LocalizedText '原词 / 分类'}" Style="{StaticResource Caption}" /><TextBlock Grid.Column="2" Text="{ui:LocalizedText '译名'}" Style="{StaticResource Caption}" /><TextBlock Grid.Column="3" Text="{ui:LocalizedText '出现'}" Style="{StaticResource Caption}" HorizontalAlignment="Center"/><TextBlock Grid.Column="4" Text="{ui:LocalizedText '状态'}" Style="{StaticResource Caption}" HorizontalAlignment="Center"/>
+      </Grid>
+      <TextBlock x:Name="SheetFoot" DockPanel.Dock="Bottom" Style="{StaticResource Caption}" Margin="6,7"/>
+      <Grid>
+       <ListBox x:Name="MaterialTerms" MouseLeftButtonUp="OpenSheetDetail" MouseDoubleClick="EditTermClick" SelectionChanged="SheetSelected" AutomationProperties.Name="{ui:LocalizedText '词汇表条目'}">
+        <ListBox.ItemTemplate><DataTemplate>
+         <Grid MinHeight="48">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="27"/><ColumnDefinition Width="1.15*"/><ColumnDefinition/><ColumnDefinition Width="46"/><ColumnDefinition Width="78"/></Grid.ColumnDefinitions>
+          <CheckBox Click="SheetTick" IsChecked="{Binding Tick}" VerticalAlignment="Center" AutomationProperties.Name="{Binding Source}"/>
+          <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,8,0">
+           <TextBlock Text="{Binding Source}" FontFamily="{StaticResource HeadingFont}" FontSize="17" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+           <StackPanel Orientation="Horizontal"><Ellipse Fill="{Binding Dot}" Width="7" Height="7" Margin="0,0,6,0"/><TextBlock Text="{Binding GroupLabel}" Style="{StaticResource Caption}"/></StackPanel>
+          </StackPanel>
+          <TextBlock Grid.Column="2" VerticalAlignment="Center" Text="{Binding RenderingText}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+          <TextBlock Grid.Column="3" VerticalAlignment="Center" HorizontalAlignment="Center" Text="{Binding Count}" Style="{StaticResource Caption}"/>
+          <Border Grid.Column="4" VerticalAlignment="Center" HorizontalAlignment="Center" Background="{Binding BadgeColor}" CornerRadius="10" Padding="7,3"><TextBlock Text="{Binding ReviewLabel}" FontSize="12" Foreground="{Binding BadgeInk}"/></Border>
+         </Grid>
+        </DataTemplate></ListBox.ItemTemplate>
+       </ListBox>
+       <TextBlock x:Name="SheetEmpty" Text="{ui:LocalizedText '暂无匹配词条'}" Style="{StaticResource Caption}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+      </Grid>
+     </DockPanel>
+    </Border>
+    <Border Grid.Column="2" Style="{StaticResource Card}" Margin="10,0,0,0" Padding="14" x:Name="SheetDetail">
+     <DockPanel>
+      <DockPanel DockPanel.Dock="Top" Margin="0,0,0,9">
+       <Button x:Name="CloseSheetDetail" Style="{StaticResource IconButton}" Content="&#xE72B;" ToolTip="{ui:LocalizedText '返回'}" AutomationProperties.Name="{ui:LocalizedText '返回'}" Click="HideSheetDetail"/>
+       <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+        <TextBlock x:Name="SheetPosition" VerticalAlignment="Center" Style="{StaticResource Caption}"/>
+        <Button x:Name="SheetPrev" Style="{StaticResource IconButton}" Content="&#xE76B;" ToolTip="{ui:LocalizedText '上一条'}" AutomationProperties.Name="{ui:LocalizedText '上一条'}" Click="StepSheet"/><Button x:Name="SheetNext" Style="{StaticResource IconButton}" Content="&#xE76C;" ToolTip="{ui:LocalizedText '下一条'}" AutomationProperties.Name="{ui:LocalizedText '下一条'}" Click="StepSheet"/>
+       </StackPanel>
+       <TextBlock Text="{ui:LocalizedText '词条详情'}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+      </DockPanel>
+      <WrapPanel DockPanel.Dock="Bottom" Margin="0,9,0,0" x:Name="SheetCommit">
+       <Button x:Name="IgnoreOne" Content="{ui:LocalizedText '忽略'}" Style="{StaticResource CompactButton}" Click="IgnoreSheet"/><Button x:Name="AdoptOne" Content="{ui:LocalizedText '采用并继续'}" Style="{StaticResource Primary}" Click="AdoptSheet"/>
+      </WrapPanel>
+      <ScrollViewer VerticalScrollBarVisibility="Auto" x:Name="SheetScroll">
+       <StackPanel x:Name="SheetInspector" Margin="0,0,6,0">
+        <TextBlock x:Name="SheetWord" Style="{StaticResource Heading}" FontSize="25" TextWrapping="Wrap"/>
+        <TextBlock x:Name="SheetInfo" Style="{StaticResource Caption}" Margin="0,5,0,10"/>
+        <TextBlock x:Name="SheetNote" TextWrapping="Wrap" Foreground="{DynamicResource Muted}"/>
+        <TextBlock Text="{ui:LocalizedText '统一译名'}" Margin="0,15,0,6" FontWeight="SemiBold"/>
+        <StackPanel x:Name="SheetChoices"/>
+        <Border BorderThickness="1" BorderBrush="{DynamicResource Line}" CornerRadius="8" Margin="0,5">
+         <TextBox x:Name="SheetTarget" BorderThickness="0" Background="Transparent" AutomationProperties.Name="{ui:LocalizedText '译名'}" TextWrapping="Wrap"/>
+        </Border>
+        <DockPanel Margin="0,10,0,6">
+         <StackPanel Orientation="Horizontal" DockPanel.Dock="Right"><Button x:Name="ExamplePrev" Style="{StaticResource IconButton}" Content="&#xE76B;" ToolTip="{ui:LocalizedText '上一处'}" AutomationProperties.Name="{ui:LocalizedText '上一处'}" Click="StepExample"/><Button x:Name="ExampleNext" Style="{StaticResource IconButton}" Content="&#xE76C;" ToolTip="{ui:LocalizedText '下一处'}" AutomationProperties.Name="{ui:LocalizedText '下一处'}" Click="StepExample"/></StackPanel>
+         <TextBlock x:Name="SheetExampleTitle" VerticalAlignment="Center" FontWeight="SemiBold"/>
+        </DockPanel>
+        <Border Background="{DynamicResource Page}" Padding="11" CornerRadius="9">
+         <StackPanel>
+          <TextBlock x:Name="SheetChapter" Style="{StaticResource Caption}" TextWrapping="Wrap"/>
+          <TextBlock x:Name="SheetOriginal" FontFamily="{StaticResource HeadingFont}" FontSize="16" TextWrapping="Wrap" Margin="0,7"/>
+          <TextBlock x:Name="SheetTranslation" TextWrapping="Wrap" Foreground="{DynamicResource Muted}"/>
+         </StackPanel>
+        </Border>
+        <WrapPanel Margin="0,11,0,0">
+         <Button  Content="{ui:LocalizedText '编辑词条'}" Style="{StaticResource CompactButton}" Click="EditTermClick"/><Button  Content="{ui:LocalizedText '移入候选池'}" Style="{StaticResource CompactButton}" Click="ParkOne"/><Button  Style="{StaticResource IconButton}" Content="&#xE74D;" ToolTip="{ui:LocalizedText '移除所选条目'}" AutomationProperties.Name="{ui:LocalizedText '移除所选条目'}" Click="RemoveTermClick"/>
+        </WrapPanel>
+       </StackPanel>
+      </ScrollViewer>
+     </DockPanel>
+    </Border>
+   </Grid>
+     <Border Grid.Row="3" Style="{StaticResource Card}" Visibility="{Binding Visibility,ElementName=StyleEditor}">
+     <ScrollViewer x:Name="StyleEditor" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+      <StackPanel>
+       <TextBlock Text="{ui:LocalizedText '文风说明'}" Style="{StaticResource SectionTitle}" Margin="0,0,0,5"/>
+       <TextBox x:Name="Voice" AcceptsReturn="True" TextWrapping="Wrap" Height="172" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="{ui:LocalizedText '文风说明'}" LostKeyboardFocus="VoiceLostFocus"/>
+       <UniformGrid x:Name="StyleFields" Columns="2" Margin="0,6,0,0"/>
+      </StackPanel>
+     </ScrollViewer>
+     </Border>
+  </Grid>
+
+  <ScrollViewer x:Name="SettingsPage" Grid.Row="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" Margin="22,20">
+   <StackPanel MaxWidth="900" HorizontalAlignment="Left">
+    <TextBlock Text="{ui:LocalizedText '设置'}" Style="{StaticResource Heading}" Margin="0,0,0,16"/>
+    <Border Style="{StaticResource Card}" Width="770" MaxWidth="{Binding ActualWidth, ElementName=SettingsPage}" Margin="0,0,0,12">
+     <StackPanel>
+      <TextBlock Text="{ui:LocalizedText '界面语言'}" Style="{StaticResource SectionTitle}" Margin="0,0,0,8"/>
+      <ComboBox x:Name="InterfaceLanguage" Width="190" HorizontalAlignment="Left" DisplayMemberPath="Label" SelectedValuePath="Code"
+                SelectionChanged="InterfaceLanguageChanged" AutomationProperties.Name="{ui:LocalizedText '界面语言'}"/>
+     </StackPanel>
+    </Border>
+    <Border Style="{StaticResource Card}" Width="770" MaxWidth="{Binding ActualWidth, ElementName=SettingsPage}" Margin="0,0,0,12">
+     <StackPanel>
+      <TextBlock Text="{ui:LocalizedText '主题颜色'}" Style="{StaticResource SectionTitle}" Margin="0,0,0,10"/>
+      <UniformGrid x:Name="ThemeSwatches" Columns="6"/>
+     </StackPanel>
+    </Border>
+    <Border Style="{StaticResource Card}" Width="770" MaxWidth="{Binding ActualWidth, ElementName=SettingsPage}">
+     <StackPanel>
+      <TextBlock Text="{ui:LocalizedText 'AI 服务与模型'}" Style="{StaticResource SectionTitle}"/>
+      <TextBlock Text="{ui:LocalizedText '使用 AI 翻译或生成词汇表时，仅向你选定的服务发送需要处理的正文与素材。'}" Style="{StaticResource Caption}" Margin="0,8,0,11"/>
+      <ComboBox x:Name="Services" Width="295" HorizontalAlignment="Left" DisplayMemberPath="Label"
+                SelectionChanged="ServiceChanged" AutomationProperties.Name="{ui:LocalizedText 'AI 服务'}"/>
+      <StackPanel x:Name="SiwcControls" Margin="0,12,0,0">
+       <TextBlock Text="{ui:LocalizedText '通过默认浏览器登录。Verso 使用账户邮箱区分授权，将身份与令牌加密存放在此 Windows 用户下。可退出登录或在 ChatGPT 管理授权。'}" Style="{StaticResource Caption}" Margin="0,0,0,8"/>
+       <WrapPanel><Button Content="Continue with ChatGPT" Click="SignInClick"/><Button Content="{ui:LocalizedText '添加账户'}" Click="AddAccountClick"/>
+        <Button Content="{ui:LocalizedText '退出登录'}" Click="SignOutClick"/><Button Content="{ui:LocalizedText '管理 ChatGPT 用量'}" Click="ChatGptUsageClick"/></WrapPanel>
+       <ComboBox x:Name="Accounts" Width="340" Margin="0,7,0,0" HorizontalAlignment="Left" DisplayMemberPath="Account" SelectionChanged="AccountChanged" AutomationProperties.Name="{ui:LocalizedText 'ChatGPT 账户'}"/>
+      </StackPanel>
+      <StackPanel x:Name="ApiControls" Margin="0,12,0,0">
+       <TextBlock Text="{ui:LocalizedText '兼容 API 地址（含版本路径）'}" Margin="0,0,0,4"/>
+       <TextBox x:Name="ApiBase" Text="https://api.openai.com/v1" AutomationProperties.Name="{ui:LocalizedText 'API 基础地址'}"/>
+       <TextBlock Text="{ui:LocalizedText 'API 密钥'}" Margin="0,10,0,4"/>
+       <PasswordBox x:Name="ApiKey" MinHeight="32" AutomationProperties.Name="{ui:LocalizedText 'API 密钥'}"/>
+       <WrapPanel Margin="0,7,0,0"><Button Content="{ui:LocalizedText '保存密钥'}" Click="StoreKeyClick"/><Button Content="{ui:LocalizedText '移除密钥'}" Click="RemoveKeyClick"/></WrapPanel>
+      </StackPanel>
+      <StackPanel x:Name="AntigravityControls" Margin="0,12,0,0">
+       <TextBlock Text="{ui:LocalizedText 'Google Antigravity 官方 CLI（agy.exe）路径'}" Margin="0,0,0,4"/>
+       <DockPanel><Button DockPanel.Dock="Right" Content="{ui:LocalizedText '浏览…'}" Click="BrowseAgyClick"/><TextBox x:Name="AgyPath" AutomationProperties.Name="{ui:LocalizedText 'Antigravity 可执行文件路径'}"/></DockPanel>
+       <TextBlock Text="{ui:LocalizedText '在官方 CLI 完成登录。Verso 检查本机 CLI 所支持的权限隔离。'}" Style="{StaticResource Caption}" Margin="0,5,0,0"/>
+      </StackPanel>
+      <TextBlock Text="{ui:LocalizedText '模型'}" Margin="0,15,0,4"/>
+      <DockPanel><Button DockPanel.Dock="Right" Content="{ui:LocalizedText '刷新模型'}" Click="ModelsClick"/>
+       <ComboBox x:Name="Models" DisplayMemberPath="Label" IsEditable="True" AutomationProperties.Name="{ui:LocalizedText '模型'}"/></DockPanel>
+      <TextBlock x:Name="ConnectionLabel" Style="{StaticResource Caption}" Margin="0,7,0,0"/>
+      <TextBlock Text="{ui:LocalizedText '离开设置时自动保存服务与模型。'}" Style="{StaticResource Caption}" Margin="0,4,0,0"/>
+     </StackPanel>
+    </Border>
+    <Border Style="{StaticResource Card}" Width="770" MaxWidth="{Binding ActualWidth, ElementName=SettingsPage}" Margin="0,12,0,0">
+     <StackPanel>
+      <TextBlock Text="{ui:LocalizedText '数据保存位置'}" Style="{StaticResource SectionTitle}"/>
+      <TextBlock Text="{ui:LocalizedText '书库副本、译文和历史、任务进度、词汇表、文风、阅读记录、偏好设置和临时文件随工作区保存。'}" TextWrapping="Wrap" Style="{StaticResource Caption}" Margin="0,4,0,7"/>
+      <DockPanel><Button DockPanel.Dock="Right" Content="{ui:LocalizedText '选择文件夹…'}" Click="WorkspaceClick"/>
+       <TextBlock x:Name="WorkspacePath" VerticalAlignment="Center" TextWrapping="Wrap"/></DockPanel>
+      <DockPanel x:Name="PendingMove" Margin="0,8,0,0" Visibility="Collapsed">
+       <Button DockPanel.Dock="Right" Content="{ui:LocalizedText '取消迁移'}" Click="CancelMoveClick"/>
+       <StackPanel><TextBlock Text="{ui:LocalizedText '完全退出并重启后迁移至'}" Style="{StaticResource Caption}"/>
+        <TextBlock x:Name="PendingPath" TextWrapping="Wrap"/></StackPanel>
+      </DockPanel>
+      <TextBlock Text="{ui:LocalizedText '词汇表和文风副本自动同步到工作区下的 Materials 文件夹。'}" Style="{StaticResource Caption}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+     </StackPanel>
+    </Border>
+    <Button Content="{ui:LocalizedText '查看本地数据目录'}" HorizontalAlignment="Left" Margin="0,12,0,0" Click="DataFolderClick"/>
+   </StackPanel>
+  </ScrollViewer>
+
+  <Border x:Name="Footer" Grid.Row="2" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Background="{DynamicResource Paper}">
+   <DockPanel Margin="22,0">
+    <StackPanel x:Name="Counters" Orientation="Horizontal" DockPanel.Dock="Left" Visibility="Collapsed" VerticalAlignment="Center"/>
+    <TextBlock x:Name="KeyHint" DockPanel.Dock="Right" Text="Alt ↑ ↓    ·    Ctrl ↵    ·    F11" Style="{StaticResource Caption}" VerticalAlignment="Center" Visibility="Collapsed"/>
+    <ProgressBar x:Name="TaskProgress" DockPanel.Dock="Right" Height="5" Width="70" Margin="6,0,8,0" Visibility="Collapsed" VerticalAlignment="Center" Foreground="{DynamicResource Accent}"/>
+    <TextBlock MouseLeftButtonDown="StatusDetails" Cursor="Hand" x:Name="Status" Style="{StaticResource Caption}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" AutomationProperties.LiveSetting="Polite"/>
+   </DockPanel>
+  </Border>
+ </Grid>
+ <Grid x:Name="ReadLayer" Visibility="Collapsed" Background="{DynamicResource ReadPaper}" ClipToBounds="True"
+   PreviewMouseMove="ReaderPointer" PreviewMouseWheel="ReaderWheel" SizeChanged="ReaderSized">
+  <Grid.Resources>
+   <Style x:Key="ReadButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+    <Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="Foreground" Value="{DynamicResource Ink}"/><Setter Property="Padding" Value="9,3"/>
+    <Setter Property="Margin" Value="2,1"/><Setter Property="FontSize" Value="15"/>
+   </Style>
+   <Style x:Key="ReadIcon" TargetType="Button" BasedOn="{StaticResource ReadButton}">
+    <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/><Setter Property="FontSize" Value="17"/>
+   </Style>
+  </Grid.Resources>
+  <ListBox x:Name="Pages" Background="Transparent" BorderThickness="0" ScrollViewer.VerticalScrollBarVisibility="Hidden" ScrollViewer.CanContentScroll="True"
+     VirtualizingPanel.ScrollUnit="Pixel" VirtualizingPanel.CacheLength="1" VirtualizingPanel.VirtualizationMode="Standard"
+     ScrollViewer.PanningMode="VerticalOnly" ScrollViewer.ScrollChanged="PageScrolled" PreviewMouseLeftButtonDown="ReadDown" PreviewMouseLeftButtonUp="ReadUp">
+   <ListBox.ItemContainerStyle>
+    <Style TargetType="ListBoxItem"><Setter Property="Focusable" Value="False"/>
+     <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem"><ContentPresenter/></ControlTemplate></Setter.Value></Setter>
+    </Style>
+   </ListBox.ItemContainerStyle>
+   <ListBox.ItemTemplate>
+    <DataTemplate>
+     <StackPanel Margin="{Binding Spacing}" MaxWidth="{Binding Max}" HorizontalAlignment="Stretch">
+      <TextBlock Text="{Binding Title}" Visibility="{Binding Header}" TextAlignment="Center" Margin="6,4,6,30" FontFamily="Georgia, SimSun" FontSize="{Binding TitleSize}" Foreground="{DynamicResource Ink}"/>
+      <Grid>
+       <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="{Binding Gap}"/><ColumnDefinition Width="{Binding Second}"/></Grid.ColumnDefinitions>
+       <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+       <TextBox IsReadOnly="True" IsTabStop="False" Focusable="True" Padding="0" BorderThickness="0" Background="Transparent" VerticalContentAlignment="Top"
+           TextWrapping="Wrap" Text="{Binding Left,Mode=OneWay}" FontFamily="Georgia, SimSun, Microsoft YaHei UI" FontSize="{Binding Size}" TextBlock.LineHeight="{Binding Height}" Foreground="{DynamicResource Ink}"/>
+       <TextBox IsReadOnly="True" IsTabStop="False" Padding="0" BorderThickness="0" Background="Transparent" VerticalContentAlignment="Top"
+           Grid.Row="{Binding Row}" Grid.Column="{Binding Column}" Visibility="{Binding Dual}" TextWrapping="Wrap" Text="{Binding Right,Mode=OneWay}" FontFamily="Georgia, SimSun, Microsoft YaHei UI" FontSize="{Binding Size}" TextBlock.LineHeight="{Binding Height}" Foreground="{DynamicResource Ink}"/>
+      </Grid>
+     </StackPanel>
+    </DataTemplate>
+   </ListBox.ItemTemplate>
+  </ListBox>
+  <FlowDocumentPageViewer x:Name="PagedView" Visibility="Collapsed" Background="Transparent"
+      PreviewMouseLeftButtonDown="ReadDown" PreviewMouseLeftButtonUp="ReadUp">
+   <FlowDocumentPageViewer.Template>
+    <ControlTemplate TargetType="FlowDocumentPageViewer">
+     <Grid Background="Transparent">
+      <DocumentPageView x:Name="PART_MasterPage" PageNumber="0" Stretch="None" DocumentViewerBase.IsMasterPage="True"/>
+     </Grid>
+    </ControlTemplate>
+   </FlowDocumentPageViewer.Template>
+  </FlowDocumentPageViewer>
+  <Border x:Name="ReadingBar" Visibility="Collapsed" VerticalAlignment="Top" Background="{DynamicResource Paper}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="12,10">
+   <WrapPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+    <Button x:Name="OpenToc" Content="&#xE700;" Style="{StaticResource ReadIcon}" Click="ReaderTocClick" ToolTip="{ui:LocalizedText '目录'}" AutomationProperties.Name="{ui:LocalizedText '目录'}"/>
+    <Button x:Name="SpreadButton" Style="{StaticResource ReadButton}" Click="ToggleSpread" Padding="7,3">
+     <Path x:Name="SpreadIcon" Stroke="{DynamicResource Ink}" StrokeThickness="1.5" StrokeLineJoin="Round" Width="22" Height="18" Stretch="None"/>
+    </Button>
+    <ComboBox x:Name="FlowMode" DropDownClosed="FlowMenuClosed" SelectionChanged="ReadSettingsChanged" Width="143" Margin="8,0" AutomationProperties.Name="{ui:LocalizedText '滚动模式'}"/>
+    <StackPanel x:Name="AutoTools" Orientation="Horizontal" Visibility="Collapsed">
+     <Button x:Name="PauseRead" Style="{StaticResource ReadButton}" Click="PauseReadClick"/>
+     <ComboBox x:Name="ReadSpeed" Width="95" Margin="4,0,10,0" AutomationProperties.Name="{ui:LocalizedText '速度'}"/>
+    </StackPanel>
+    <ComboBox x:Name="ReadingLayout" SelectionChanged="ReadSettingsChanged" Width="140" Margin="4,0,12,0" AutomationProperties.Name="{ui:LocalizedText '阅读布局'}"/>
+    <Button Content="A−" Style="{StaticResource ReadButton}" Click="ReadFont" Tag="-1" ToolTip="{ui:LocalizedText '缩小字号'}"/>
+    <TextBlock x:Name="ReadSize" VerticalAlignment="Center" Margin="2,0" Foreground="{DynamicResource Muted}"/>
+    <Button Content="A＋" Style="{StaticResource ReadButton}" Click="ReadFont" Tag="1" ToolTip="{ui:LocalizedText '放大字号'}"/>
+    <Button x:Name="NightButton" Style="{StaticResource ReadIcon}" Margin="15,0" Click="NightClick"/>
+    <Button x:Name="ExitFullscreenButton" Style="{StaticResource ReadIcon}" Content="&#xE73F;" Click="ImmersiveClick" ToolTip="{ui:LocalizedText '退出全屏 · Esc'}" AutomationProperties.Name="{ui:LocalizedText '退出全屏'}"/>
+   </WrapPanel>
+  </Border>
+  <Border x:Name="ReadToc" Visibility="Collapsed" HorizontalAlignment="Left" Background="{DynamicResource Paper}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,1,0" Padding="18,30,14,10">
+   <DockPanel>
+    <TextBlock DockPanel.Dock="Top" x:Name="TocBook" FontFamily="Georgia, SimSun" FontSize="21" Margin="9,0,8,22" MaxHeight="120" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Ink}"/>
+    <ListBox x:Name="ReadLinks" PreviewMouseLeftButtonUp="TocUp" PreviewKeyDown="TocKey" VirtualizingPanel.ScrollUnit="Pixel" ScrollViewer.VerticalScrollBarVisibility="Auto"/>
+   </DockPanel>
+  </Border>
+ </Grid>
+ </Grid>
+</Window>

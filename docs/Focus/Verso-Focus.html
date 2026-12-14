@@ -1,0 +1,247 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verso · 翻译工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#292635;font:14px system-ui,"Microsoft Yahei",sans-serif;--p:#6847a3;--l:#f2edfc;--b:#e8e5ed;--s:18px;background:white}header,nav,footer,.bar,.row,.cap{display:flex;align-items:center;gap:12px}header,nav,footer{padding:0 24px;border-bottom:1px solid var(--b)}header{height:64px}strong{font: bold 24px Georgia}strong i{display:inline-block;text-align:center;background:var(--p);color:white;border-radius:9px;font:23px/34px Georgia;width:34px;margin-right:8px}h1{font:19px Georgia;margin:0 0 0 12px;padding-left:24px;border-left:1px solid var(--b)}small,footer,.cap,#where{font-size:13px;color:#746e82}.end{margin-left:auto}button,select{cursor:pointer;color:inherit;background:transparent;border:1px solid transparent;font:inherit;border-radius:7px;padding:7px 11px;white-space:nowrap}button:hover,select:hover{background:#f3f1f7}button:disabled{opacity:.4;cursor:default}.outline,select{border-color:#dedbe6}.primary,.primary:hover{background:var(--p);color:white;padding:8px 19px}.primary:hover{background:#533488}nav{height:64px;gap:8px}.switch{background:#f0eef5;position:relative;padding:3px;border-radius:9px;display:flex}.switch:before{content:'';background:var(--p);position:absolute;inset:3px 50% 3px 3px;border-radius:7px;transition:transform .17s}.switch.right:before{transform:translateX(100%)}.switch button{position:relative;width:68px;background:none}.switch button[aria-pressed=true]{color:white}#where{margin-left:10px;color:var(--p)}main{display:flex;height:calc(100dvh - 166px)}aside{width:246px;flex:none;padding:16px 12px;background:#faf9fc;border-right:1px solid var(--b);overflow:auto}.bar{padding:0 6px 12px}.bar button,.purple{color:var(--p)}.item{display:flex;align-items:center;gap:9px;padding:2px 7px;border-radius:7px;margin:3px 0}.item button{flex:1;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis;padding:10px 0;background:none}.item:hover{background:#efedf4}.item.active{background:#ebe4fa;color:#583a91;font-weight:600}input{accent-color:var(--p)}.item small{font-size:12px;white-space:nowrap}article{flex:1;min-width:0;display:flex;flex-direction:column}.cap{height:54px;flex:none;border-bottom:1px solid var(--b);padding:0 26px}.cap b{color:#494357}.cap b:nth-child(2){position:absolute;left:calc(50% + 48px)}.hide aside{display:none}.hide .cap b:nth-child(2){left:46%}#paper{overflow:auto;flex:1;padding:10px 12px 60px;background:linear-gradient(to right,transparent calc(44% - 1px),var(--b) 44%,transparent 44.1%)}section{display:grid;grid-template-columns:44% 56%;border-radius:8px;margin:5px 0;position:relative}section:hover{background:#fbfafd}section.on{background:#f8f6fd;box-shadow:inset 3px 0 var(--p)}.src,.dst{padding:16px clamp(16px,2vw,46px);min-width:0}.src{font:calc(var(--s) + 2px)/1.63 Georgia,serif;color:#393442}.dst{font:var(--s)/1.85 "Songti SC",SimSun,serif}.edit{outline:none;white-space:pre-wrap;overflow-wrap:anywhere;min-height:36px;cursor:text}.edit:focus{box-shadow:0 1px #aa8fd8}.edit:empty:before{content:'点击输入译文，或使用翻译';color:#948da3;font:14px system-ui}.meta{font:12px system-ui;color:#827b91;display:flex;align-items:center;height:30px;margin-bottom:7px;gap:5px}.meta button{padding:4px 8px;color:var(--p);visibility:hidden}.on button,section:hover button,section:focus-within button{visibility:visible}.done{color:#28765b}.wait{color:#a26016}footer{height:38px;border-top:1px solid var(--b);background:#faf9fc}dialog{border:none;border-radius:14px;padding:26px;width:min(520px,92vw);color:inherit;box-shadow:0 16px 60px #23153625}dialog::backdrop{background:#20193240}h2{margin:0 0 16px;font-size:19px}p{line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}dialog .row{justify-content:flex-end;margin-top:20px}.quote{padding:12px;background:#f6f4fa;border-radius:7px;max-height:28vh;overflow:auto}#toast{position:fixed;bottom:52px;left:50%;transform:translateX(-50%);background:#332b45;color:white;border-radius:9px;padding:11px 18px}#toast:empty{display:none}
+@media(max-width:1040px){aside{width:194px}.cap b:nth-child(2){left:calc(44% + 130px)}nav,header,footer{padding:0 10px;gap:4px}.optional{display:none}.meta button{padding:3px}.src,.dst{padding:12px}.meta{gap:2px}}
+@media(max-width:800px){nav{overflow:auto}aside{position:absolute;z-index:4;height:calc(100dvh - 166px);box-shadow:6px 8px 30px #22143b16;width:230px}.cap b:nth-child(2),.hide .cap b:nth-child(2){position:static}section{display:block}#paper{background:white}.cap{padding:0 10px}h1{font-size:15px;padding-left:8px;margin:0}strong{font-size:0}.cap small{display:none}footer{font-size:11px}#where{white-space:nowrap}}
+aside{width:275px;padding:14px}.bar{gap:3px;padding:0 0 10px}.bar button{padding:5px 8px}.bar b{margin-right:auto}.bar button.chosen{background:#eae2fa}#q{width:100%;padding:9px 12px;border:1px solid #ddd9e6;border-radius:7px;margin:0 0 10px;outline-color:var(--p)}.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.tiles .item small{font-size:10px}.tiles .item{position:relative;display:block;background:white;border:1px solid var(--b);text-align:center;padding:4px 0}.tiles .item.active{border-color:var(--p);background:#eee7fc}.tiles button{display:block;text-align:center;width:100%;padding:6px 0}.tiles input{position:absolute;top:-3px;left:-4px}.item.checked{box-shadow:inset 0 0 0 1px var(--p)}.item.active{box-shadow:inset 3px 0 var(--p)}.item{gap:6px}.item input{margin:0}.item small{font-size:11px}.item button{font-size:13px}.item .bad,.bad{color:#bf4740}.item .good{color:#247656}.item .pen{color:var(--p)}.cap{display:grid;grid-template-columns:44% 1fr auto auto auto;gap:0;padding:0 20px}.cap b:nth-child(2),.hide .cap b:nth-child(2){position:static}.cap button{padding:6px}.guide{display:flex;align-items:center;padding:8px 22px;background:#f6f3fc;gap:12px;font-size:13px;color:#59457e;min-height:54px}.guide select{background:white;color:#513884}.guide button{border:1px solid #dad0ef;padding:6px 12px}body{display:flex;flex-direction:column;height:100dvh}header,nav,footer{flex:none}main{flex:1;min-height:0;height:auto}dialog label{display:block;padding:9px;background:#faf9fc;margin:5px 0;border-radius:7px}.edit{min-height:34px}.meta button{visibility:visible}.meta{gap:1px}.meta button:not(.end){padding:4px 6px}#stats button{padding:2px 6px;font-size:12px}.switch{touch-action:pan-y;user-select:none}.switch.right:before{transform:translateX(calc(100% + 0px))}.switch:before{right:calc(50% + 1px)}.switch.right:before{transform:translateX(calc(100% + 5px))}#task{color:var(--p)}.bar small{font-size:11px}#where{white-space:nowrap}nav{overflow:auto}#toast{z-index:10}.item:hover{cursor:pointer}
+@media(max-width:1100px){aside{width:240px}.guide{padding:7px 10px}.cap small{display:none}.cap{grid-template-columns:44% 1fr auto auto}.meta button{font-size:11px}.guide{gap:6px}}
+@media(max-width:800px){.guide{flex-wrap:wrap}.guide span{order:3;width:100%}aside{height:100%;top:0;left:0}main{position:relative}.cap{display:flex;gap:4px;justify-content:space-between;padding:0 6px}.cap b{font-size:11px}footer{overflow:auto;white-space:nowrap}.guide select{max-width:60vw}#stats button{padding:1px 3px}h1{font-size:13px}}
+#paper .dst .meta button{opacity:0;pointer-events:none;transition:opacity .12s}
+#paper .dst:hover .meta button,#paper .dst:has(button:focus-visible) .meta button{opacity:1;pointer-events:auto}
+#paper .dst:hover .meta button:disabled{opacity:.4}
+@media(hover:none){#paper .dst .meta button{opacity:1;pointer-events:auto}}
+#paper .dst .meta{position:sticky;top:0;background:white;z-index:1;flex-wrap:wrap;height:auto;min-height:30px}
+#paper section.on .dst .meta{background:#f8f6fd}
+#paper .dst .meta button{font-size:13px}
+#paper .dst .meta .wait{color:#99560c}#keepMain{color:var(--p);border-color:#d7c9ee}
+#toast button{color:#e2ceff;padding:3px 10px;text-decoration:underline}#toast button:hover{background:#ffffff18}
+dialog{max-height:88dvh;width:min(650px,94vw)}
+dialog.wide[open]{display:flex;flex-direction:column;width:min(1140px,94vw);height:min(840px,88dvh);padding:0;overflow:hidden}
+.wide h2{padding:22px 26px;margin:0;border-bottom:1px solid var(--b)}.wide>.row{margin:0;padding:12px 22px;border-top:1px solid var(--b)}
+.compare{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr}
+.compare>div{padding:0 24px 22px;overflow:auto;min-width:0}.compare>div+div{background:#faf9fd;border-left:1px solid var(--b)}
+.compare p{font:var(--s)/1.95 serif;margin:10px 0 20px}.compare header{position:sticky;top:0;background:inherit;padding:0;height:56px;font-weight:600;color:#614199}.compare>div:first-child{background:white}
+.compare .version{display:flex;align-items:center;gap:8px;border-top:1px solid var(--b);padding-top:10px}.version button{padding:5px 12px}.version .del{color:#be333e;font-size:21px;line-height:20px}.del:hover{background:#ffe9e9}
+#stats .active{background:#ebe1fc;color:#59318a}#filter{color:#564275}#stats{white-space:nowrap}footer{overflow:auto}
+@media(max-width:760px){.compare{display:flex;flex-direction:column;overflow:auto}.compare>div{overflow:visible;padding:0 16px}.compare p{font-size:16px}.wide h2{padding:14px}.wide>.row{flex-wrap:wrap}.compare header{z-index:1}}
+#items>p{grid-column:1/-1;white-space:nowrap;text-align:center;font-size:14px;color:#736d83;margin:24px 0}
+#reader{position:fixed;inset:0;z-index:999;background:#fcfbf7;color:#302e2b;--book:21px}
+#pages{height:100%;overflow:auto;outline:none;overscroll-behavior:contain;scrollbar-width:none;padding:clamp(66px,10vh,140px) 6vw 25vh}
+#pages h2,#pages .pair{max-width:36em;margin:auto;font:var(--book)/1.95 Georgia,"Songti SC",SimSun,serif}
+#pages h2{font-weight:bold;padding-bottom:1.6em;font-size:calc(var(--book)*1.28);text-align:center}
+#pages .pair{margin-bottom:1.25em;overflow-wrap:anywhere;white-space:pre-wrap}
+#pages .dual{display:grid;grid-template-columns:1fr 1fr;gap:5vw;max-width:72em}
+#pages .foreign{font:1.06em/1.72 Georgia,serif;color:#494641}
+#readOpen{display:grid;place-items:center;padding:9px}
+#reader{--surface:#fffef9;--line:#e7e2d9;--hover:#f0ece4;--accent:#634890;--muted:#716b64;--original:#47433f}
+#reader.night{background:#191b20;color:#dcdad3;color-scheme:dark;--surface:#22252b;--line:#393c44;--hover:#313440;--accent:#cbb7fc;--muted:#acaeb7;--original:#ccc9c1}
+#pages .foreign{color:var(--original)}#pages h2{padding:0 0 1.55em;font-weight:500;letter-spacing:.04em}
+#pages .chapter+.chapter{margin-top:16vh;border-top:1px solid var(--line);padding-top:12vh}
+#pages{padding-bottom:17vh;overflow-anchor:none}
+#reader button:hover,#reader select:hover{background:var(--hover)}
+#reader button,#reader select{display:inline-flex;align-items:center;justify-content:center;color:inherit;min-height:36px}
+#reader select{background:var(--surface);border:0;padding:6px}
+#reader button:focus-visible,#reader select:focus-visible{outline:2px solid var(--accent)}
+#readingBar,#rToc{position:absolute;top:0;left:0;background:var(--surface);box-shadow:0 6px 22px #1813270b;visibility:hidden;opacity:0;transition:transform .16s,opacity .16s,visibility .16s}
+#readingBar{right:0;display:flex;gap:clamp(4px,1vw,18px);align-items:center;justify-content:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:10px 12px;transform:translateY(-10px)}
+#readingBar .group{display:flex;align-items:center;gap:2px}
+#readingBar output{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+#readingBar i{height:20px;border-left:1px solid var(--line)}
+#rToc{bottom:0;width:min(318px,85vw);padding:35px 20px;overflow:auto;border-right:1px solid var(--line);transform:translateX(-12px)}
+#rToc h3{font:21px Georgia;margin:0 9px 26px}
+#rToc button{display:flex;justify-content:flex-start;width:100%;gap:16px;white-space:normal;text-align:left;padding:13px 10px;margin:3px 0}
+#rToc span{color:var(--muted);font:14px Georgia}
+#rToc button[aria-current=true]{background:var(--hover);color:var(--accent);font-weight:600}
+#reader.top #readingBar,#reader.left #rToc{visibility:visible;opacity:1;transform:none}
+#reader [hidden]{display:none!important}
+@media(max-width:760px){#pages .dual{display:block}#pages .dual .foreign{margin-bottom:.65em}#readOpen{margin-left:auto}body>header>button[onclick="help()"],#readingBar i{display:none}#readingBar button{padding:5px 7px}#readingBar{font-size:13px;padding:6px 2px}}
+@media(prefers-reduced-motion:reduce){#readingBar,#rToc{transition:none}}
+</style>
+<header><strong><i>V</i>Verso</strong><h1>Pessoa. Uma Biografia</h1><small class="end optional">工作台　 /　 离线演示</small><button class="purple" id="readOpen" onclick="startRead()" title="全屏阅读" aria-label="全屏阅读"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M9 4H4V9M15 4H20V9M4 15V20H9M20 15V20H15"/></svg></button><button onclick="help()">使用说明</button><button class="outline optional" onclick="report()">导出 EPUB…</button></header>
+<nav><button title="展开或收起目录" onclick="document.body.classList.toggle('hide')">☰</button><div class="switch" id="sw"><button onclick="mode(0)">章节</button><button onclick="mode(1)">段落</button></div><span id="where"></span><button id="run" class="primary" onclick="run()">翻译/重译</button><button id="keepMain" class="outline" onclick="keepScope()">保留原文</button><span class="end"></span><select aria-label="筛选段落" id="filter" onchange="filt(this.selectedIndex)"><option>全部段落</option><option>未翻译</option><option>与原文相同</option><option>疑似异常</option><option>待审校</option></select><button onclick="size(-1)">A−</button><button onclick="size(1)">A＋</button></nav>
+<div class="guide"><select aria-label="模拟场景" id="demo" onchange="loadDemo(+this.value)"></select><span id="tip"></span><button class="end" onclick="resetDemo()">重置本例</button></div>
+<main><aside id="side"><div id="tools"></div><input id="q" type="search" oninput="listItems()"><div id="items"></div></aside><article><div class="cap"><b>原文 · 葡萄牙语</b><b>译文 · 简体中文</b><small class="end" id="saved"></small><button id="prev" onclick="move(-1)">‹ 上一章</button><button id="next" onclick="move(1)">下一章 ›</button></div><div id="paper"></div></article></main>
+<footer><span id="stats"></span><span id="task"></span><span class="end optional">Alt + ↑ / ↓ 切换　　Ctrl + Enter 确认并继续</span><span>本地示例</span></footer><dialog id="box"></dialog><div id="toast" role="status"></div>
+<div hidden id="reader" role="dialog" aria-modal="true" aria-label="只读阅读"><div id="pages" tabindex="0"></div><div id="readingBar" role="toolbar" aria-label="阅读设置">
+<button title="目录 · C" aria-label="打开目录" onclick="panel('left',true)"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 6H20M4 12H20M4 18H20"/></svg></button><i></i>
+<select aria-label="滚动模式" id="flow" onchange="flowChange()"><option>连续滚动</option><option>逐章滚动</option><option>自动滚动</option></select>
+<div class="group" id="autoTools" hidden><button id="pauseRead" onclick="pauseAuto()">暂停</button><select id="speed" aria-label="自动滚动速度"><option value="14">慢速</option><option value="28" selected>中速</option><option value="46">快速</option></select></div>
+<i></i><select aria-label="原译文显示" id="layoutRead" onchange="reflow()"><option>双语对照</option><option>仅译文</option><option>仅原文</option></select><i></i>
+<div class="group"><button title="缩小字号" onclick="reflow(-1)">A−</button><output id="fontVal">21</output><button title="增大字号" onclick="reflow(1)">A＋</button></div><i></i>
+<button id="night" onclick="theme(!reader.classList.contains('night'))" aria-label="切换深浅色"><span id="moon"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 3A9.2 9.2 0 1 0 20 15Z"/></svg></span><span id="sun" hidden><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0a5 5 0 1 1 10 0M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1 1M18 18l1 1M5 19l1-1M18 6l1-1"/></svg></span></button>
+<button aria-label="退出全屏" title="退出全屏 · Esc" onclick="endRead()"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 9H9V4M15 4V9H20M4 15H9V20M15 20V15H20"/></svg></button></div>
+<div id="rToc" role="navigation" aria-label="阅读目录"><h3>Pessoa. Uma Biografia</h3><div id="rLinks"></div></div></div>
+<script>
+function activate(i){p=i;paper.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='r'+i));info()}
+const $=id=>document.getElementById(id), paper=$('paper'),box=$('box'), names=['作者简介','里斯本的清晨','一封信','归途'];
+let D=[
+[['© Ricardo Lopes','© 里卡多·洛佩斯','© Ricardo Lopes'],['Richard Zenith, radicado em Portugal há mais de 30 anos, é escritor, tradutor, investigador, e um dos mais destacados especialistas (nacionais e internacionais) da vida e obra pessoanas.','理查德·泽尼斯在葡萄牙定居三十余年，是作家、译者和研究者，也是葡萄牙国内外研究佩索阿生平与作品的杰出学者之一。','理查德·泽尼斯旅居葡萄牙已逾三十年。他从事写作、翻译与研究，在葡萄牙乃至国际上，都是研究佩索阿生平与创作的代表性学者之一。'],['Foi galardoado com o Prémio Pessoa em 2012. Vive entre Lisboa e a Caparica.','他于2012年获得佩索阿奖，现居里斯本和卡帕里卡两地。','2012 年，他荣获佩索阿奖。如今，他往来于里斯本与卡帕里卡之间。']],
+[['Às sete da manhã, Lisboa ainda pertencia aos que abriam as lojas. Na rua estreita, o primeiro elétrico fez tremer os vidros da pastelaria.','早上七点，里斯本还属于那些开店的人。第一班电车驶过窄街，震得糕点店的玻璃轻轻作响。','清晨七点，里斯本仍是店主们的天下。首班电车穿过狭窄的街道，糕点店的窗玻璃随之颤动。'],['Da janela do quarto via-se uma faixa do Tejo. Bastava mudar a cadeira de lugar para que o rio desaparecesse atrás dos telhados.','从房间的窗户望出去，可以看见一线特茹河。只要把椅子稍稍挪个位置，河流便隐没在屋顶后面。','窗外，特茹河只露出细细的一线。椅子稍一挪动，河面就藏到了连片的屋顶背后。'],['Sobre a mesa ficaram um jornal dobrado e uma chávena de café já frio.','','桌上留着一份折好的报纸，还有一杯早已凉透的咖啡。'],['Ninguém saberia dizer a que horas ele saíra.','谁也说不清他是几点出门的。','他究竟何时出的门，无人知晓。']],
+[['A carta chegou numa terça-feira, sem data nem assinatura.','','信在一个星期二送到，既没写日期，也没有署名。'],['Leu-a duas vezes antes de a guardar no bolso.','','他读了两遍，才把信收进口袋。']],
+[['Voltou a pé, pelo caminho mais longo.','他绕远路走了回来。','他挑了最远的那条路，步行归来。'],['A cidade acendia as primeiras luzes.','','城里灯火初上。']]].map(a=>a.map(([s,t,v],i)=>({s,t,v,ok:!i&&!!t,h:[]})));
+let c=1,p=1,m=0,multi=false,sel=new Set(),fs=18,timer;
+const base=JSON.stringify(D),cases=[
+['混合书稿','试着点击不同段落，再切换到「段落」。紫色高亮会跟随当前段。'],
+['全新章节','点击「翻译/重译」，观察未翻译的段落逐一填入译文。'],
+['跨章批量翻译','已选第 2 至 4 章。可用 Shift 连选，点击翻译预览受影响的段落。'],
+['保护手改稿','点击「翻译/重译」对比手改稿和新候选。可在 ••• 中恢复旧稿。'],
+['已审校与保留原文','批量翻译会跳过受保护段落。勾选相应选项仅生成候选。'],
+['失败与重试','首次模拟请求将中途失败。点击失败段的「重试」，再检查已完成的译文。'],
+['段落多选','已选第 2、4 段。点击翻译，或切换网格后用 Shift 连选。'],
+['已有候选','点击「对比候选」，试试采用新译文或保留当前版本。'],
+['全部完成','试试筛选「未翻译」后的空状态，或打开导出检查。'],['长段落与历史','悬浮到右侧译文，点击「历史译文」恢复或删除版本。完成审校后可在 8 秒内撤销。'],['五类筛选','试试「与原文相同」和「疑似异常」，再切到段落模式单独保留原文。']];
+let scene=0,grid=false,anchor=-1,busy=false,serial=0;
+$('demo').innerHTML=cases.map(([n],i)=>'<option value="'+i+'">示例 '+(i+1)+' · '+n+'</option>').join('');
+function clearSelection(){multi=false;sel.clear();anchor=-1}
+function loadDemo(n,reset=false){
+serial++;busy=false;$('task').textContent='';$('saved').textContent='';scene=n;$('demo').value=n;$('tip').textContent=cases[n][1];D=JSON.parse(base);D.flat().forEach(x=>{x.first=x.t||x.v;x.second=x.t?x.v:''});
+['桌上放着折起的报纸和一杯凉咖啡。','星期二收到一封无署名、无日期的信。','他读了两遍才把它放进口袋。','这座城开始亮灯了。'].forEach((v,i)=>D.flat().filter(x=>!x.t)[i].second=v);
+D[0][0].second='© 里卡多·洛佩斯（版权所有）';
+c=1;p=1;m=0;grid=false;clearSelection();$('q').value='';$('filter').selectedIndex=0;
+if(n===1||n===5){D[c].forEach(x=>{x.t='';x.ok=false});p=0;if(n===5)D[c][1].failOnce=true}
+if(n===2){multi=true;sel=new Set([1,2,3]);anchor=3;grid=true}
+if(n===3){m=1;let x=cur();backup(x);x.t='房间的窗外，特茹河只露出一线。椅子挪开少许，那一线水光便消失在屋顶背后。';x.manual=true}
+if(n===4){c=0;let x=D[c][0];backup(x);x.t=x.s;x.keep=x.ok=true;D[c].forEach(y=>y.ok=true)}
+if(n===6){m=1;multi=true;sel=new Set([1,3]);anchor=3}
+if(n===7)generate(cur());
+if(n===8)D.flat().forEach(x=>{x.t=x.first;x.ok=true});
+if(n===9){
+m=1;let x=cur(),tail=' 他常常想，假如将来有人问起那座城市，他最先记起的会是什么？也许是石阶被雨水浸透后的颜色，也许是对街每天清晨准时推开的那扇百叶窗。那时他总要停下笔，等一辆电车从街角转过去。车轮碾过轨道的声音在两排房子之间回荡，渐渐远去，直到房里只剩下钟摆的滴答声。他才低下头，重新读一遍刚刚写好的句子。那句话写的是大海，可他从窗里能看见的，始终只有那一线河水。';
+x.s+=' Perguntava-se muitas vezes o que recordaria primeiro se um dia lhe perguntassem pela cidade. Talvez a cor dos degraus molhados pela chuva, talvez a persiana que se abria pontualmente todas as manhãs do outro lado da rua. Pousava então a caneta e esperava que um elétrico dobrasse a esquina. O rumor das rodas nos carris ecoava entre as casas e ia morrendo até que no quarto só se ouvia o relógio. Só então baixava a cabeça e relia a frase que acabara de escrever. Falava do mar, mas da janela só via aquela faixa de rio.';
+x.t+=tail;x.first=x.t;x.second+=tail.replace('停下笔','搁下钢笔');x.h=[x.second,x.t.replace('特茹河','塔霍河').replace('百叶窗','木窗'),x.t.replace('渐渐远去','缓缓消散').replace('那一线河水','那一线河光')];x.manual=true}
+if(n===10){let a=D[c];a[0].t=a[0].s;a[0].ok=false;a[1].t+='（1997 年）';a[2].err=true;generate(a[3])}
+$('toast').textContent='';clearTimeout(timer);undoFn=null;
+try{let k='versoReview4_'+n;if(reset)localStorage.removeItem(k);else D=JSON.parse(localStorage.getItem(k)||'null')||D}catch{}
+draw();paper.scrollTop=0;reveal();if(reset)say('已恢复本例初始状态')}
+function resetDemo(){modal('重置当前示例？','<p>本例中的修改和历史将被清除，其他示例不受影响。</p>','重置',()=>loadDemo(scene,true))}
+if(innerWidth<=800)document.body.classList.add('hide')
+function save(){try{localStorage["versoReview4_"+scene]=JSON.stringify(D);$('saved').textContent='✓ 已保存到本机'}catch{$('saved').textContent='仅本次有效'}}
+let undoFn=null;
+function notice(t,fn){say(t);clearTimeout(timer);undoFn=fn;let b=document.createElement('button');b.textContent='撤销';b.onclick=()=>{let f=undoFn;undoFn=null;f?.();commit('已撤销')};$('toast').append(b);timer=setTimeout(()=>{undoFn=null;$('toast').textContent=''},8000)}
+function say(t){undoFn=null;$('toast').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',2400)}
+function size(n){fs=Math.min(28,Math.max(14,fs+n));document.body.style.setProperty('--s',fs+'px')}
+function esc(t){let e=document.createElement('div');e.textContent=t;return e.innerHTML}
+function cur(){return D[c][p]}
+function mode(n){if(n===m)return;m=n;clearSelection();$('q').value='';draw();reveal()}
+function reveal(){$('r'+p)?.scrollIntoView({block:'nearest'})}
+function hits(){return D[c].map((x,i)=>match(x,$('filter').selectedIndex)?i:-1).filter(i=>i>=0)}
+function move(n){jump(m?hits()[hits().indexOf(p)+n]:c+n)}
+function jump(i){if(i==null||i<0||i>=(m?D[c]:D).length)return;if(m)p=i;else{c=i;p=0}draw();paper.scrollTop=0;if(innerWidth<=800)document.body.classList.add('hide')}
+function scope(){return sel.size?'已选 '+sel.size+(m?' 段':' 章'):'第 '+(c+1)+' 章'+(m?' · 第 '+(p+1)+' 段':'')}
+function listItems(){
+let q=$('q').value.trim().toLowerCase(),a=m?D[c]:D,html='';
+a.forEach((x,i)=>{if(m&&!match(x,$('filter').selectedIndex))return;let name=m?x.s:names[i],num=String(i+1).padStart(2,'0');if(q&&!(num+' '+name).toLowerCase().includes(q))return;
+let status=m?state(x):x.filter(y=>y.t).length+' / '+x.length,err=m?x.err:x.some(y=>y.err),ok=m?x.ok:x.every(y=>y.ok),sym=err?'!':ok?'✓':m&&x.manual?'✎':(m?x.t:x.some(y=>y.t))?'●':'○';
+html+='<div title="'+name+' · '+status+'" class="item '+(i===(m?p:c)?'active ':'')+(sel.has(i)?'checked':'')+'" onclick="choose('+i+',event)">'+(multi?'<input aria-label="选择第'+(i+1)+'项" type="checkbox" '+(sel.has(i)?'checked':'')+'>':'')+(grid?'':'<small>'+num+'</small>')+'<button>'+(grid?num:name)+'</button><small class="'+(err?'bad':ok?'good':'pen')+'">'+sym+' '+status+'</small></div>'});
+$('items').className=grid&&html?'tiles':'';$('items').innerHTML=html||'<p>未找到匹配项</p>'}
+function choose(i,e){if(!multi&&!e.shiftKey)return jump(i);multi=true;if(e.shiftKey){if(anchor<0)anchor=m?p:c;for(let j=Math.min(anchor,i);j<=Math.max(anchor,i);j++)if(!m||hits().includes(j))sel.add(j)}else sel.has(i)?sel.delete(i):sel.add(i);anchor=i;info()}
+function filt(i){clearSelection();$('filter').selectedIndex=i;p=hits()[0]??0;draw();paper.scrollTop=0}
+function info(){
+$('where').textContent=multi&&!sel.size?'请选择范围':scope();$('run').title=m?'翻译所选段落或当前段落':'翻译所选章节或当前页面（本章）';$('run').disabled=busy||multi&&!sel.size||m&&!hits().length;
+$('keepMain').disabled=$('run').disabled;$('keepMain').title='保留原文 · '+scope();if(m&&!hits().length)$('where').textContent='无匹配段落';
+[...$('filter').options].forEach((o,i)=>o.textContent=['全部段落','未翻译','与原文相同','疑似异常','待审校'][i]+'　'+D[c].filter(x=>match(x,i)).length);
+$('stats').innerHTML='本章 '+D[c].length+' 段　'+['未翻译','与原文相同','疑似异常','待审校'].map((v,i)=>'<button class="'+($('filter').selectedIndex===i+1?'active':'')+'" onclick="filt('+(i+1)+')">'+v+' '+D[c].filter(x=>match(x,i+1)).length+'</button>').join('');
+$('tools').innerHTML='<div class="bar"><b>'+(m?'第 '+(c+1)+' 章':'全书目录')+'</b><button title="列表视图" class="'+(!grid?'chosen':'')+'" onclick="grid=false;info()">☷</button><button title="网格视图" class="'+(grid?'chosen':'')+'" onclick="grid=true;info()">⊞</button><button onclick="if(multi)clearSelection();else multi=true;info()">'+(multi?'退出':'多选')+'</button></div>'+(multi?'<div class="bar"><small>已选 '+sel.size+' · Shift 连选</small><button onclick="sel=new Set(m?hits():D.map((_,i)=>i));info()">全选</button><button onclick="sel.clear();anchor=-1;info()">清空</button></div>':'');
+$('q').placeholder=m?'搜索段落编号或原文':'搜索章节编号或标题';listItems();
+for(let k of ['prev','next']){let a=k==='prev';$(k).textContent=(a?'‹ 上一':'下一')+(m?'段':'章')+(a?'':' ›');$(k).disabled=m?hits()[hits().indexOf(p)+(a?-1:1)]==null:a?!c:c===D.length-1}}
+function issue(x){if(!x.t||x.keep)return '';let nums=t=>(t.match(/[0-9]+/g)||[]).sort().join(',');return x.alt?'有候选':x.ok||x.t.trim()===x.s.trim()?'':nums(x.s)!==nums(x.t)?'数字不一致':x.t.length<x.s.length*.12?'疑似漏译':''}
+function state(x){return x.err?'翻译失败':issue(x)|| (x.keep?'保留原文':x.ok?'已审校':!x.t?'未翻译':match(x,2)?'与原文相同':x.manual?'已修改':'待审校')}
+function match(x,f){return [true,!x.t||x.err,!!x.t&&!x.ok&&x.t.trim()===x.s.trim(),!!issue(x),!!x.t&&!x.ok][f]}
+function draw(){
+let hv=hits();if(hv.length&&!hv.includes(p))p=hv.find(i=>i>p)??hv[0];
+let y=paper.scrollTop;$('sw').classList.toggle('right',!!m);[...$('sw').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===m));info();
+let f=$('filter').selectedIndex;paper.innerHTML='';
+D[c].forEach((x,i)=>{if(m&&i!==p||!match(x,f))return;
+let r=document.createElement('section');r.id='r'+i;r.className=i===p?'on':'';
+r.innerHTML='<div class="src"><div class="meta">§ '+String(i+1).padStart(2,'0')+'</div>'+x.s+'</div><div class="dst"><div class="meta"><span class="'+(issue(x)||match(x,2)||!x.t?'wait':x.ok?'done':'')+'">'+state(x)+'</span><button class="end" onclick="one('+i+')">'+(x.err?'重试':x.alt?'对比候选':x.t?'重译此段':'翻译此段')+'</button><button onclick="confirmP('+i+')" '+(!x.t?'disabled':'')+'>'+(x.ok?'取消审校':'完成审校')+'</button><button aria-label="历史译文" title="恢复或删除历史译文" onclick="more('+i+')">历史译文</button></div><div class="edit" role="textbox" aria-label="第'+(i+1)+'段译文" contenteditable="plaintext-only"></div></div>';
+let e=r.querySelector('.edit');e.textContent=x.t;e.onfocus=()=>activate(i);r.onclick=ev=>{if(!ev.target.closest('button')&&p!==i)activate(i)};
+let edited=false;e.oninput=()=>{if(!edited)backup(x);edited=true;x.t=e.innerText.trim()?e.innerText:'';x.err=x.ok=x.keep=false;x.manual=true;save();info();let a=r.querySelector('.dst .meta');a.firstChild.textContent=state(x);a.firstChild.className='';a.children[2].disabled=!x.t;a.children[2].textContent='完成审校';a.children[1].textContent=x.err?'重试':x.alt?'对比候选':x.t?'重译此段':'翻译此段'};paper.append(r)});
+if(!paper.children.length)paper.innerHTML='<p style="padding:30px">当前范围无匹配段落。 <button class="outline" onclick="$(\'filter\').selectedIndex=0;draw()">显示全部段落</button></p>';paper.scrollTop=y}
+function modal(title,html,label,fn){box.className="";box.innerHTML='<h2>'+title+'</h2>'+html+'<div class="row"><button onclick="box.close()">'+(fn?'取消':'关闭')+'</button>'+(fn?'<button class="primary" id="go">'+label+'</button>':'')+'</div>';if(fn)$('go').onclick=()=>{box.close();fn()};box.showModal()}
+function backup(x){if(x.t){x.h=x.h.filter(v=>v!==x.t);x.h.unshift(x.t)}}
+function commit(t){save();draw();say(t)}
+function generate(x){x.err=false;if(!x.t)x.t=x.first;else x.alt=x.t===x.second?x.first:x.second}
+function one(i){if(busy)return say("请等待当前模拟任务完成");activate(i);if(!cur().t)return batch([cur()]);let x=cur();if(!x.alt)generate(x);save();draw();if(x.alt){modal('第 '+(p+1)+' 段 · 对比候选','<div class="compare"><div><header>当前译文</header><p>'+esc(x.t)+'</p></div><div><header>候选译文</header><p>'+esc(x.alt)+'</p></div></div>','采用候选',()=>{backup(x);x.t=x.alt;delete x.alt;x.err=x.ok=x.keep=x.manual=false;commit('已采用，可从历史恢复')});box.className='wide';let b=document.createElement('button');b.textContent='放弃候选';b.onclick=()=>{delete x.alt;box.close();commit('已保留当前译文')};box.lastChild.prepend(b)}}
+function batch(items){
+let id=++serial,i=0,errors=0;busy=true;clearSelection();$('filter').selectedIndex=0;draw();
+function step(){if(id!==serial)return;
+if(i===items.length){busy=false;$('task').textContent=errors?'失败 '+errors+' 段 · 可重试':'✓ 已处理 '+i+' 段';info();say(errors?'模拟连接中断，失败段可单独重试':'处理完成，已有译文未被覆盖');return}
+let x=items[i++];$('task').textContent='翻译中 '+i+' / '+items.length;
+setTimeout(()=>{if(id!==serial)return;if(x.failOnce&&!x.t){x.failOnce=false;x.err=true;errors++}else if(!x.alt)generate(x);save();if(!document.activeElement?.isContentEditable)draw();else info();step()},480)}
+step()}
+function run(){if(busy)return;if(m&&!sel.size)return one(p);let a=sel.size?[...sel]:[m?p:c],all=m?a.map(i=>D[c][i]):a.flatMap(i=>D[i]),groups=[[],[],[],[]];
+for(let x of all)if(!x.alt)groups[x.keep?3:x.ok?2:x.t?1:0].push(x);
+if(groups[0].length===all.length&&!multi)return batch(all);
+let labels=['翻译空白段落并重试失败项','为已有译文生成候选（含手改稿）','为已完成审校生成候选','为保留原文的段落生成候选'];
+modal(scope()+' · 共 '+all.length+' 段','<p>范围包含全部匹配章节或所选段落，筛选仅影响显示。已有候选的 '+all.filter(x=>x.alt).length+' 段将跳过。</p>'+groups.map((g,i)=>g.length?'<label><input type="checkbox" id="g'+i+'" '+(!i||i===1&&!groups[0].length?'checked':'')+'> '+labels[i]+' · '+g.length+' 段</label>':'').join('')+'<p><small>所有新候选均须手动采用，当前版本会保留。</small></p>','开始翻译',()=>batch(chosen()));
+function chosen(){return groups.flatMap((g,i)=>$('g'+i)?.checked?g:[])}
+function update(){let n=chosen().length;$('go').disabled=!n;$('go').textContent='开始翻译 · '+n+' 段'}box.querySelectorAll('input').forEach(e=>e.onchange=update);update()}
+function keepScope(){
+let ids=sel.size?[...sel]:[m?p:c],all=m?ids.map(i=>D[c][i]):ids.flatMap(i=>D[i]),a=all.filter(x=>!x.keep);
+if(!a.length)return say('已全部保留原文');
+let before=a.map(x=>structuredClone(x)),cc=c,pp=p;
+function apply(){a.forEach(x=>{if(x.t!==x.s)backup(x);x.t=x.s;x.keep=x.ok=true;x.err=x.manual=false;delete x.alt});clearSelection();save();draw();notice('已保留 '+a.length+' 段原文',()=>{a.forEach((x,i)=>{if(x.keep){Object.keys(x).forEach(k=>delete x[k]);Object.assign(x,before[i])}});if(c===cc)p=pp})}
+if(m&&a.length===1&&!a[0].t)return apply();
+modal(scope()+' · 保留原文','<p>将用原文替换 '+a.length+' 段内容，其中 '+a.filter(x=>x.t).length+' 段已有译文。'+(m?'':'此操作覆盖整章，包括被筛选隐藏的段落。')+'</p><p>原译文放入历史，待选候选会移除。后续批量翻译默认跳过这些段落。</p>','保留原文',apply)}
+function confirmP(i,go=false){
+p=i;let x=cur(),cc=c;if(!x.t)return say('请先输入译文');
+if(x.ok&&!go){x.ok=x.keep=false;return commit('已取消审校')}
+let old=structuredClone(x);
+function finish(){if(!x.ok){x.ok=true;x.h=[];delete x.alt}if(go||$('filter').selectedIndex){let a=hits();p=a.find(j=>j>i)??a[0]??i}
+save();draw();reveal();notice('已审校'+(old.h.length?'，已清空本段历史':''),()=>{if(x.ok&&x.t===old.t){Object.keys(x).forEach(k=>delete x[k]);Object.assign(x,old)};if(cc===c)p=i})}
+if(!x.ok&&(x.h.length||x.alt))modal('完成第 '+(i+1)+' 段审校？','<p>保留当前译文，自动清空本段 '+x.h.length+' 条历史译文'+(x.alt?'并移除未采用的候选':'')+'。可在 8 秒内撤销。</p>','完成审校',finish);else finish()}
+function more(i){activate(i);let x=cur();modal('第 '+(i+1)+' 段 · 历史译文','<div class="compare"><div><header>当前译文</header><p>'+esc(x.t||'暂无译文')+'</p></div><div id="versions"></div></div>');box.className='wide';versions(x)}
+function versions(x){let el=$('versions'),top=el.scrollTop;el.innerHTML='<header>历史版本 · '+x.h.length+'<small class="end">完成审校后自动清空</small></header>'+(x.h.map((v,j)=>'<div class="version"><small>版本 '+(x.h.length-j)+'</small><button class="end purple" onclick="restore('+j+')">恢复</button><button class="del" aria-label="删除版本 '+(x.h.length-j)+'" title="删除此版本" onclick="removeV('+j+')">×</button></div><p>'+esc(v)+'</p>').join('')||'<p>暂无历史译文</p>');el.scrollTop=top}
+function removeV(j){let x=cur(),v=x.h.splice(j,1)[0];save();versions(x);let row=box.lastChild;row.querySelector('.undo')?.remove();let b=document.createElement('button');b.className='undo purple';b.textContent='已删除 · 撤销';b.onclick=()=>{x.h.splice(j,0,v);save();versions(x);b.remove()};row.prepend(b)}
+function restore(j){let x=cur(),v=x.h.splice(j,1)[0];backup(x);x.t=v;x.err=x.ok=x.keep=false;x.manual=true;box.close();commit('已恢复，原译文已存入历史')}
+function report(){let a=D.flat();modal('导出前检查','<p>全书 '+a.length+' 段，未翻译 '+a.filter(x=>!x.t).length+' 段，有候选 '+a.filter(x=>x.alt).length+' 段。</p><small>演示仅预览检查结果，不生成 EPUB。</small>')}
+function help(){modal('试用 Verso','<p>全屏阅读时，鼠标靠左打开目录，靠上打开阅读设置。点击正文也可调出设置。左右键切章，Esc 退出。仅译文模式下缺译处显示原文。</p><p>用顶部示例选择器切换 11 个独立场景。每个场景的译文保存在当前浏览器，重置仅影响当前示例。切换场景会停止未完成的模拟任务。</p><p>单击导航跳转，多选后点击条目勾选范围，按 Shift 可连续选择。点击译文直接编辑，悬浮到译文上可查看历史。完成审校将清空本段历史。疑似异常仅演示数字、长度和候选提示。批量翻译仅填写空白或生成候选。</p><p>第一章节选自截图，其余为虚构示例。演示使用预置译文，不调用模型，不生成 EPUB。</p>')}
+let startX=null;
+$('sw').onpointerdown=e=>{startX=e.clientX};
+$('sw').onpointerup=e=>{if(startX!=null&&Math.abs(e.clientX-startX)>22)mode(+(e.clientX>startX));startX=null};
+document.onkeydown=e=>{if(box.open||e.isComposing)return;if(e.altKey&&['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();move(e.key==='ArrowUp'?-1:1)}if(e.ctrlKey&&e.key==='Enter'&&$('r'+p)){e.preventDefault();confirmP(p,true)}};
+const reader=$('reader'),pages=$('pages'),bar=$('readingBar');
+let rc,rt,rf=21,owned=false,hiddenEls=[],opened='',paused=false,frame=0,lastTime=0,offset=0,hold=0;
+const flow=$('flow'),layout=$('layoutRead'),toc=$('rToc');
+function remember(){try{localStorage.versoReadPrefs=JSON.stringify([rf,layout.selectedIndex,reader.classList.contains('night'),flow.selectedIndex===1])}catch{}}
+function theme(dark){reader.classList.toggle('night',dark);$('moon').hidden=dark;$('sun').hidden=!dark;$('night').title=dark?'切换浅色':'切换深色';remember()}
+function panel(which='',focus=false){
+clearTimeout(rt);if(reader.hidden)return;
+if(opened!==which){if(bar.contains(document.activeElement)||toc.contains(document.activeElement))pages.focus({preventScroll:true});opened=which;reader.classList.toggle('left',which==='left');reader.classList.toggle('top',which==='top');
+if(which==='left'){mark();toc.querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest'})}}
+if(focus)(which==='left'?toc:bar).querySelector('button')?.focus({preventScroll:true})}
+function startRead(){
+rc=c;document.activeElement.blur();hiddenEls=[...document.body.children].filter(el=>el!==reader&&!el.inert);hiddenEls.forEach(el=>el.inert=true);
+let dark=false;flow.selectedIndex=0;try{let pref=JSON.parse(localStorage.versoReadPrefs);rf=pref[0];layout.selectedIndex=pref[1];dark=pref[2];flow.selectedIndex=+pref[3]}catch{}
+theme(dark);$('autoTools').hidden=true;reader.hidden=false;pages.focus();$('rLinks').innerHTML=names.map((v,i)=>'<button onclick="goRead('+i+')"><span>'+String(i+1).padStart(2,'0')+'</span>'+esc(v)+'</button>').join('');renderRead(p);
+if(!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})}
+document.addEventListener('fullscreenchange',()=>{if(reader.hidden)return;if(document.fullscreenElement)owned=true;else if(owned)endRead()})
+function endRead(){if(reader.hidden)return;panel();reader.hidden=true;cancelAnimationFrame(frame);hiddenEls.forEach(el=>el.inert=false);if(owned&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});owned=false;$('readOpen').focus({preventScroll:true})}
+function mark(){[...$('rLinks').children].forEach((b,i)=>b.setAttribute('aria-current',i===rc))}
+function renderRead(index,ratio=0){
+let l=layout.selectedIndex;reader.style.setProperty('--book',rf+'px');$('fontVal').textContent=rf;
+pages.innerHTML=D.map((a,k)=>flow.selectedIndex===1&&k!==rc?'':'<div class="chapter" data-k="'+k+'"><h2>'+esc(names[k])+'</h2>'+a.map((x,j)=>'<div id="b'+k+'p'+j+'" class="pair '+(!l?'dual':'')+'">'+(l!==1?'<div class="foreign" lang="pt">'+esc(x.s)+'</div>':'')+(l!==2?'<div>'+esc(x.t||(l===1?x.s:''))+'</div>':'')+'</div>').join('')+'</div>').join('')+'<div id="tail"></div>';
+let el=$('b'+rc+'p'+index),h=el.parentNode.firstElementChild;
+$('tail').style.height=Math.max(0,innerHeight-(pages.scrollHeight-h.offsetTop))+'px';
+pages.scrollTop=index||ratio?el.offsetTop+ratio*el.offsetHeight-78:Math.max(0,h.offsetTop-78);mark()}
+function detect(){let chapters=[...pages.querySelectorAll('.chapter')],a=chapters.filter(v=>v.firstChild.getBoundingClientRect().top<innerHeight*.32).pop()||chapters[0];if(a){rc=+a.dataset.k;mark()}}
+pages.onscroll=detect;
+function reflow(n=0){detect();let a=[...pages.querySelectorAll('.chapter[data-k="'+rc+'"] .pair')],j=a.findIndex(v=>v.getBoundingClientRect().bottom>78);let ratio=j<0?0:Math.max(0,(78-a[j].getBoundingClientRect().top)/a[j].offsetHeight);rf=Math.min(34,Math.max(15,rf+n));renderRead(Math.max(j,0),ratio);remember()}
+function goRead(i){if(!D[i])return;rc=i;renderRead(0);panel();pages.focus();hold=performance.now()+700}
+function pauseAuto(){paused=!paused;$('pauseRead').textContent=paused?'继续':'暂停'}
+function tick(t){let dt=Math.min(60,t-lastTime);lastTime=t;if(!paused&&!opened&&t>hold&&!document.hidden&&getSelection().isCollapsed){offset+=dt*Number($('speed').value)/1000;let n=Math.floor(offset);if(n){pages.scrollTop+=n;offset-=n;if(pages.scrollTop+pages.clientHeight>=pages.scrollHeight-1)pauseAuto()}}frame=requestAnimationFrame(tick)}
+function flowChange(){cancelAnimationFrame(frame);reflow();$('autoTools').hidden=flow.selectedIndex!==2;if(flow.selectedIndex===2){paused=true;pauseAuto();lastTime=performance.now();frame=requestAnimationFrame(tick)}}
+reader.onpointermove=e=>{if(e.pointerType==='touch'||e.buttons)return;
+if(opened==='left'&&e.clientX<=toc.offsetWidth+6||opened==='top'&&e.clientY<=bar.offsetHeight+6){clearTimeout(rt);return}
+if(e.clientY<=12)return panel('top');if(e.clientX<=12)return panel('left');
+if(opened){clearTimeout(rt);rt=setTimeout(()=>panel(),240)}};
+pages.onwheel=()=>{hold=performance.now()+1600;panel()};
+pages.onclick=e=>{if(!getSelection().isCollapsed)return;if(opened)panel();else if(e.clientX<44)panel('left');else {panel('top');rt=setTimeout(()=>panel(),3500)}};
+document.addEventListener('keydown',e=>{if(reader.hidden)return;e.stopImmediatePropagation();if(e.key==='Escape'){e.preventDefault();endRead();return}
+if(e.key==='Tab'){if(!opened){e.preventDefault();panel('top',true)}return}
+if(e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==='SELECT')return;
+if(e.key.toLowerCase()==='c'){panel('left',true);return}
+if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();goRead(rc+(e.key==='ArrowLeft'?-1:1))}
+if(e.code==='Space'&&flow.selectedIndex===2&&e.target===pages){e.preventDefault();pauseAuto()}},true)
+loadDemo(9)
+</script></html>

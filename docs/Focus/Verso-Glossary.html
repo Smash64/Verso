@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verso · 词汇表设计实验</title>
+<style>
+:root{--p:#6845a4;--p2:#57358f;--wash:#f1ecfa;--soft:#f9f7fd;--line:#e6e3ec;--muted:#777484;--ink:#252237;--green:#27775f;--box:0 2px 6px #31225605;--serif:"Times New Roman","Songti SC",SimSun,serif}
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#d5d0de transparent}
+body{margin:0;background:#f6f5fb;color:var(--ink);font:14px/1.55 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit;accent-color:var(--p)}
+button,select{cursor:pointer}
+button,.btn{background:white;border:1px solid #dcd8e5;border-radius:9px;padding:8px 14px;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;transition:.14s}
+button:hover:not(:disabled){color:var(--p);border-color:#baa8d4;background:var(--soft)}
+button:disabled{opacity:.42;cursor:default}
+button:active:not(:disabled){transform:translateY(1px)}
+:focus-visible{outline:2px solid #9a7ace;outline-offset:2px}
+svg{width:17px;height:17px;flex:none;vertical-align:middle;stroke-width:1.7}
+.primary,.primary:hover:not(:disabled){background:var(--p);color:white;border-color:transparent;font-weight:600;box-shadow:0 2px 4px #6745a426}
+.primary:hover:not(:disabled){background:var(--p2)}
+.bare,.icon,.link{padding:6px 8px;border-color:transparent;color:#625d73;background:transparent}
+.icon{width:33px;height:33px;padding:0}.link{color:var(--p);font-weight:500}
+input:not([type=checkbox],[type=radio]),select,textarea{min-width:0;border:1px solid #dedbe6;border-radius:8px;background:#fff;padding:8px 10px;width:100%}
+input[type=checkbox],input[type=radio]{width:15px;height:15px;flex:none;margin:0;cursor:pointer}
+textarea{resize:vertical;min-height:82px}label{cursor:pointer}
+.row,header,nav,.hero,.actions,footer,.sidebtn,.tools{display:flex;align-items:center;gap:10px}
+.wrap{flex-wrap:wrap}.grow{flex:1;min-width:0}.between{justify-content:space-between}
+h1,h2,h3,p{margin:0}
+small,.muted{color:var(--muted)}small{font-size:12px}
+h1{font:700 clamp(21px,1.95vw,32px)/1.25 var(--serif);letter-spacing:-.4px}
+h2{font-size:18px;letter-spacing:.2px}h3{font-size:14px;font-weight:600}
+header{background:#fff;height:66px;padding:0 2.2vw;border-bottom:1px solid var(--line);gap:20px}
+.logo{font:700 27px var(--serif);letter-spacing:-.6px;display:flex;align-items:center;gap:10px}
+.logo i{font:26px/34px var(--serif);width:34px;text-align:center;border-radius:9px;color:white;background:linear-gradient(135deg,#825bbc,#5e3e96)}
+.rule{width:1px;height:22px;background:var(--line)}
+nav{height:100%;gap:14px}
+nav button{border:0;border-radius:0;height:100%;background:transparent;color:#646073;font-size:15px;position:relative}
+nav .active{color:var(--p);font-weight:650}
+nav .active:after{content:"";position:absolute;bottom:-1px;height:3px;border-radius:2px;background:var(--p);left:9px;right:9px}
+header .actions{gap:4px}.quiet{font-size:12px;color:#726d80;margin-right:10px}
+.shell{padding:0 2.2vw 20px;height:calc(100dvh - 66px);display:flex;flex-direction:column;max-width:2000px;margin:auto}
+.hero{gap:16px;min-height:104px;padding:18px 0}
+.book{position:relative;width:43px;height:58px;background:linear-gradient(90deg,#382951,#68517f 6%,#3b2e53 11%,#594175 13%,#44345a);color:#efd9a9;text-align:center;border-radius:3px 5px 5px 3px;box-shadow:0 4px 7px #43335b30;flex:none}
+.book:after{content:"";position:absolute;inset:5px 4px 5px 7px;border:1px solid #e0ca9566;border-radius:1px}
+.book b{display:block;font:italic 15px var(--serif);padding:13px 0 0 3px}
+.book em{display:block;font:10px var(--serif);padding-left:3px}
+.meta{gap:8px;margin-top:6px;color:#767184;font-size:13px}.meta svg{width:14px}.dot{margin:0 3px;color:#bdb6cb}
+.work{display:grid;grid-template-columns:clamp(185px,15.5vw,252px) minmax(0,1fr) clamp(346px,27.5vw,480px);min-height:0;flex:1;gap:0}
+.box{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--box);min-width:0;overflow:hidden}
+aside{border-radius:15px 0 0 15px!important;padding:18px 12px;overflow:auto!important;display:flex;flex-direction:column;background:#fdfcff!important}
+.sidebtn{width:100%;border:0;border-radius:8px;background:transparent;padding:10px 12px;justify-content:start;color:#514d61;gap:11px;min-height:42px}
+.sidebtn svg{color:#827c95}.sidebtn span{margin-left:auto;color:#868193;font-size:13px}
+.sidebtn.active{background:#eee8fa;color:var(--p2);font-weight:600}
+.sidebtn.active span,.sidebtn.active svg{color:var(--p)}
+aside hr,hr{border:0;border-top:1px solid var(--line);margin:16px 5px}
+.cap{font-size:12px;color:var(--muted);font-weight:500;letter-spacing:1px;margin:2px 12px 9px}
+.category .sidebtn{min-height:38px;padding-block:8px}
+.category i,.typeicon{border-radius:5px;width:8px;height:8px;display:inline-block;flex:none;margin:0 5px}
+.policy{margin-top:auto;padding:22px 4px 0}.policy button{padding:12px;align-items:start;background:#f7f5fb;white-space:normal;text-align:left;width:100%;flex-direction:column;gap:4px;border:1px solid #ede9f6}
+.policy b{font-weight:600;color:#615279;font-size:13px}
+.list{display:flex;flex-direction:column;border-radius:0 15px 15px 0;border-left:0}
+.listhead{padding:21px 22px 16px}
+.count{font-size:13px;border-radius:7px;color:var(--p);background:var(--wash);padding:1px 8px;font-weight:600}
+.tools{margin-top:15px;gap:8px;font-size:13px}
+.search{position:relative;display:flex;align-items:center;min-width:100px;flex:1}
+.search svg{position:absolute;left:11px;color:#918b9e}
+.search input[type=search]{padding-left:35px;background:#fbfafc}
+.search kbd{position:absolute;right:10px}
+.tools select{width:auto;max-width:138px;padding-right:5px}
+.tools button,.tools input,.tools select{height:37px}
+kbd{font:12px "Segoe UI",sans-serif;color:#888393;border:1px solid var(--line);border-radius:4px;padding:0 5px;line-height:19px;background:white}
+.th,.tr{display:grid;grid-template-columns:20px minmax(0,1.27fr) minmax(0,1fr) 46px 79px;align-items:center;gap:10px;padding:0 22px}
+.th{background:#faf9fc;border-block:1px solid var(--line);min-height:36px;font-size:12px;color:#777187}
+.tr{min-height:72px;cursor:pointer;border-bottom:1px solid #f0edf4;position:relative;transition:background .12s}
+.tr:hover{background:#faf9fd}.tr.selected{background:#f3effb;box-shadow:inset 3px 0 var(--p)}
+.tr.selected .src{color:var(--p2)}
+.src{font:600 17px/1.3 var(--serif)}
+.ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.tr small{display:block;margin-top:3px}
+.num{color:#787287;text-align:right;padding-right:6px;font-size:13px}
+.flag{display:inline-flex;border-radius:6px;align-items:center;font-size:12px;line-height:21px;padding:1px 7px;justify-self:end;white-space:nowrap;background:#f2f0f6;color:#706a82;font-weight:500}
+.f0{background:#fff1df;color:#a35b14}.f1{background:#eee8fc;color:#6846a5}.f2{background:#e9f1ff;color:#3a64a1}.f3{background:#e5f6ee;color:#27775f}.f4{background:#fcebf0;color:#aa4167}
+.scroll{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain}
+footer{padding:11px 20px;border-top:1px solid var(--line);color:#817b8e;font-size:12px;min-height:47px;gap:7px}
+footer .bare{font-size:12px;padding:2px 5px}
+.detail{margin-left:16px;display:flex;flex-direction:column}
+.dhead{padding:14px 19px;border-bottom:1px solid #f0edf4}
+.dhead b{font-size:15px}.dhead .icon{width:27px;height:27px}
+.dbody{padding:19px 21px}
+.word{font:700 28px/1.17 var(--serif);overflow-wrap:anywhere;margin:0 0 8px}
+.desc{font-size:13px;color:#716c80;line-height:1.7;margin-top:10px;overflow-wrap:anywhere}
+.detail h3{font-size:13px;margin:21px 0 9px}
+.opt{display:flex;align-items:center;gap:10px;border:1px solid var(--line);padding:10px 12px;margin-top:8px;border-radius:9px;overflow-wrap:anywhere}
+.opt:has(:checked){border-color:#9b80cb;background:#f8f5fe;color:var(--p2)}
+.opt input[type=text]{padding:0;border:0;background:transparent}
+.quote{background:#f8f7fb;border-radius:10px;padding:13px 14px;font-size:13px;line-height:1.75;overflow-wrap:anywhere}
+.quote p:first-child{font:17px/1.48 var(--serif);margin-bottom:6px}
+mark{color:#603e96;background:#e9dffa;border-radius:3px;padding:0 2px}
+.dfoot{padding:15px 20px;display:flex;align-items:center;gap:10px;border-top:1px solid var(--line)}
+.dfoot button{padding-inline:12px}
+.empty{text-align:center;padding:60px 22px;color:#777185}.empty svg{display:block;width:36px;height:36px;margin:0 auto 14px;color:#a593c7}.empty b{display:block;font-size:17px;color:var(--ink);margin:8px}
+.batch{padding:8px 18px;gap:4px;font-size:13px;background:var(--wash);color:var(--p2)}.batch button{font-size:13px;padding:5px 7px}
+dialog{color:var(--ink);padding:0;width:min(550px,94vw);border-radius:18px;border:1px solid var(--line);box-shadow:0 24px 75px #20123235;max-height:90dvh}
+dialog::backdrop{background:#21173255;backdrop-filter:blur(3px)}
+dialog form{display:flex;flex-direction:column;max-height:89dvh}dialog form>div:first-child{padding:19px 23px 12px}
+.fields{padding:3px 24px 21px;overflow:auto}
+.fields>label,.field{display:block;margin:14px 0 0;font-size:13px;color:#574f68}
+.fields input,.fields select,.fields textarea,.field textarea{margin-top:5px;color:var(--ink)}
+.fields>p{color:var(--muted);font-size:13px;line-height:1.8}
+dialog footer{justify-content:flex-end;font-size:14px;padding-block:15px;color:var(--ink)}
+.note{background:var(--soft);padding:12px;border-radius:9px;font-size:13px;color:#645878;line-height:1.8;margin-top:15px}
+.fields .pick{display:flex;align-items:flex-start;padding:13px 0;margin:0;gap:12px;border-bottom:1px solid var(--line);font-size:14px}
+.pick span{overflow-wrap:anywhere}.pick small{display:block;margin-top:4px}.pick input{margin-top:4px}
+#toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);background:#2c243e;color:white;padding:11px 19px;border-radius:11px;box-shadow:0 8px 30px #1b102536;max-width:90%;z-index:9}
+#toast button{color:#e2ceff;margin-left:10px;padding:2px 5px}
+#toast button:hover{color:var(--p)}
+.stylepage{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px;overflow:auto;padding:26px clamp(22px,4vw,80px);align-content:start}
+.stylepage textarea{min-height:108px;margin-top:8px}.stylepage .wide{grid-column:1/-1}
+[hidden]{display:none!important}
+@media(min-width:1600px){.tr{min-height:78px}.src{font-size:19px}.dbody{padding:22px 26px}body{font-size:15px}.quote p:first-child{font-size:18px}.hero{min-height:115px}}
+@media(max-width:1230px){.shell{padding-inline:14px}.work{grid-template-columns:172px minmax(0,1fr) 330px}.th,.tr{padding-inline:13px;gap:6px;grid-template-columns:18px minmax(0,1.2fr) minmax(0,1fr) 38px 75px}.listhead,.dbody{padding:15px}.detail{margin-left:10px}.tools{gap:5px}aside{padding-inline:8px}.actions{gap:6px}.tools select{max-width:105px}.hero .actions button{padding-inline:10px}.keys{display:none}}
+@media(max-width:1040px){.work{grid-template-columns:minmax(0,1fr) 320px;grid-template-rows:auto minmax(0,1fr)}aside{grid-column:1/-1;flex-direction:row;border-radius:12px!important;align-items:center;padding:5px 7px;margin-bottom:8px;gap:6px}.sidebtn{min-height:34px;padding:6px 9px;width:auto}.cap,aside hr,.policy small,.quiet,.category,.book{display:none}.policy{padding:0;margin:0 0 0 auto}.policy button{padding:7px}.list{border-radius:13px;border-left:1px solid var(--line)}.mobileCat{display:block!important}.hero{min-height:84px}.tools{flex-wrap:wrap}.tools select{flex:1}.tools .search{flex-basis:90%}.dfoot{padding:10px}.logo{font-size:22px}header{gap:10px;padding-inline:13px}nav{gap:0}nav button{padding-inline:10px}.hero h1{font-size:20px}}
+@media(max-width:760px){header{height:55px}.logo{font-size:0;gap:0}.hero{flex-wrap:wrap;gap:9px;padding-block:12px}.hero .grow{flex-basis:100%}.shell{height:calc(100dvh - 55px);padding:0 9px 9px}.work{display:flex;flex-direction:column}.list{flex:1}.detail{position:fixed;inset:0;z-index:5;margin:0;border-radius:0;display:none}.detail.open{display:flex}.mobileClose{display:inline-flex!important}aside{flex:none}.tr,.th{grid-template-columns:19px minmax(0,1fr) minmax(0,.9fr) 71px}.num{display:none}.stylepage{grid-template-columns:1fr}.listhead{padding:9px 12px}.tools{margin-top:8px}.dhead{padding:9px 12px}.tools .search{flex-basis:100%}header .rule,nav svg{display:none}.src{font-size:16px}.tr{min-height:62px}.meta{margin-top:3px}.listhead h2{font-size:15px}.listhead .link{padding:0}.hero .actions{gap:5px}.batch{overflow:auto}.hero .actions button{padding:5px 10px}.actions .icon{width:29px}.policy{display:none}.detail.open .mobileClose{display:inline-flex!important}}
+@media(max-width:420px){nav button{font-size:13px;padding:5px}header{gap:4px}.logo i{font-size:22px;width:30px;line-height:30px}.tools select{font-size:12px;max-width:92px}}
+@media(max-height:840px) and (min-width:761px){
+ header{height:56px}.shell{height:calc(100dvh - 56px);padding-bottom:14px}.hero{min-height:85px;padding:12px 0}.book{height:54px}.dhead{padding:9px 16px}.dbody{padding:14px 17px}.detail h3{margin:12px 0 7px}.word{font-size:25px}.opt{padding:7px 10px;margin-top:6px}.dfoot{padding:10px 17px}.quote{padding:10px 12px}.listhead{padding-block:14px}.tools{margin-top:10px}.tr{min-height:64px}aside{padding-block:12px}.sidebtn{min-height:36px;padding-block:7px}.category .sidebtn{min-height:34px;padding-block:6px}.policy{padding-top:12px}aside hr{margin-block:12px}}
+@media(max-width:760px){aside{display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:3px}.sidebtn{flex-direction:column;gap:1px;min-width:0;font-size:12px;padding:4px 0;width:100%}.sidebtn svg{display:none}.sidebtn span{margin:0;font-size:11px}.hero h1{font-size:18px}.hero .actions{margin:auto;width:100%}.hero .actions button{flex:1}.tr .src{font-size:15px}}
+.keep{font-size:13px;background:var(--wash);color:var(--p2);border:0;padding:6px 10px}
+#listTitle{flex-wrap:wrap;gap:6px}
+#listTitle .link{font-size:13px}
+@media(max-width:760px){#listTitle .icon{display:none}#listTitle .keep{padding:5px 7px;font-size:12px}#listTitle .keep svg{display:none}}
+@media(max-width:460px){
+ .hero .actions button{padding-inline:5px;gap:4px;font-size:13px}
+ .hero .actions button:not(.primary) svg{display:none}
+}
+</style>
+<header><div class="logo"><i>V</i>Verso</div><span class="rule"></span><nav id="nav"></nav><div class="grow"></div><div class="actions" id="global"></div></header>
+<div class="shell">
+<div class="hero"><div class="book"><b>MF</b><em>95</em></div><div class="grow"><h1>Michel Foucault — Cahiers de L’Herne 95</h1><div class="row meta" id="meta"></div></div><div class="actions" id="actions"></div></div>
+<main class="work" id="work">
+<aside class="box" id="side"></aside>
+<section class="list box">
+<div class="listhead"><div class="row" id="listTitle"></div>
+<div class="tools"><div class="search" id="searchbox"><input type="search" id="query" placeholder="搜索原词、译名、别名…" aria-label="搜索全部词条"></div>
+<select class="mobileCat" hidden id="mcat" aria-label="分类"></select>
+<select id="filter" aria-label="筛选原因"></select><select id="order" aria-label="排序"><option>优先级</option><option>出现次数 ↓</option><option>跨章数 ↓</option><option>原词 A–Z</option></select></div></div>
+<div class="row batch" id="batch" hidden></div>
+<div class="th"><input type="checkbox" id="all" title="全选当前结果" aria-label="全选"><span>原词 / 分类</span><span>译名</span><span class="num">出现</span><span style="text-align:right">状态</span></div>
+<div class="scroll" id="rows"></div><footer id="foot"></footer>
+</section>
+<section class="detail box" id="detail"></section>
+</main>
+<section class="box stylepage" id="style" hidden></section>
+</div>
+<dialog id="modal"><form id="form"><div class="row between"><h2 id="mt"></h2><button type="button" class="icon" data-a="close" aria-label="关闭">✕</button></div><div class="fields" id="fields"></div><footer id="mf"></footer></form></dialog>
+<div id="toast" hidden role="status"></div>
+<script>
+const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const icons={
+book:'M12 6Q6 2 2 5V20Q6 17 12 20Q18 17 22 20V5Q18 2 12 6V20',
+pen:'M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4M4 20h16',
+back:'M4 10h10a6 6 0 0 1 0 12h-3M4 10l6-6M4 10l6 6',
+reset:'M3 5v6h6M3 11a9 9 0 1 1 2 7',
+search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',
+plus:'M5 12h14M12 5v14',right:'M9 5l7 7-7 7',left:'M15 5l-7 7 7 7',
+arrow:'M3 12h18m-6-6 6 6-6 6',check:'M4 12l5 5L20 6',close:'M5 5l14 14M19 5 5 19',
+download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
+review:'M4 4h16l2 11v5H2v-5zM2 14h6l2 3h4l2-3h6M12 7v3',
+ok:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6',
+pool:'M12 3 2 8l10 5 10-5zM2 12l10 5 10-5M2 16l10 5 10-5',
+archive:'M3 4h18v4H3zM5 8v12h14V8M10 12h4',
+grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+rule:'M4 7h7m4 0h5M4 17h3m4 0h9M15 7a2 2 0 1 0-4 0 2 2 0 1 0 4 0M11 17a2 2 0 1 0-4 0 2 2 0 1 0 4 0',
+spark:'M10 3 Q11 11 19 12 Q11 13 10 21 Q9 13 1 12 Q9 11 10 3Z M19 1v6m-3-3h6m-3 13v5m-2.5-2.5h5',
+help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 9a3 3 0 1 1 4 3l-1 1v1M12 17v.1',
+edit:'M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4',
+quote:'M4 17h5v-6H4c0-4 3-5 4-5M14 17h5v-6h-5c0-4 3-5 4-5',
+}
+function icon(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'}
+const btn=(a,t,k='',c='bare',p='')=>'<button type="button" data-a="'+a+'" class="'+c+'" '+p+'>'+(k?icon(k):'')+t+'</button>',ib=(a,k,t,more='')=>btn(a,'',k,'icon','title="'+t+'" aria-label="'+t+'" '+more)
+const cats=['人物','地名','机构','书刊与作品','专业概念','固定表达'],colors=['#8b73c0','#529d98','#6388c8','#cb9654','#bd769e','#779c6a'],views=['需要确认','已采用','候选池','已忽略','全部词条'],vi=['review','ok','pool','archive','grid'],reasons=['译名冲突','疑似重复','缺少译名','重点核对','新增建议']
+const lines=[
+['dispositif','装置',4,86,13,0,'福柯讨论权力与知识关系时的核心概念。涉及具体制度安排时，注意区分不同语境。','机制'],
+['Michel Foucault','米歇尔·福柯',0,342,24,1,'姓名全称与首字母缩写可能指向同一人，请核对后合并。','M. Foucault'],
+['épistémè','',4,43,8,2,'指某一时期使知识得以成立的条件。','知识型'],
+['Surveiller et punir','《规训与惩罚》',3,37,9,0,'书名在不同章节使用了两种译法。','《监视与惩罚》'],
+['Collège de France','法兰西公学院',2,32,7,0,'机构名。请参照本书沿用的译法。','法兰西学院'],
+['gouvernementalité','治理术',4,29,6,3,'重要理论用语，请核对与 gouvernement 的区分。'],
+['Gilles Deleuze','吉尔·德勒兹',0,27,5,1,'请确认缩写所指人物。','G. Deleuze'],
+['souci de soi','自我关怀',5,21,4,0,'伦理学语境下的固定表达。','关怀自身'],
+['Vincennes','',1,8,2,2,'地名，需结合上下文区分大学和地点。','万塞讷'],
+['L’ordre du discours','《话语的秩序》',3,4,2,3,'演讲标题，核对出版物译名。'],
+['subjectivation','主体化',4,1,1,3,'仅出现一次，具有明确的哲学含义，建议保留。'],
+['Jacques Derrida','雅克·德里达',0,57,11,'ok','哲学家。'],['Friedrich Nietzsche','弗里德里希·尼采',0,46,9,'ok'],['Paris','巴黎',1,111,15,'ok'],['Poitiers','普瓦捷',1,10,3,'ok'],['Gallimard','伽利玛出版社',2,52,12,'ok'],['Sainte-Anne','圣安娜医院',2,5,2,'ok'],['Histoire de la folie','《疯癫史》',3,68,14,'ok'],['Les mots et les choses','《词与物》',3,44,9,'ok'],['pouvoir','权力',4,233,18,'ok'],['savoir','知识',4,170,15,'ok'],['biopolitique','生命政治',4,46,8,'ok'],['archéologie','考古学',4,28,5,'ok'],['discours','话语',4,168,13,'ok'],['volonté de savoir','求知意志',5,13,5,'ok'],['pratiques de soi','自我实践',5,7,2,'ok'],['Jean Hyppolite','让·伊波利特',0,1,1,'ok','即使低频，已确认名称始终保留。'],
+['Philippe Chevallier','菲利普·舍瓦利耶',0,5,1,'auto'],['Plon','普隆出版社',2,5,1,'auto'],['Revue du cinéma','《电影评论》',3,2,1,'auto'],['Salma Tannus Muchail','萨尔玛·塔努斯·穆沙伊尔',0,2,2,'auto'],['Sandro Mezzadra','桑德罗·梅扎德拉',0,1,1,'auto'],['Uppsala','乌普萨拉',1,2,1,'auto'],['Hambourg','汉堡',1,1,1,'auto'],['Le Monde','《世界报》',3,2,2,'auto'],['Lille','里尔',1,2,1,'auto'],['contre-conduite','反引导',4,1,1,'auto'],['faire apparaître','使之显现',5,2,1,'auto'],['maison','房屋',4,1,1,'auto','普通词，通常无需固定译法。'],
+['Il','他',0,1592,24,'off','代词，被误识别为姓名。'],['II','第二节',3,227,17,'off','章节编号。'],['Ce','这',0,562,23,'off','句首普通用词。'],['Ibid.','同上',5,114,12,'off','引注格式。']
+]
+const examples=[
+[['Le dispositif articule savoir et pouvoir.','这一装置将知识与权力联系起来。'],['Ce dispositif transforme les pratiques.','这种机制改变了实践方式。'],['Le dispositif de sécurité est en place.','安全机制已就位。']],
+[['Michel Foucault reprend cette question.','米歇尔·福柯重新讨论了这个问题。'],['M. Foucault intervient à son tour.','福柯随后发言。']],
+[['Chaque époque a son épistémè.','每个时代都有其独特的知识条件。']],
+[['Elle relit Surveiller et punir.','她重读了《规训与惩罚》。'],['Il cite Surveiller et punir.','他引用了《监视与惩罚》。']],
+[['Il enseigne au Collège de France.','他在法兰西公学院任教。'],['Les cours du Collège de France ont été publiés.','法兰西学院的课程已出版。']],
+[['Il interroge la gouvernementalité.','他探讨了治理术。']],
+[['Gilles Deleuze répond.','吉尔·德勒兹作答。'],['Lettre de G. Deleuze.','德勒兹的信。']],
+[['Le souci de soi est une pratique.','自我关怀是一种实践。'],['Il aborde le souci de soi.','他谈及关怀自身。']],
+[['Il rejoint Vincennes.','他来到万塞讷。']],[['Relire L’ordre du discours.','重读《话语的秩序》。']],[['Un mode de subjectivation apparaît.','一种主体化形式出现了。']]
+]
+const newItem=(r,id)=>{let [src,dst,cat,n,ch,status,note='',alt='']=r;return {id,src,dst,cat,n,ch,status,note,alt,alias:[],ex:structuredClone(examples[id]||[])}}
+const styleNames=['作者语调','目标语体','叙述视角','句子节奏','引文与书名','术语使用']
+const initial=()=>({items:lines.map(newItem),min:3,chap:2,enabled:true,register:'自动',naming:'保留原名',voice:['克制、严密。保留访谈与理论论述之间的语气变化。','采用自然、准确的中文学术语体，避免不必要的欧化句式。','保留第一人称的论辩与自我修正，不替作者下断语。','长句按论证层次划分，保留转折、递进和限定。','书名使用《》，文章名使用〈〉。核对已有中译本名称。','选用已确认的概念译法。普通词义按上下文处理。']})
+const key='verso-glossary-demo-v1'
+let db=initial(),local=true
+try{db=JSON.parse(localStorage.getItem(key))||db}catch{local=false}
+let view=0,cat=-1,focus=0,step=0,chosen=new Set(),historyList=[],styleMode=false,saveFn,timeout,queryPrev
+const original=x=>x.status!=='off'&&!!db.keep?.[x.cat]
+const rendered=x=>original(x)?x.src:x.dst
+const items=()=>db.items,by=id=>items().find(x=>x.id===id),status=x=>original(x)||x.status==='ok'?1:x.status==='off'?3:x.status==='pool'||x.status==='auto'&&(x.n<db.min||x.ch<db.chap)?2:0
+const issue=x=>typeof x.status==="number"?x.status:x.problem;const why=x=>original(x)?'保留原文':status(x)?views[status(x)]:reasons[x.status]||reasons[4],badge=x=>'<span class="flag f'+(status(x)===1?3:status(x)?5:x.status===3?4:x.status)+'">'+why(x)+'</span>'
+const fold=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,"'")
+function filtered(){
+ const q=fold($('query').value.trim()),filter=$('filter').value
+ let a=items().filter(x=>(view===4||status(x)===view)&&(cat<0||x.cat===cat)&&(!filter||why(x)===filter||views[status(x)]===filter)&&fold([x.src,x.dst,x.alt,...x.alias,x.note].join(' ')).includes(q))
+ const sort=$('order').selectedIndex
+ return a.sort((a,b)=>sort===1?b.n-a.n:sort===2?b.ch-a.ch:sort===3?a.src.localeCompare(b.src,'fr'):status(a)-status(b)||a.id-b.id)
+}
+function toast(s,undo=false){clearTimeout(timeout);$('toast').innerHTML=esc(s)+(undo?btn('undo','撤销','','bare'):'');$('toast').hidden=false;timeout=setTimeout(()=>$('toast').hidden=true,3500)}
+function store(){try{localStorage.setItem(key,JSON.stringify(db))}catch{local=false}}
+function update(fn,msg,go){historyList.push({db:structuredClone(db),view,cat,focus});if(historyList.length>30)historyList.shift();fn();store();chosen.clear();step=0;if(go!=null)focus=go;render();toast(msg,true)}
+function options(a,v){return a.map(s=>'<option '+(s===v?'selected':'')+'>'+esc(s)+'</option>').join('')}
+const choices=(labels,index)=>labels.map((s,i)=>'<option value="'+i+'" '+(index===i?'selected':'')+'>'+s+'</option>').join('')
+function resetFilters(){cat=-1;$('query').value='';$('filter').value='';chosen.clear();queryPrev=null}
+function switchTo(v){view=v;resetFilters();focus=null;step=0;render(true)}
+function render(top=false){
+ $('work').hidden=styleMode;$('style').hidden=!styleMode
+ $('nav').innerHTML=btn('terms','词汇表','book',styleMode?'':'active')+btn('voice','语调与文风','pen',styleMode?'active':'')
+ $('global').innerHTML='<span class="quiet">交互原型　·　'+(local?'示例数据仅存本机':'仅本次会话')+'</span>'+ib('undo','back','撤销上一步',historyList.length?'':'disabled')+ib('download','download','导出示例数据 JSON')+ib('reset','reset','还原示例')+ib('help','help','使用指南')
+ $('meta').innerHTML='法语 '+icon('arrow')+' 简体中文 <span class="dot">·</span> '+items().length+' 个词条 <span class="dot">·</span> <span style="color:'+(db.enabled?'var(--green)':'#a35b14')+'">'+(db.enabled?'已启用词汇表':'词汇表已停用')+'</span>'
+ $('actions').innerHTML=btn('rules','使用规则','rule','')+(styleMode?btn('saveVoice','保存文风','check','primary'):btn('add','新增词条','plus','')+btn('applyAll','全部应用','check','','title="把已采用的词条同步到全书示例段落"')+btn('ai','AI编写','spark','primary'))
+ if(styleMode){drawStyle();return}
+ const scope=items().filter(x=>view===4||status(x)===view)
+ $('side').innerHTML='<div class="cap">工作区</div>'+views.map((s,i)=>btn('v'+i,s+'<span>'+items().filter(x=>i===4||status(x)===i).length+'</span>',vi[i],'sidebtn '+(view===i?'active':''))).join('')+
+ '<div class="category"><hr><div class="row between"><div class="cap">词条分类</div>'+(cat>=0?btn('clearcat','清除','','link'):'')+'</div>'+cats.map((s,i)=>btn('c'+i,'<i style="background:'+colors[i]+'"></i>'+s+(db.keep?.[i]?'<small style="color:var(--p)">原文</small>':'')+'<span>'+scope.filter(x=>x.cat===i).length+'</span>','','sidebtn '+(cat===i?'active':''))).join('')+'</div><div class="policy">'+btn('rules','<b class="row">'+icon('rule')+' 收录策略</b><small>≥ '+db.min+' 次 · 跨 ≥ '+db.chap+' 章</small>','','')+'</div>'
+ $('mcat').innerHTML='<option value="-1">全部分类</option>'+choices(cats,cat)
+ let a=filtered()
+ if(!a.some(x=>x.id===focus)){focus=a[0]?.id;step=0}
+ $('listTitle').innerHTML='<h2>'+($('query').value?'搜索结果':views[view])+'</h2><span class="count">'+a.length+'</span>'+(cat<0?'':btn('clearcat',cats[cat]+' ×','','link'))+'<span class="grow"></span>'+(cat<0?'':btn('keep',db.keep?.[cat]?'恢复整类翻译':'整类保留原文','book','keep'))+ib('help','help','如何筛选词条')
+ $('rows').innerHTML=a.map(x=>'<div class="tr '+(x.id===focus?'selected':'')+'" data-id="'+x.id+'" tabindex="0"><input type="checkbox" aria-label="选择 '+esc(x.src)+'" '+(chosen.has(x.id)?'checked':'')+'><div><span class="src ell" title="'+esc(x.src)+'">'+esc(x.src)+'</span><small class="ell">'+cats[x.cat]+(x.alias.length?' · '+x.alias.length+' 个别名':'')+'</small></div><div class="ell" title="'+esc(rendered(x))+'">'+(esc(rendered(x))||'<small>尚无译名</small>')+'</div><div class="num" title="分布在 '+x.ch+' 章">'+x.n+'</div>'+badge(x)+'</div>').join('')||'<div class="empty">'+icon(a.length||cat>=0?'search':'ok')+'<b>'+(view===0&&!scope.length?'本轮确认已完成':'没有匹配的词条')+'</b>'+btn('v4','查看全部词条','','link')+'</div>'
+ if(top)$('rows').scrollTop=0
+ $('foot').innerHTML='<span>共 '+a.length+' 条</span><span class="grow"></span><span class="keys"><kbd>↑</kbd> <kbd>↓</kbd> 切换词条　 <kbd>/</kbd> 搜索</span>'
+ batch();drawDetail()
+}
+function batch(){
+ let a=filtered(),n=chosen.size
+ $('all').checked=n>0&&n===a.length;$('all').indeterminate=n>0&&n<a.length;$('all').disabled=!a.length
+ $('batch').hidden=!n
+ $('batch').innerHTML='已选 '+n+' 条<span class="grow"></span>'+btn('adopt','批量采用','check','link')+btn('classify','改分类')+btn('park','移入候选')+btn('ignore','忽略')+ib('unselect','close','取消选择')
+}
+function highlight(text,key){return !key?esc(text):esc(text).split(esc(key)).join('<mark>'+esc(key)+'</mark>')}
+function displayedExample(x,i,preview=false){
+ const [src,dst]=x.ex[i]
+ if(!preview&&(!original(x)||!db.keep[x.cat].sync))return [src,dst]
+ const source=[x.src,...x.alias,...(issue(x)===1?[x.alt]:[])].filter(Boolean).sort((a,b)=>b.length-a.length).find(t=>src.includes(t))
+ const old=[x.dst,...(issue(x)===1?[]:[x.alt]),...(x.prior||[]),...({1:['福柯'],6:['德勒兹']}[x.id]||[])].filter(Boolean).sort((a,b)=>b.length-a.length).find(t=>dst.includes(t))
+ return [src,source&&old?dst.split(old).join(source):dst]
+}
+function keepDialog(c){
+ const restore=!!db.keep?.[c],rows=items().filter(x=>x.cat===c&&x.status!=='off'),ignored=items().filter(x=>x.cat===c&&x.status==='off').length
+ const count=rows.reduce((n,x)=>n+x.ex.filter((pair,i)=>displayedExample(x,i,true)[1]!==pair[1]).length,0)
+ const title=cats[c]+(restore?' · 恢复整类翻译':' · 整类保留原文')
+ const body='<p>应用于本书「'+cats[c]+'」分类的全部 '+rows.length+' 条，包含当前筛选之外的条目。'+(ignored?'已忽略的 '+ignored+' 条不受影响。':'')+'</p>'+
+ '<div class="note">'+(restore?'恢复之前的译名和审阅状态。由本规则产生的示例段落修改也会还原。':'原词、简称与别名均按原文写法保留。以后新增到这类的词条也遵循此规则。原译名保留备查，可随时恢复。')+'</div>'+
+ (!restore&&count?'<label class="pick"><input id="syncKeep" type="checkbox" checked><span>同时更新 '+count+' 个已译示例段落<small>取消勾选则只影响词表和后续翻译。</small></span></label>':'')+
+ '<h3 style="margin-top:16px">变更预览</h3>'+rows.map(x=>'<div class="pick"><span class="grow">'+esc(rendered(x)||'未填写')+'</span>'+icon('arrow')+'<b class="grow">'+esc((restore?x.dst:x.src)||'未填写')+'</b></div>').join('')
+ dialog(title,body,restore?'恢复翻译':'全部保留原文',()=>update(()=>{
+ db.keep??={};if(restore)delete db.keep[c];else db.keep[c]={sync:$('syncKeep')?.checked??false}
+ resetFilters();cat=c;view=restore?4:1;focus=null;$('detail').classList.remove('open');$('rows').scrollTop=0
+ },cats[c]+(restore?'已恢复原译名':'已设为保留原文')))
+}
+function example(x){
+ let [src,dst]=displayedExample(x,step),s=[x.src,...x.alias,x.alt].find(t=>t&&src.includes(t)),d=[s,x.dst,x.alt,...(x.prior||[])].filter(Boolean).sort((a,b)=>b.length-a.length).find(t=>dst.includes(t))
+ return '<div class="row between" style="margin:17px 0 7px"><h3 style="margin:0">原文语境</h3><div class="row" style="gap:3px">'+ib('exprev','left','上一例',step?'':'disabled')+'<small>'+(step+1)+' / '+x.ex.length+'</small>'+ib('exnext','right','下一例',step+1===x.ex.length?'disabled':'')+'</div></div><div class="quote"><p lang="fr">'+highlight(src,s)+'</p>'+highlight(dst,d)+'</div><small>第 '+(step*3+2)+' 章 · 示例段落</small>'
+}
+function drawDetail(){
+ const x=by(focus),p=$('detail'),a=filtered(),idx=a.indexOf(x)
+ if(!x){p.innerHTML='<div class="empty">'+icon('book')+'选择词条查看详情</div>';p.classList.remove('open');return}
+ let merge=issue(x)===1,conflict=issue(x)===0,ready=status(x)===1,off=status(x)===3
+ let choices=[x.dst,...(conflict||issue(x)===2?[x.alt]:[])].filter(Boolean)
+ let html='<div class="row dhead">'+btn('backlist','返回','left','mobileClose bare','hidden')+'<b>词条详情</b><span class="grow"></span><small>'+(idx+1)+' / '+a.length+'</small>'+ib('prev','left','上一条',idx?'':'disabled')+ib('next','right','下一条',idx+1===a.length?'disabled':'')+'</div>'+
+ '<div class="scroll dbody"><div class="row"><div class="word grow">'+esc(x.src)+'</div>'+ib('edit','edit','编辑词条与别名')+'</div><div class="row wrap"><span class="muted"><i class="typeicon" style="margin-left:0;background:'+colors[x.cat]+'"></i>'+cats[x.cat]+'</span><small>出现 '+x.n+' 次 · 分布于 '+x.ch+' 章</small></div>'
+ if(x.alias.length)html+='<p class="desc">别名　'+esc(x.alias.join(' / '))+'</p>'
+ if(x.note)html+='<p class="desc">'+esc(x.note)+'</p>'
+ if(original(x)){
+ html+='<h3>翻译方式</h3><div class="note"><b>'+esc(cats[x.cat])+' · 整类保留原文</b><br>按原文写法保留，不翻译简称和别名。</div><h3>采用原文</h3><p class="src" style="overflow-wrap:anywhere">'+esc(x.src)+'</p><p class="desc">原译名　'+esc(x.dst||'未填写')+'</p>'
+ if(x.ex.length)html+='<div id="context">'+example(x)+'</div>'
+ p.innerHTML=html+'</div><div class="dfoot">'+btn('ignore','忽略','','')+btn('restoreCat','恢复整类翻译','back','grow')+'</div>';return
+ }
+ if(merge)html+='<div class="note">疑似同一人物　<strong>'+esc(x.alt)+'</strong><br>合并后保留两种原文写法，共用同一译名。</div>'
+ if(x.status==='auto')html+='<div class="note">'+(status(x)===2?'出现次数或跨章数不足，暂存候选池。':'达到收录条件，等待你确认。')+'</div>'
+ html+='<h3 class="row between">'+(conflict?'选择统一译名':ready?'当前译名':'确认译名')+(conflict?badge(x):'')+'</h3>'
+ html+=choices.map((t,i)=>'<label class="opt"><input type="radio" name="version" '+(i?'':'checked')+' value="'+esc(t)+'"><b class="grow">'+esc(t)+'</b><small>'+(i?'另一译法':x.dst?'当前译名':'建议译名')+'</small></label>').join('')
+ html+='<label class="opt"><input type="radio" id="own" name="version" value="" '+(!choices.length?'checked':'')+'><input id="custom" type="text" placeholder="输入其他译名" aria-label="自定义译名"></label>'
+ if(x.ex.length)html+='<div id="context">'+example(x)+'</div>'
+ html+='<div style="margin-top:15px" class="row wrap">'+btn('edit','编辑词条','edit','link')+(merge?btn('separate','分为两条','','bare'):status(x)!==2?btn('park','移入候选池'):'')+'</div></div>'
+ html+='<div class="dfoot">'+btn(off?'park':'ignore',off?'恢复':'忽略','','')+btn('apply',merge?'合并并采用':conflict?'预览同步':ready?'保存译名':'采用并继续',merge||!conflict?'check':'arrow','primary grow')+'</div>'
+ p.innerHTML=html;$('custom').onfocus=()=>$('own').checked=true
+}
+function drawStyle(){
+ $('style').innerHTML='<div class="wide row between"><h2>语调与文风</h2><small>本书 · 简体中文</small></div>'+styleNames.map((k,i)=>'<label><b>'+k+'</b><textarea id="voice'+i+'">'+esc(db.voice[i])+'</textarea></label>').join('')+'<div class="wide note">保存后的文风会与已采用的词条共同指导译文。此原型不会发送任何请求。</div>'
+}
+function dialog(title,body,action,fn){
+ $('mt').textContent=title;$('fields').innerHTML=body;$('mf').innerHTML=(action?btn('close','取消','',''):'')+'<button class="primary">'+(action||'知道了')+'</button>'
+ saveFn=fn;$('modal').showModal();$('fields').scrollTop=0
+}
+$('form').onsubmit=e=>{e.preventDefault();if(saveFn?.()!==false)$('modal').close()}
+function warn(s){let e=$('err')||document.createElement('p');e.id='err';e.style.color='#b23350';e.textContent=s;$('fields').append(e);e.scrollIntoView({block:'nearest'});return false}
+function field(label,id,value='',req=false){return '<label>'+label+'<input type="text" id="'+id+'" maxlength="140" value="'+esc(value)+'" '+(req?'required':'')+'></label>'}
+function catField(c){return '<label>分类<select id="newcat">'+choices(cats,c)+'</select></label>'}
+function edit(x){
+ dialog(x?'编辑词条':'新增词条',field('原词','src',x?.src,true)+field('译名','dst',x?.dst)+catField(x?.cat??(cat>=0?cat:4))+field('别名 · 用分号隔开','aliases',x?.alias.join('；'))+'<label>备注 / 使用场景<textarea id="note">'+esc(x?.note)+'</textarea></label><div class="note">保存后列入待确认，再选择采用并同步。未填写译名的词条会进入「缺少译名」。</div>','保存',()=>{
+ let s=$('src').value.trim(),t=$('dst').value.trim(),aliases=$('aliases').value.split(/;|；/).map(t=>t.trim()).filter(Boolean)
+ if(!s||s.includes('\n'))return warn('请填写原词。')
+ if(new Set([s,...aliases].map(fold)).size!==aliases.length+1||items().some(i=>i!==x&&[i.src,...i.alias].some(k=>[s,...aliases].some(t=>fold(k)===fold(t)))))return warn('原词或别名已存在，请核对后再保存。')
+ let y=x||newItem([s,t,0,0,0,3],Math.max(...items().map(x=>x.id))+1)
+ update(()=>{if(!x)items().push(y)
+ if(y.dst&&y.dst!==t)y.prior=[...(y.prior||[]),y.dst]
+ Object.assign(y,{src:s,dst:t,alias:aliases,note:$('note').value.trim(),cat:+$('newcat').value,status:issue(y)===1?1:!t?2:issue(y)===0&&t!==y.alt?0:3})
+ resetFilters();view=original(y)?1:0},'词条已保存',y.id);reveal()
+ })
+}
+function nextId(){let a=filtered(),i=a.findIndex(x=>x.id===focus);return a[i+1]?.id??a[i-1]?.id}
+function approve(x){
+ let t=$('own').checked?$('custom').value.trim():document.querySelector('[name=version]:checked')?.value
+ if(!t){$('custom').focus();return toast('请先输入译名')}
+ const sources=[x.dst,...(issue(x)===1?[]:[x.alt]),...(x.prior||[])].filter(s=>s&&s!==t).sort((a,b)=>b.length-a.length)
+ let changes=x.ex.map(([src,dst],i)=>{if(x.excluded?.[i]===t)return null;let old=sources.find(s=>dst.includes(s)&&!dst.includes(t));return old?{i,old,dst,src,exception:x.id===0&&i===2}:null}).filter(Boolean)
+ function commit(indices){
+ let go=nextId()
+ update(()=>{
+ if(issue(x)===1&&!x.alias.includes(x.alt))x.alias.push(x.alt);delete x.problem
+ x.excluded??={};for(const c of changes){if(indices.includes(c.i)){x.ex[c.i][1]=c.dst.split(c.old).join(t);delete x.excluded[c.i]}else x.excluded[c.i]=t}
+ x.prior=[...new Set(sources)];x.dst=t;x.status='ok';x.alt='';x.note=x.note.includes('核对后合并')?'已确认缩写与姓名指向同一人物。':x.note
+ },'已采用「'+t+'」'+(changes.length?'，同步 '+indices.length+' 个示例段落':''),go);reveal()
+ }
+ if(!changes.length&&issue(x)!==0)return commit([])
+ dialog('预览译文同步','<p>将「'+esc(x.src)+'」统一为 <b>'+esc(t)+'</b>。仅修改勾选的示例段落，可取消勾选以保留特定语境的译法。</p>'+changes.map(c=>'<label class="pick"><input type="checkbox" '+(c.exception?'':'checked')+' name="change" value="'+c.i+'"><span><b>第 '+(2+3*c.i)+' 章</b>'+(c.exception?'　<span class="flag f0">可能有不同含义 · 建议保留</span>':'')+'<small>'+esc(c.src)+'</small><s>'+esc(c.dst)+'</s><br>'+highlight(c.dst.split(c.old).join(t),t)+'</span></label>').join('')+(changes.length?'':'<div class="note">示例段落中没有需要替换的译文。</div>'),'采用并继续',()=>commit([...document.querySelectorAll('[name=change]:checked')].map(el=>+el.value)))
+}
+function ruleDialog(){
+ dialog('词汇表使用规则','<p>AI 编写时，普通词条需同时达到两项门槛才自动保存。可手动保留低频专名，已采用和已忽略的词条不受门槛变化影响。</p><div class="row"><label class="grow field">至少出现<input id="min" type="number" min="1" max="100" required value="'+db.min+'"></label><label class="grow field">至少分布章节<input id="ch" type="number" min="1" max="24" required value="'+db.chap+'"></label></div><div class="note" id="estimate"></div><label class="pick"><input id="on" type="checkbox" '+(db.enabled?'checked':'')+'>翻译与审校时使用本书词汇表</label><label>语体<select id="register">'+options(['自动','正式','中性','非正式'],db.register)+'</select></label><label>虚构名称<select id="naming">'+options(['自动','保留原名','音译','翻译含义'],db.naming)+'</select></label><div class="note">仅将当前段落命中的已采用词条交给模型。候选和忽略项都保留在本机，不参与翻译。此处模拟规则变化。</div>','应用规则',()=>update(()=>{db.min=+$('min').value;db.chap=+$('ch').value;db.enabled=$('on').checked;db.register=$('register').value;db.naming=$('naming').value},'已更新收录规则'))
+ const estimate=()=>{let a=items().filter(x=>x.status==='auto'),n=a.filter(x=>x.n>=+$('min').value&&x.ch>=+$('ch').value).length;$('estimate').textContent='在 '+a.length+' 个自动筛选词中，'+n+' 个进入确认队列，'+(a.length-n)+' 个留在候选池。'}
+ $('ch').oninput=$('min').oninput=estimate;estimate()
+}
+const proposals=[['Georges Canguilhem','乔治·康吉莱姆',0,13,4,'auto','人物全名，跨章重复。'],['hétérotopie','异托邦',4,1,1,3,'低频核心概念，保留其专门含义。'],['parrêsia','直言',4,9,2,'auto','古希腊哲学概念。'],['ordre du savoir','知识秩序',5,2,1,'auto','低频搭配，暂作参考。'],['Paris','巴黎',1,111,15,'auto','与已有词条相同。']]
+function ai(){
+ const list=proposals.filter(p=>(p[5]===3||p[3]>=db.min&&p[4]>=db.chap)&&!items().some(x=>[x.src,...x.alias].some(s=>fold(s)===fold(p[0]))))
+ if(!list.length)return toast('没有符合规则的新词条，已保留原有词表')
+ const id=Math.max(0,...items().map(x=>x.id))+1
+ const samples={
+ 'Georges Canguilhem':['乔治·康吉勒姆','Georges Canguilhem évoque ce problème.','乔治·康吉勒姆提到了这个问题。'],
+ 'hétérotopie':['异质空间','Le texte aborde la notion d’hétérotopie.','本文探讨了异质空间这一概念。'],
+ 'parrêsia':['坦言','Il examine la parrêsia.','他考察了坦言。']
+ }
+ update(()=>{
+  list.forEach((p,i)=>{
+   const x=newItem(p,id+i),s=samples[x.src]
+   x.status='ok'
+   if(s){x.prior=[s[0]];x.ex=[[s[1],s[2]]]}
+   items().push(x)
+  })
+  view=1;resetFilters()
+ },'模拟编写已保存 '+list.length+' 条，译文未变。点击「全部应用」同步。',id);reveal()
+}
+function applyAll(){
+ const edits=[],keep=new Set()
+ let hits=0
+ for(const x of items()){
+  if(status(x)!==1||!rendered(x))continue
+  if(original(x)){
+   if(!db.keep[x.cat].sync){
+    keep.add(x.cat)
+    hits+=x.ex.filter((pair,i)=>displayedExample(x,i,true)[1]!==pair[1]).length
+   }
+   continue
+  }
+  const forms=[x.src,...x.alias,...(x.prior||[])].filter(t=>t&&t!==x.dst).sort((a,b)=>b.length-a.length)
+  x.ex.forEach(([src,dst],i)=>{
+   if(x.excluded?.[i]===x.dst||x.id===0&&i===2||![x.src,...x.alias].some(t=>src.includes(t)))return
+   const old=forms.find(t=>dst.includes(t))
+   if(!old||dst.includes(x.dst))return
+   edits.push([x,i,dst.split(old).join(x.dst)]);hits++
+  })
+ }
+ if(!hits&&!keep.size)return toast('没有可安全替换的旧译名，示例译文未变')
+ update(()=>{
+  for(const [x,i,text] of edits)x.ex[i][1]=text
+  for(const c of keep)db.keep[c].sync=true
+ },'已按完整词表更新 '+hits+' 个示例段落')
+}
+function reveal(){document.querySelector('.tr.selected')?.scrollIntoView({block:'nearest'})}
+function move(d){let a=filtered(),i=a.findIndex(x=>x.id===focus);if(!a[i+d])return;focus=a[i+d].id;step=0;render();reveal()}
+function cmd(a,el){
+ if(styleMode && ['rules','undo'].includes(a) && styleNames.some((_,i)=>$('voice'+i).value!==db.voice[i]))return toast('请先保存本次文风修改。')
+ let x=by(focus)
+ if(/^v\d$/.test(a))return switchTo(+a[1])
+ if(/^c\d$/.test(a)||a==='clearcat'){cat=a==='clearcat'||cat===+a[1]?-1:+a[1];chosen.clear();step=0;return render(true)}
+ switch(a){
+ case 'voice':case 'terms':
+ if(styleMode&&a==='terms'&&styleNames.some((_,i)=>$('voice'+i).value!==db.voice[i]))return dialog('保留文风修改？','<p>保存本次调整并返回词汇表。</p>'+btn('discard','放弃修改','','link'),'保存并返回',()=>{let values=styleNames.map((_,i)=>$('voice'+i).value);update(()=>{db.voice=values;styleMode=false},'已保存文风')})
+ if(styleMode!==(a==='voice')){styleMode=a==='voice';render()}break
+ case 'discard':$('modal').close();styleMode=false;render();break
+ case 'saveVoice':update(()=>db.voice=styleNames.map((s,i)=>$('voice'+i).value),'已保存文风');break
+ case 'keep':keepDialog(cat);break
+ case 'restoreCat':keepDialog(x.cat);break
+ case 'apply':approve(x);break
+ case 'exprev':case 'exnext':step+=a==='exprev'?-1:1;$('context').innerHTML=example(x);break
+ case 'prev':case 'next':move(a==='prev'?-1:1);break
+ case 'edit':edit(x);break
+ case 'add':edit();break
+ case 'backlist':$('detail').classList.remove('open');break
+ case 'unselect':chosen.clear();render();break
+ case 'adopt':case 'classify':case 'ignore':case 'park':{
+ let list=chosen.size&&el.closest('#batch')?items().filter(x=>chosen.has(x.id)):[x]
+ if(a==='park'&&list.some(original))return toast('请先恢复整类翻译，再移入候选池。')
+ if(a==='classify')return dialog('批量修改分类','<p>将所选 '+list.length+' 个词条移至同一类别。</p>'+catField(list[0].cat),'确认修改',()=>update(()=>list.forEach(y=>y.cat=+$('newcat').value),'已修改分类'))
+ if(a==='adopt'){
+ let ok=list.filter(y=>y.dst&&![0,1,2].includes(issue(y))&&status(y)!==3&&status(y)!==1)
+ if(!ok.length)return toast('没有可直接采用的条目，冲突和重复项需逐条处理。')
+ return dialog('批量采用','<p>将采用 '+ok.length+' 条当前译名，跳过 '+(list.length-ok.length)+' 条。仅用于后续翻译，已有译文保持原样。</p>'+ok.map(y=>'<div class="pick">'+esc(y.src)+' → '+esc(y.dst)+'</div>').join(''),'确认采用',()=>update(()=>ok.forEach(y=>y.status='ok'),'已采用 '+ok.length+' 条'))
+ }
+ update(()=>list.forEach(y=>{if(typeof y.status==='number')y.problem=y.status;y.status=a==='ignore'?'off':y.status==='off'&&y.problem!=null?y.problem:'pool'}),a==='ignore'?'已忽略，可在「已忽略」中恢复':'已移回待整理词条',nextId())
+ reveal();break}
+ case 'separate':{let id=Math.max(...items().map(i=>i.id))+1;update(()=>{items().push(newItem([x.alt,'',x.cat,1,1,2,'已拆分的独立名称。'],id));x.alt='';x.status=3},'已拆分，请分别确认译名',id);reveal();break}
+ case 'ai':ai();break
+ case 'applyAll':applyAll();break
+ case 'rules':ruleDialog();break
+ case 'undo':{let h=historyList.pop();if(!h)return;resetFilters();db=h.db;focus=h.focus;view=h.view;cat=h.cat;step=0;store();render();reveal();toast('已撤销上一步');break}
+ case 'download':{let link=document.createElement('a');link.download='Verso-词汇表示例.json';link.href=URL.createObjectURL(new Blob([JSON.stringify({...db,items:items().map(x=>({...x,effectiveTarget:rendered(x),keepOriginal:original(x),examples:x.ex.map((_,i)=>displayedExample(x,i))}))},null,2)],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);break}
+ case 'reset':dialog('还原示例','<p>恢复初始词条和文风。只会影响此原型在本机的记录。</p>','还原示例',()=>update(()=>{db=initial();view=0;focus=0;styleMode=false;resetFilters();$('order').selectedIndex=0},'示例已还原'));break
+ case 'close':$('modal').close();break
+ case 'help':dialog('如何整理这本书的词汇','<p>这是可交互的示例书，频次与语境均为演示数据。可随时用顶部的环形箭头还原。</p><div class="note"><b>整类保留原文</b><br>选中左侧「人物」等分类，点击列表上方的「整类保留原文」。可随时恢复之前的译名。</div><div class="note"><b>AI 编写与全部应用</b><br>点击 AI 编写模拟译后提取并保存，无需审阅。全部应用会统一所有已采用的词条，包含筛选之外的条目。可撤销。</div><div class="note"><b>可选 · 需要确认</b><br>比较译名，逐处预览同步。遇到疑似重复的姓名，合并为别名或分为独立人物。</div><div class="note"><b>已采用</b><br>这里是用于翻译的正式词表。只将当前段落命中的内容交给模型。修改后可单独决定是否同步已有段落。</div><div class="note"><b>候选池与已忽略</b><br>低频普通词暂存候选池，重要概念可直接采用。代词、页码和编号可以忽略。所有词条仍可搜索。</div><div class="note"><b>快捷键</b><br>↑ ↓ 切换词条　/ 搜索　Esc 关闭弹窗或清空搜索</div>');break
+ }
+}
+$('searchbox').insertAdjacentHTML('afterbegin',icon('search'))
+$('filter').innerHTML='<option value="">全部状态</option>'+options([...reasons,'保留原文',...views.slice(1,4)])
+$('query').oninput=()=>{
+ if($('query').value){if(!queryPrev)queryPrev={view,cat};view=4;cat=-1;$('filter').value=''}
+ else if(queryPrev){({view,cat}=queryPrev);queryPrev=null}
+ chosen.clear();step=0;focus=null;render(true)
+}
+$('filter').onchange=$('order').onchange=$('mcat').onchange=e=>{if(e.target.id==='mcat')cat=+e.target.value;else if(e.target.id==='filter'&&e.target.value)view=4;step=0;chosen.clear();focus=null;render(true)}
+$('all').onchange=e=>{chosen=new Set(e.target.checked?filtered().map(x=>x.id):[]);render()}
+document.addEventListener('click',e=>{
+ let b=e.target.closest('[data-a]');if(b)return cmd(b.dataset.a,b)
+ let r=e.target.closest('[data-id]');if(!r)return
+ let id=+r.dataset.id
+ if(e.target.type==='checkbox'){if(e.target.checked)chosen.add(id);else chosen.delete(id);batch();return}
+ focus=id;step=0;render();if(innerWidth<=760)$('detail').classList.add('open')
+})
+document.addEventListener('keydown',e=>{
+ if($('modal').open||styleMode||e.isComposing||e.ctrlKey||e.metaKey||e.altKey)return
+ if(e.key==='Escape'){if($('detail').classList.contains('open'))$('detail').classList.remove('open');else{$('query').value='';$('query').oninput();$('query').blur()}return}
+ if(e.target.matches('input,select,textarea'))return
+ if(e.key==='Enter'&&e.target.matches('.tr'))e.target.click()
+ if(e.key==='/'){e.preventDefault();$('query').focus()}
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();move(e.key==='ArrowDown'?1:-1)}
+})
+render()
+</script>
+</html>

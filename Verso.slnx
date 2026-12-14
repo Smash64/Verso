@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/Verso.Core/Verso.Core.csproj" />
+  <Project Path="src/Verso.App/Verso.App.csproj" />
+  <Project Path="tests/Verso.OfflineChecks/Verso.OfflineChecks.csproj" />
+  <Project Path="tests/Verso.DesktopChecks/Verso.DesktopChecks.csproj" />
+</Solution>

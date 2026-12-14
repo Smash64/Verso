@@ -1,0 +1,15 @@
+bin/
+obj/
+.cli/
+artifacts/
+.dotnet/
+.dotnet-home/
+.DS_Store
+.vs/
+*.user
+*.db*
+*.dpapi
+*.epub
+.env*
+*.p12
+*.key

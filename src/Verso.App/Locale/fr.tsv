@@ -1,0 +1,593 @@
+按翻译状态筛选	Filtrer par état de traduction
+离开设置时自动保存服务与模型。	Le service et le modèle sont enregistrés lorsque vous quittez les paramètres.
+保存密钥	Enregistrer la clé
+保存译文	Enregistrer la traduction
+编辑所选条目	Modifier l’entrée sélectionnée
+编写／编辑词汇表	Créer ou modifier le glossaire
+查看本地数据目录	Ouvrir le dossier des données locales
+词汇表	Glossaire
+词汇表目标语言	Langue cible du glossaire
+词汇表条目	Entrées du glossaire
+打开对照工作台	Ouvrir l’espace de traduction
+待处理	À traiter
+导出 EPUB…	Exporter l’EPUB…
+导入 EPUB	Importer un EPUB
+导入 EPUB 开始翻译	Importez un EPUB pour commencer
+导入一本或多本 EPUB	Importer un ou plusieurs EPUB
+段落	Paragraphes
+翻译及审校时使用此词汇表	Utiliser le glossaire pour la traduction et la révision
+翻译任务记录	Historique des tâches de traduction
+翻译所选章节	Traduire les chapitres sélectionnés
+工作台	Traduction
+管理 ChatGPT 用量	Gérer l’utilisation de ChatGPT
+继续所选任务或批次	Reprendre la tâche ou le lot
+兼容 API 地址（含版本路径）	Adresse de l’API compatible (avec la version)
+使用 AI 翻译或生成词汇表时，仅向你选定的服务发送需要处理的正文与素材。	Lorsque vous traduisez ou créez un glossaire avec l’IA, Verso transmet le texte et les références nécessaires au seul service sélectionné.
+浏览…	Parcourir…
+模型	Modèle
+目标语体	Registre cible
+目标语言	Langue cible
+全部段落	Tous les paragraphes
+全选	Tout sélectionner
+任务	Tâches
+筛选	Filtre
+设置	Réglages
+书库	Bibliothèque
+书库书籍	Livres de la bibliothèque
+书签与目录	Signets et sommaire
+刷新模型	Actualiser les modèles
+搜索词汇	Rechercher dans le glossaire
+搜索书名或作者	Rechercher un titre ou un auteur
+添加条目	Ajouter une entrée
+添加账户	Ajouter un compte
+通过默认浏览器登录。Verso 使用账户邮箱区分授权，将身份与令牌加密存放在此 Windows 用户下。可退出登录或在 ChatGPT 管理授权。	La connexion s’effectue dans le navigateur par défaut. Verso distingue les comptes par leur adresse e-mail et chiffre les informations de connexion dans ce profil Windows. Les autorisations se gèrent aussi dans ChatGPT.
+退出登录	Se déconnecter
+未翻译	Non traduit
+文风说明	Consignes de style
+先从书库打开一本书	Ouvrez un livre de la bibliothèque
+虚构名称	Noms fictifs
+虚构名称命名策略	Traitement des noms fictifs
+移除密钥	Supprimer la clé
+移除所选条目	Supprimer l’entrée sélectionnée
+已审校	Révisé
+译文	Traduction
+与原文相同	Identique à l’original
+语体	Registre
+原文	Original
+在官方 CLI 完成登录。Verso 检查本机 CLI 所支持的权限隔离。	Connectez-vous dans le CLI officiel. Verso vérifie l’isolation des permissions proposée par le CLI installé.
+在文件资源管理器中显示	Afficher dans l’Explorateur de fichiers
+暂停当前任务	Mettre la tâche en pause
+展开选项	Développer les options
+章节	Chapitres
+章节列表	Liste des chapitres
+主题颜色	Thème
+字号	Taille
+AI 服务	Service d’IA
+AI 服务与模型	Services d’IA et modèles
+Antigravity 可执行文件路径	Chemin de l’exécutable Antigravity
+API 基础地址	Adresse de base de l’API
+API 密钥	Clé API
+ChatGPT 账户	Compte ChatGPT
+Google Antigravity 官方 CLI（agy.exe）路径	Chemin du CLI officiel Google Antigravity (agy.exe)
+Verso · 译书工作台	Verso · Atelier de traduction
+界面语言	Langue de l’interface
+多选	Sélection multiple
+退出多选	Quitter la sélection multiple
+删除所选书籍	Supprimer les livres sélectionnés
+删除所选任务	Supprimer les tâches sélectionnées
+删除任务	Supprimer les tâches
+段落顺序预览	Aperçu de l’ordre des paragraphes
+主文 · {0}	Texte principal · {0}
+对照文 · {0}	Texte parallèle · {0}
+原文段落	Paragraphe original
+译文段落	Paragraphe traduit
+导出 EPUB	Exporter l’EPUB
+仅译文	Traduction seule
+双语对照	Édition bilingue
+主文（每段先显示）	Texte principal (affiché en premier)
+选择保存位置	Choisir l’emplacement
+原文 · {0}	Original · {0}
+译文 · {0}	Traduction · {0}
+正在构建 EPUB…	Création de l’EPUB…
+EPUB 已导出到 {0}	EPUB exporté vers {0}
+其他语种	Autre langue
+简体中文	Chinois simplifié
+繁體中文	Chinois traditionnel
+英语	Anglais
+法语	Français
+德语	Allemand
+意大利语	Italien
+西班牙语	Espagnol
+葡萄牙语	Portugais
+日语	Japonais
+韩语	Coréen
+俄语	Russe
+阿拉伯语	Arabe
+关闭	Fermer
+关闭弹窗	Fermer la boîte de dialogue
+取消	Annuler
+删除	Supprimer
+保存	Enregistrer
+继续	Continuer
+未保存的修改	Modifications non enregistrées
+全部	Tous
+已完成	Terminé
+进行中	En cours
+待翻译	À traduire
+待核对	À vérifier
+已翻译	Traduit
+保留原文	Original conservé
+已暂停	En pause
+待重试	À réessayer
+有待保存的修改	Modifications non enregistrées
+等待	En attente
+完成	Terminé
+名称	Noms
+术语	Termes
+短语	Expressions
+自动	Automatique
+偏正式	Soutenu
+偏亲近	Familier
+保留原名	Conserver le nom d’origine
+音译	Translittérer
+按含义翻译	Traduire le sens
+文学	Littérature
+哲学	Philosophie
+人文社科	Sciences humaines et sociales
+学术	Universitaire
+通用	Général
+退出 Verso	Quitter Verso
+关闭 Verso	Fermer Verso
+导入结果	Résultat de l’importation
+没有符合当前筛选的图书	Aucun livre ne correspond au filtre
+已有请求进行中，可到任务页暂停。	Une requête est en cours. Vous pouvez la mettre en pause dans l’onglet Tâches.
+当前没有运行中的任务。	Aucune tâche en cours.
+正在停止请求…	Arrêt de la requête…
+所选任务已经完成。	La tâche sélectionnée est terminée.
+所选任务的译文均已保存。	Les traductions de la tâche sélectionnée sont déjà enregistrées.
+请切回创建此任务的 ChatGPT 账户后继续。	Pour reprendre, sélectionnez le compte ChatGPT avec lequel cette tâche a été créée.
+请求已取消	Requête annulée
+沿用批次	Utiliser le réglage du lot
+确认翻译批次	Confirmer la traduction par lot
+开始批次	Lancer le lot
+翻译批次已完成	Traduction par lot terminée
+翻译批次已暂停	Traduction par lot mise en pause
+这本 EPUB 没有可跳转的目录书签。	Cet EPUB n’a aucun signet de sommaire.
+跳转到所选	Aller au signet sélectionné
+已有请求进行中。可到任务页暂停。	Une requête est en cours. Vous pouvez la mettre en pause dans l’onglet Tâches.
+开始	Démarrer
+翻译	Traduire
+排序	Tri
+无法读取当前窗口的位置。	Impossible de lire la position de la fenêtre.
+无法切换为全屏。	Impossible de passer en plein écran.
+Windows 无法恢复原来的窗口位置。	Windows n’a pas pu restaurer la position de la fenêtre.
+请提供 HTTPS API 基础地址，或 HTTP 本机地址。地址应包含服务所需的版本路径。	Indiquez une URL de base HTTPS pour l’API ou une adresse HTTP locale. Incluez le chemin de version requis par le service.
+请先填写 API 密钥。	Saisissez d’abord une clé API.
+已切换 ChatGPT 账户。请刷新该账户的模型。	Compte ChatGPT changé. Actualisez la liste de ses modèles.
+已连接 ChatGPT	Connecté à ChatGPT
+此应用中符合条件的 AI 请求将计入你的 ChatGPT 计划。你可以在「管理 ChatGPT 用量」查看和管理。	Les requêtes éligibles sont comptabilisées dans votre abonnement ChatGPT. Consultez leur utilisation dans ChatGPT.
+已退出当前 ChatGPT 账户	Compte ChatGPT déconnecté
+刷新已取消	Actualisation annulée
+词汇表已保存	Glossaire enregistré
+类别	Catégorie
+添加词汇条目	Ajouter une entrée au glossaire
+编辑词汇条目	Modifier une entrée du glossaire
+保存条目	Enregistrer l’entrée
+移除词汇条目	Supprimer l’entrée du glossaire
+移除条目	Supprimer l’entrée
+AI 编写／修订词汇表	Créer ou réviser le glossaire avec l’IA
+生成建议	Générer les propositions
+请输入有效的语言代码，例如 zh-Hans 或 en。	Saisissez un code de langue valide, par exemple zh-Hans ou en.
+格式分隔标记已发生变化。请修正标记后再保存。	Les marqueurs de mise en forme ont changé. Corrigez-les avant d’enregistrer.
+译文已保存	Traduction enregistrée
+{0} 次请求	{0} requête(s)
+连接超时。已保存收到并通过检查的译文。	Le délai de connexion a expiré. Les traductions reçues et validées sont enregistrées.
+网络连接中断。已保存收到并通过检查的译文。	La connexion réseau a été interrompue. Les traductions reçues et validées sont enregistrées.
+API 额度或速率已达上限，请查看服务控制台后继续。	Le quota de l’API ou la fréquence maximale de requêtes a été atteint. Consultez le tableau de bord du service avant de reprendre.
+ChatGPT 额度或速率已达上限，请查看 ChatGPT 使用量后继续。	Le quota ChatGPT ou la fréquence maximale de requêtes a été atteint. Consultez l’utilisation de ChatGPT avant de reprendre.
+Verso 的 ChatGPT 用量已达上限，请在 ChatGPT 设置中查看应用用量后继续。	Verso a atteint sa limite d’utilisation de ChatGPT. Consultez l’utilisation de l’application dans les réglages de ChatGPT avant de reprendre.
+结束当前请求。已保存的结果可在下次打开时继续。	Mettre fin à la requête. Vous pourrez reprendre à partir des résultats enregistrés.
+已选 {0} 本	Sélection de {0} livre(s)
+已选 {0} 项	Sélection de {0} tâche(s)
+已删除 {0} 本书。	{0} livre(s) supprimé(s).
+已删除 {0} 本书。{1} 份工作区副本因占用或路径异常而保留。	{0} livre(s) supprimé(s). {1} copie(s) locale(s) conservée(s) car le fichier est occupé ou le chemin est inhabituel.
+已删除 {0} 项任务。	{0} tâche(s) supprimée(s).
+删除书籍	Supprimer les livres
+从 Verso 书库删除所选 {0} 本书及其本地译文、词汇表和任务。原始 EPUB 和导出文件将保留。\n\n{1}	Supprimer {0} livre(s) de la bibliothèque, ainsi que les traductions locales, glossaires et tâches associés. Les EPUB d’origine et les fichiers exportés seront conservés.\n\n{1}
+删除所选 {0} 项任务及其待采用候选。书籍和已保存的译文将保留。\n\n{1}	Supprimer {0} tâche(s) et leurs propositions en attente. Les livres et les traductions enregistrées seront conservés.\n\n{1}
+{0}/{1} 段	{0}/{1} paragraphes
+yyyy 年 MM 月	MMMM yyyy
+批次 {0} · 第 {1}/{2} 本	Lot {0} · livre {1}/{2}
+其他语种（{0}）	Autre langue ({0})
+未标注	Non précisé
+未标注语种	Langue non précisée
+淡紫	Lavande
+墨绿	Vert forêt
+灰调	Gris
+旧韵	Sépia
+草木	Vert sauge
+浅粉	Rose pâle
+天青	Bleu ciel
+日光	Lumière du jour
+暖黄	Jaune chaud
+冰灰	Gris glacé
+黑白	Noir et blanc
+落霞	Crépuscule
+，当前主题	, thème actuel
+打开 Verso	Ouvrir Verso
+无法打开本地工作区	Impossible d’ouvrir l’espace de travail local
+机器翻译	Traduction automatique
+润色版本	Traduction révisée
+采用的候选	Proposition retenue
+导入的双语译文	Traduction importée d’une édition bilingue
+编辑版本	Traduction modifiée
+{0} 段	{0} paragraphe(s)
+账户用量	Utilisation du compte
+部分已翻译	Partiellement traduit
+ChatGPT · 登录账户	ChatGPT · Compte
+Google Antigravity · 官方 CLI	Google Antigravity · CLI officiel
+其他 OpenAI 兼容 API	Autre API compatible avec OpenAI
+使用当前 ChatGPT 账户授予的模型与用量。	Utilisez les modèles et les quotas autorisés par le compte ChatGPT actif.
+请选用支持隔离权限的官方 agy.exe。	Choisissez une version officielle d’agy.exe qui isole les permissions.
+密钥随服务地址保存在此 Windows 用户下。	La clé API est enregistrée pour cette adresse dans ce profil Windows.
+此地址已有保存的密钥。	Une clé est déjà enregistrée pour cette adresse.
+无法读取此地址的密钥。	Impossible de lire la clé associée à cette adresse.
+密钥已保存。请点「刷新模型」验证连接。	Clé enregistrée. Actualisez la liste des modèles pour vérifier la connexion.
+此地址的密钥已移除。	La clé associée à cette adresse a été supprimée.
+正在等待浏览器授权。可在任务页暂停。	En attente de l’autorisation dans le navigateur. Vous pouvez la suspendre dans l’onglet Tâches.
+授权已取消或超时。	L’autorisation a été annulée ou a expiré.
+正在读取可用模型…	Chargement des modèles disponibles…
+当前服务未返回可选模型。	Le service n’a renvoyé aucun modèle.
+{0} 个可用模型。	Modèles disponibles : {0}.
+ChatGPT 已连接 · {0}	ChatGPT connecté · {0}
+ChatGPT 计划 · {0}	Abonnement ChatGPT · {0}
+使用 ChatGPT 登录后可启用在线翻译和审校。离线阅读与编辑可直接使用。	Connectez-vous à ChatGPT pour traduire et réviser en ligne. La lecture et l’édition sont disponibles hors ligne.
+ChatGPT 已登录。请授权套餐用量，以启用翻译与审校。	Compte ChatGPT connecté. Autorisez l’utilisation de l’abonnement pour traduire et réviser.
+ChatGPT 会话已过期，请重新登录。	La session ChatGPT a expiré. Reconnectez-vous.
+ChatGPT 会话将在下一次请求时刷新。	La session ChatGPT sera renouvelée à la prochaine requête.
+无法读取本地 ChatGPT 连接。	Impossible de lire la connexion ChatGPT enregistrée localement.
+输入	Entrée
+输出	Sortie
+EPUB 书籍 (*.epub)	Livres EPUB (*.epub)
+正在导入 EPUB · {0}/{1}	Importation EPUB · {0}/{1}
+逐本调整	Options par livre
+上次退出前未完成	Interrompu à la session précédente
+已保留写入的段落	Les paragraphes enregistrés ont été conservés.
+翻译未翻译书签（{0}）	Traduire les signets restants ({0})
+译名	Traduction
+这个原文已有条目，请编辑现有条目。	Le terme existe déjà dans le glossaire. Modifiez l’entrée existante.
+词汇建议	Entrées suggérées
+操作未完成（{0}）。	L’opération n’a pas abouti ({0}).
+请在书库选择要翻译的书。	Sélectionnez les livres à traduire dans la bibliothèque.
+模型 ID	Identifiant du modèle
+账户渠道	Utilisation du compte
+版本 {0}	Version {0}
+费用待核对	Coût indisponible
+未选择模型	Aucun modèle sélectionné
+{0}\n{1} 章 · {2} 段 · {3} 段尚无译文	{0}\n{1} chapitres · {2} paragraphes · {3} non traduits
+将向 {0} · {1} 发送{2}。	Verso enverra {2} à {0} · {1}.
+目录中尚无译文的书签标题和本书术语与文风设置	les titres des signets non traduits, le glossaire et les consignes de style du livre
+所选章节	Chapitres sélectionnés
+整本书	Livre entier
+退出全屏	Quitter le plein écran
+导入 EPUB…	Importer un EPUB…
+仅支持 EPUB 文件	Seuls les fichiers EPUB sont pris en charge
+已导入 {0} 本，以下 {1} 项导入失败。	Livres importés : {0}. Éléments en échec : {1}.
+请在设置选择 AI 服务和模型。	Choisissez un service d’IA et un modèle dans les réglages.
+忠实原文	Fidèle à l’original
+自然流畅	Naturel et fluide
+文学表达	Littéraire
+{0} 次请求 · 输入 {1} · 输出 {2} tokens	{0} requêtes · {1} jetons en entrée · {2} en sortie
+查看翻译范围	Vérifier la sélection à traduire
+模型未返回三种完整且不同的表达。	Le modèle a renvoyé moins de trois versions complètes et distinctes.
+选择章节	Choisir les chapitres
+翻译/重译	Traduire / retraduire
+候选译文	Propositions de traduction
+包含在 EPUB 中的内容	Contenu à inclure dans l’EPUB
+主文（原文）	Texte original
+词汇对照表	Glossaire bilingue
+文风	Guide de style
+主文字体偏大	Agrandir le texte principal
+词汇对照表和文风各有一个书末书签。	Le glossaire et le guide de style ont chacun une entrée en fin de sommaire.
+请至少选择一项导出内容。	Choisissez au moins un élément à exporter.
+选择文件夹…	Choisir un dossier…
+语调与文风	Voix et style
+语调	Tonalité
+叙述视角	Point de vue
+句子节奏	Rythme des phrases
+幽默	Humour
+节奏	Cadence
+标志性手法	Procédés caractéristiques
+频率	Fréquence
+空项优先	Champs vides en premier
+显示低频条目	Afficher les entrées rares
+发送术语的最低次数	Occurrences minimales
+中性	Neutre
+备注／使用场景	Notes et contexte
+姓名处理	Traitement des noms
+采用译名	Utiliser la forme traduite
+短语使用频率	Fréquence de l’expression
+很少	Rarement
+有时	Parfois
+经常	Souvent
+译文中的其他旧译名（每行一个）	Autres anciennes graphies dans la traduction (une par ligne)
+同步替换本书此语言的已存译文	Mettre à jour les passages correspondants de cette édition
+请填写原文。	Saisissez un terme source.
+请先暂停本书的翻译，再修改译书资料。	Mettez la traduction de ce livre en pause avant de modifier ses ressources.
+词汇表已保存，已统一 {0} 个段落的译名。	Glossaire enregistré. Terminologie harmonisée dans {0} paragraphes.
+词汇、命名与文风	Glossaire, noms et style
+自动编写词汇表	Créer le glossaire
+分析语调与文风	Analyser la voix et le style
+翻译前审阅	Relire avant de traduire
+译文推敲	Niveau de révision
+低	Faible
+高	Élevé
+沿用本书设置	Suivre le réglage du livre
+提取范围、模型与系列	Périmètre, modèles et série
+仅基于所选章节编写	Utiliser uniquement les chapitres choisis
+不继承	Aucun
+继承同语种的系列词汇与文风	Reprendre les ressources de la série dans cette langue
+审核名称和术语 · {0} · 第 {1} 组	Vérification des noms et termes · {0} · partie {1}
+分析文风 · {0}	Analyse du style · {0}
+采用	Inclure
+出现次数	Occurrences
+审阅译书资料	Relire les ressources de traduction
+采用资料	Utiliser ces ressources
+翻译设置	Paramètres de traduction
+为本书单独设置译前资料	Personnaliser la préparation pour ce livre
+译前资料已暂存，继续任务即可审阅。	Préparation enregistrée. Reprenez la tâche pour la relire.
+已有译名	Graphies existantes
+已审阅	Relu
+待审阅	À relire
+仅待审阅	À relire uniquement
+认可所选条目	Valider l’entrée
+AI编写	Rédiger avec l’IA
+暂停所选等待任务	Mettre en pause les tâches en attente sélectionnées
+尚未发送	Pas encore envoyé
+已暂停 {0} 项等待任务。	{0} tâche(s) en attente mise(s) en pause.
+已保留写入的进度	La progression enregistrée a été conservée
+已加入等待队列。队列已暂停，可在任务页继续。	Tâche ajoutée. Reprenez la file suspendue dans Tâches.
+已将 {0} 项任务加入队列。	{0} tâche(s) ajoutée(s) à la file.
+请先在设置里连接 ChatGPT，再提交任务。	Connectez ChatGPT dans Réglages avant de soumettre une tâche.
+选择可用模型	Choisir un modèle disponible
+请选择可用模型	Choisissez un modèle disponible
+正在使用已配置的模型	Utilisation du modèle configuré
+模型列表不可用。可使用设置中已配置的模型。	La liste est indisponible. Vous pouvez utiliser le modèle configuré dans Réglages.
+无法读取模型。请检查服务设置后刷新。	Impossible de charger les modèles. Vérifiez les réglages du service, puis actualisez la liste.
+沿用批次模型	Utiliser le modèle du lot
+沿用翻译模型	Utiliser le modèle de traduction
+提取模型	Modèle d’extraction du glossaire
+文风模型	Modèle d’analyse du style
+章节范围	Chapitres à traduire
+详细信息	Détails
+已选 {0} / {1} 章	{0} chapitre(s) sélectionné(s) sur {1}
+翻译全部	Tout traduire
+跳过全部	Tout ignorer
+恢复默认选择	Rétablir la sélection par défaut
+封面	Couverture
+书名页	Page de titre
+版权页	Page de copyright
+目录	Table des matières
+题献	Dédicace
+前言	Préface
+注释	Notes
+参考文献	Bibliographie
+正文	Texte principal
+请为《{0}》选择模型。	Choisissez un modèle pour « {0} ».
+请至少选择一个章节。	Sélectionnez au moins un chapitre.
+《{0}》的所选章节均已有译文。	Les chapitres sélectionnés de « {0} » sont déjà traduits.
+《{0}》的所选章节已在队列中。	Les chapitres sélectionnés de « {0} » sont déjà dans la file.
+{0} 章 · {1} 段	{0} chapitre(s) · {1} paragraphe(s)
+任务将加入等待队列，各书的内容只会发送给为其选择的服务。	Les tâches seront mises en file. Le contenu de chaque livre sera envoyé uniquement au service choisi.
+将依次处理所选书籍，各书的内容只会发送给为其选择的服务。	Les livres seront traités dans l’ordre. Chaque livre sera envoyé uniquement au service choisi.
+确认翻译	Confirmer la traduction
+翻译范围	Périmètre de traduction
+开始翻译	Démarrer la traduction
+加入队列	Ajouter à la file
+该词汇表任务已在队列中。	Cette tâche de glossaire est déjà dans la file.
+请选择要编写或继承的资料。	Choisissez les ressources à produire ou à réutiliser.
+词汇建议已暂存，继续任务即可审阅。	Les suggestions de glossaire sont enregistrées. Reprenez la tâche pour les vérifier.
+编写词汇表	Créer un glossaire
+队列已暂停。选中任务后可继续。	La file est suspendue. Sélectionnez une tâche pour reprendre.
+待审校	À réviser
+处理中	En cours
+失败	Échec
+有候选	Proposition
+已修改	Modifié
+对比候选	Comparer
+重试	Réessayer
+翻译此段	Traduire
+重译此段	Retraduire
+取消保留	Annuler le choix
+取消审校	Rouvrir
+完成审校	Valider
+保存位置已变化。	La destination a changé.
+已保存	Enregistré
+保存失败	Échec de l’enregistrement
+完整章节	Chapitres entiers
+共 {0} 段，其中 {1} 段未在正文显示。	{0} paragraphes, dont {1} masqués.
+跳过已有候选 {0} 段，排队或处理中 {1} 段。	Ignorer {0} propositions en attente et {1} paragraphes déjà en file ou en cours.
+翻译空白段落并重试失败项	Traduire les paragraphes vides et réessayer les échecs
+为已有译文生成候选（含手改稿）	Proposer une variante pour les traductions existantes, y compris les modifications manuelles
+为已审校译文生成候选	Proposer une variante pour les traductions validées
+为保留原文的段落生成候选	Proposer une traduction des originaux conservés
+确认翻译范围	Confirmer la sélection
+开始 · {0} 段	Démarrer · {0} paragraphes
+所选范围已有候选或已在队列中。	Déjà en file ou en attente de validation.
+已保留原文	Original conservé
+将保留 {0} 段原文，归档 {1} 段已有稿，移除 {2} 个候选。8 秒内可撤销。	Conserver {0} originaux, archiver {1} versions et retirer {2} propositions. Annulation possible pendant 8 secondes.
+请先填写译文。	Saisissez une traduction.
+保留当前译文，自动清空本段 {0} 条历史译文，并移除未采用的候选。可在 8 秒内撤销。	Garder cette traduction et supprimer les {0} versions précédentes et toute proposition non retenue. Annulation possible pendant 8 secondes.
+已完成审校	Validé
+本章已处理完	Chapitre terminé
+撤销	Annuler
+请返回原书及对应语言后撤销。	Revenez au même livre et à la même langue pour annuler.
+已超时或稿件已变化，未覆盖后续编辑。	Délai expiré ou texte modifié depuis. Aucune modification.
+当前译文	Traduction actuelle
+暂无译文	Aucune traduction
+请核对候选的完整性及格式。	Vérifiez le contenu et la mise en forme.
+第 {0} 段 · 对比候选	Paragraphe {0} · Comparer
+采用候选	Adopter
+放弃候选	Rejeter
+历史版本	Versions précédentes
+暂无历史译文	Aucune version précédente
+删除此版本	Supprimer cette version
+已删除	Supprimé
+恢复	Restaurer
+第 {0} 段 · 历史译文	Paragraphe {0} · Historique
+连续滚动	Continu
+逐章滚动	Par chapitre
+自动滚动	Automatique
+仅原文	Original seul
+慢	Lent
+中	Moyen
+快	Rapide
+切换浅色	Mode clair
+切换深色	Mode nuit
+暂停	Pause
+请先从书库打开一本书	Ouvrez un livre de la bibliothèque
+当前范围无匹配段落	Aucun paragraphe correspondant
+搜索段落	Chercher un paragraphe
+搜索章节	Chercher un chapitre
+已选 {0}	{0} sélectionnés
+请选择范围	Sélectionnez une plage
+已选 {0} 段	{0} paragraphes
+已选 {0} 章	{0} chapitres
+翻译所选段落或当前段落	Traduire les paragraphes sélectionnés ou le paragraphe actif
+翻译所选章节或当前页面（本章）	Traduire les chapitres sélectionnés ou le chapitre actif
+保留所选段落或当前段落的原文	Conserver l’original des paragraphes sélectionnés ou du paragraphe actif
+保留所选章节或本章的原文	Conserver l’original des chapitres sélectionnés ou du chapitre actif
+‹ 上一段	‹ Précédent
+‹ 上一章	‹ Précédent
+下一段 ›	Suivant ›
+下一章 ›	Suivant ›
+有待处理候选	Proposition en attente
+候选内容不完整	Proposition incomplète
+数字可能不一致	Vérifier les chiffres
+译文语种可能不符	Vérifier la langue
+本段已有更新，请重新打开核对。	Texte modifié. Rouvrez pour vérifier.
+全屏阅读	Lecture plein écran
+导航	Navigation
+疑似异常	À vérifier
+缩小字号	Réduire la taille
+放大字号	Agrandir la taille
+展开或收起目录	Afficher ou masquer le sommaire
+历史译文	Historique
+显示全部段落	Tous les paragraphes
+列表	Liste
+网格	Grille
+清空	Effacer
+退出	Quitter
+搜索	Chercher
+未找到匹配项	Aucun résultat
+滚动模式	Défilement
+速度	Vitesse
+阅读布局	Disposition
+退出全屏 · Esc	Quitter le plein écran · Échap
+第 {0} 章 · 第 {1} 段	Ch. {0} · § {1}
+第 {0} 章	Chapitre {0}
+{0} · {1}/{2} 段已处理 · {3}	{0} · {1}/{2} traités · {3}
+翻译中 · {0} · {1} / {2} 段已处理	Traduction · {0} · {1}/{2} traités
+翻译结果解析失败，请重试。	Traduction illisible. Réessayez.
+调整分栏宽度	Ajuster les colonnes
+未翻译 {0} 段，导出时保留原文。候选不参与导出。	Les {0} paragraphes non traduits garderont le texte original. Les propositions sont exclues.
+推理强度	Effort de raisonnement
+模型默认	Défaut
+极低	Minimal
+轻度	Faible
+中等	Moyen
+超高	Très élevé
+最高	Max.
+翻页模式	Page par page
+单页	Une page
+双页	Deux pages
+数据保存位置	Emplacement des données
+书库副本、译文和历史、任务进度、词汇表、文风、阅读记录、偏好设置和临时文件随工作区保存。	L’espace contient les copies des livres, les traductions et leurs versions, les tâches, les glossaires, les styles, les positions de lecture, les réglages et les fichiers temporaires.
+取消迁移	Annuler le transfert
+完全退出并重启后迁移至	Au prochain démarrage, transférer vers
+任务不会立即中断。请在任务完成后从托盘退出并重新打开。原书、导出文件和加密登录凭据保持原位。	Les tâches continuent. Une fois terminées, quittez Verso depuis la zone de notification puis relancez-le. Les originaux, exports et identifiants chiffrés restent en place.
+校验通过后清理旧数据库、书库和资料副本	Supprimer l’ancienne base et les copies des livres et des ressources après vérification
+重启时迁移	Transférer au redémarrage
+词汇表和文风副本自动同步到工作区下的 Materials 文件夹。	Les copies des glossaires et des styles sont synchronisées dans le dossier Materials de l’espace de travail.
+请选择要暂停的任务。	Sélectionnez la tâche à suspendre.
+智能调节	Adaptatif
+速度优先	Rapidité
+质量优先	Qualité
+均衡	Équilibré
+审核名称和术语 · {0} · {1}/{2} 组 · {3} 条	Glossaire · {0} · {1}/{2} groupes · {3} entrées
+核对译名分歧 · {0} · {1} 条	Vérification des traductions divergentes · {0} · {1} entrées
+补齐缺失译名 · {0} · {1} 条	Traductions manquantes · {0} · {1} entrées
+译后编写并保存	Créer et enregistrer après traduction
+生成后自动保存。点击「全部应用」才修改已有译文。	Enregistrement automatique. Cliquez sur Tout appliquer pour modifier les traductions existantes.
+译后编写时，先使用已有词表翻译，再按所选范围提取词条。取消勾选可在译前编写。	Utilisez d’abord le glossaire existant, puis extrayez les entrées du périmètre choisi. Décochez pour créer le glossaire avant traduction.
+全部应用	Tout appliquer
+对本书当前语言的全部译文统一已知译名，保留原文段落不变。	Harmoniser les variantes connues de cette édition sans toucher aux passages conservés en version originale.
+显示已收起条目	Afficher les entrées archivées
+AI 已保存	Enregistré par IA
+已收起	Archivé
+仅 AI 编写	Entrées IA uniquement
+编写并保存	Créer et enregistrer
+没有可安全替换的旧译名，译文未变。	Aucune correspondance sûre. Traductions inchangées.
+本地精简	Épurer localement
+恢复 {0} 条	Restaurer {0} entrées
+本地筛选整本书的词条，包括旧版批量审阅的记录。只收起，不删除，不改译文。	Filtrer localement ce livre, y compris les entrées validées en bloc dans les anciennes versions. Archivage sans suppression ni modification du texte.
+没有需要收起的条目。	Aucune entrée à archiver.
+已收起 {0} 条，译文未变。	{0} entrées archivées. Traductions inchangées.
+撤销词表修改	Annuler la modification
+导出词汇表 JSON	Exporter le glossaire JSON
+使用规则	Règles
+＋ 新增词条	＋ Ajouter
+工作区	Espace de travail
+词条分类	Catégories
+收录策略	Critères
+搜索原词、译名、别名…	Rechercher un terme, un alias…
+批量采用	Adopter la sélection
+移入候选池	Mettre de côté
+忽略	Ignorer
+全选当前结果	Tout sélectionner
+原词 / 分类	Terme / catégorie
+出现	Fréq.
+状态	État
+暂无匹配词条	Aucune entrée
+上一条	Précédent
+下一条	Suivant
+词条详情	Détails
+采用并继续	Valider et continuer
+统一译名	Traduction retenue
+上一处	Occurrence précédente
+下一处	Occurrence suivante
+编辑词条	Modifier
+优先级	Priorité
+出现次数 ↓	Fréq. ↓
+跨章数 ↓	Chapitres ↓
+原词 A–Z	Mot A–Z
+全部原因	Tous les motifs
+译名冲突	Conflit
+缺少译名	Manquant
+需要确认	À vérifier
+已采用	Adopté
+候选池	Réserve
+已忽略	Ignoré
+全部词条	Tout
+人物	Personnes
+地名	Lieux
+机构	Institutions
+书刊与作品	Œuvres
+专业概念	Concepts
+固定表达	Expressions
+其他名称	Autres noms
+{0} 个词条	{0} entrées
+已启用词汇表	Glossaire actif
+词汇表已停用	Glossaire inactif
+显示 {0} / {1} 条	{0} / {1} entrées
+恢复整类翻译	Rétablir le groupe
+整类保留原文	Garder les originaux
+保存译名	Enregistrer
+出现 {0} 次 · 分布于 {1} 章	{0} occurrences · {1} chapitres
+书中语境	Contexte
+暂无匹配段落	Aucun passage
+已选 {0} 条	{0} sélection
+请先填写译名。	Indiquez la traduction.
+只同步勾选的段落。全部取消勾选可仅保存词表。	Seuls les passages cochés changeront. Décochez tout pour enregistrer uniquement le glossaire.
+预览译文同步	Aperçu des modifications
+「{0}」共 {1} 条，包含筛选之外的词条。保留之前的译名，可随时恢复。	{0} · {1} entrées, même hors filtre. Les traductions antérieures peuvent être rétablies.
