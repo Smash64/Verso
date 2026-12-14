@@ -38,10 +38,15 @@ sealed partial class Workspace
         search.TextChanged+=(_,_)=>Refresh();Refresh();
         void Write(bool apply)
         {
+            var current=SheetFor(b,target);
+            var stale=current.Voice!=sheet.Voice || !current.Terms.Select(t=>t.Source).SequenceEqual(sheet.Terms.Select(t=>t.Source));
+            if(stale)throw new InvalidOperationException("词汇表已更新，请重新打开词汇表后保存。");
             var changes=entries.Where(x=>x.Active).SelectMany(x=>(x.Aliases??[]).Append(x.Source)
                 .Where(old=>old!=x.Target).Select(old=>new TermChange(x.Source,old,x.Target))).ToArray();
-            var affected=store.SaveBookMaterial(b,target,new Sheet(entries.ToArray(),voice.Text??""),
+            var next=new Sheet(entries.ToArray(),voice.Text??"");
+            var affected=store.SaveBookMaterial(b,target,next,
                 apply&&changes.Length>0?new GlossaryRevision(changes,true):null);
+            sheet=next;
             Say(apply?$"已统一 {affected.Count} 个段落":"词汇表和文风已保存");Refresh();
         }
         void Update()
@@ -69,13 +74,15 @@ sealed partial class Workspace
         var original=SheetFor(b,target);
         var edition=store.ReadEdition(b.Id,target);
         var pairs=b.Chapters.SelectMany(c=>c.Paragraphs).Where(p=>edition.ContainsKey(p.Id))
-            .Select(p=>new MaterialPair(p.Text,p.DisplayDraft(edition[p.Id]))).ToArray();
+            .ToDictionary(p=>p.Id,p=>new MaterialPair(p.Text,p.DisplayDraft(edition[p.Id])));
         var parts=GlossaryPlan.Create(b.Chapters,GlossaryKinds.All,ct);
         var pages=parts.ToDictionary(part=>part.Page);
         GlossaryQuery Prepare(TranslationPreparation.Excerpt page,IEnumerable<PreparedEntry> prior)
         {
-            var examples=pairs.Where(p=>page.Text.Contains(p.Original,StringComparison.Ordinal)).Take(16).ToArray();
-            return GlossaryPlan.Query(pages[page],b,target,0,original.Glossary,examples);
+            var examples=page.ParagraphIds.Where(pairs.ContainsKey).Select(id=>pairs[id]).Where(p=>p.Original.Length+p.Translation.Length<=1600).Take(10).ToArray();
+            var reference=string.Join("\n",original.Terms.Where(t=>t.Active&&page.Text.Contains(t.Source,StringComparison.OrdinalIgnoreCase))
+                .Take(60).Select(t=>$"{t.Source} → {t.Target}"));
+            return GlossaryPlan.Query(pages[page],b,target,0,reference,examples);
         }
         GlossaryScan scan=new();
         await GlossaryAudit.RunAsync(parts.Select(part=>part.Page),GlossaryKinds.All,scan,()=>job.Service.Service==2?1:3,

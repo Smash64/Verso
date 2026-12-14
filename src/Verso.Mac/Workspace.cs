@@ -24,6 +24,7 @@ sealed partial class Workspace : Window
     readonly Border top;
     BookDocument? book;
     int chapter, tab, filter;
+    string? anchor;
     double font;
     string lang = "zh-Hans";
     Action? save;
@@ -126,14 +127,41 @@ sealed partial class Workspace : Window
     Control Library()
     {
         var search=Field("","搜索书名或作者"); search.Width=270;
-        var list=new ListBox{Background=Brushes.Transparent};
+        var list=new ListBox{Background=Brushes.Transparent,SelectionMode=SelectionMode.Multiple|SelectionMode.Toggle};
         list.ItemTemplate=new FuncDataTemplate<BookSummary>((b,_)=>Card(Split("*,Auto",
             Column(Label(b.Title,19,true),Label(b.Author+"   ·   "+b.SourceLanguage)),Button("打开工作台",()=>Open(store.OpenBook(b.Id)),true))));
         list.DoubleTapped+=(_,_)=>Safe(()=>{if(list.SelectedItem is BookSummary b) Open(store.OpenBook(b.Id));});
         var books=store.ListBooks();
         void Refresh()=>list.ItemsSource=books.Where(b=>(b.Title+" "+b.Author).Contains(search.Text??"",StringComparison.OrdinalIgnoreCase)).ToArray();
         search.TextChanged+=(_,_)=>Refresh(); Refresh();
-        return Below(Column(Split("*,Auto,Auto",Label("书库  ·  "+books.Count,22,true),search,Button("＋ 导入 EPUB",()=>Run(Import),true)),new Separator()),
+        var to=Select(names,0,_=>{});
+        var selected=Label("点击书目可多选");
+        BookSummary[] Selection()=>list.SelectedItems?.OfType<BookSummary>().ToArray()??[];
+        list.SelectionChanged+=(_,_)=>selected.Text=$"已选 {Selection().Length} 本";
+        void Translate()
+        {
+            if(string.IsNullOrEmpty(config.Model)){ShowTab(4);Say("请先设置翻译模型");return;}
+            var items=Selection();
+            if(items.Length==0){Say("请先选择要翻译的书");return;}
+            foreach(var item in items)Enqueue(new(item.Id,item.Title,languages[to.SelectedIndex],"全书",-1,null,config));
+            ShowTab(3);
+        }
+        async Task Remove()
+        {
+            var ids=Selection().Select(x=>x.Id).ToHashSet();
+            if(ids.Count==0)return;
+            var dialog=new Window{Title="从书库删除",Width=430,Height=175,WindowStartupLocation=WindowStartupLocation.CenterOwner};
+            dialog.Content=Card(Column(Label($"删除 {ids.Count} 本书的本地副本和译文？原始 EPUB 将保留。",16),
+                Row(Button("取消",()=>dialog.Close(false)),Button("删除",()=>dialog.Close(true),true))));
+            if(!await dialog.ShowDialog<bool>(this))return;
+            if(running!=null&&ids.Contains(running.BookId)){Say("请先暂停这些书的任务");return;}
+            store.DeleteLibraryBooks(ids); jobs.RemoveAll(j=>ids.Contains(j.BookId));Persist();
+            if(book!=null&&ids.Contains(book.Id))book=null;
+            ShowTab(0);
+        }
+        var actions=Row(selected,to,Button("翻译",Translate,true),Button("删除",()=>Run(Remove)));
+        return Below(Column(Split("*,Auto",Label("书库  ·  "+books.Count,22,true),Button("＋ 导入 EPUB",()=>Run(Import),true)),
+            Split("Auto,*,Auto",search,new Border(),actions),new Separator()),
             books.Count==0?Card(Label("导入一本 EPUB，开始翻译与对照阅读。",18)):list);
     }
     async Task Import()
@@ -180,9 +208,16 @@ sealed partial class Workspace : Window
         });
         var list=new ListBox{ItemsSource=b.Chapters[chapter].Paragraphs.Where(Match).ToArray(),Background=Brushes.White};
         list.ItemTemplate=new FuncDataTemplate<BookParagraph>((p,_)=>Paragraph(b,target,p,data.GetValueOrDefault(p.Id),notes.GetValueOrDefault(p.Id)??new()));
+        if(anchor!=null)
+        {
+            var index=b.Chapters[chapter].Paragraphs.ToList().FindIndex(x=>x.Id==anchor);
+            anchor=null;
+            if(index>=0)Dispatcher.UIThread.Post(()=>list.ScrollIntoView(index),DispatcherPriority.Loaded);
+        }
         var header=Split("*,*",Label("原文  ·  "+b.SourceLanguage,16,true),Label("译文  ·  "+target,16,true));
         header.Margin=new Thickness(14,4,8,10);
-        return Below(bar,Split("208,10,*",Card(Below(Label("章节",17,true),sidebar),9),new GridSplitter{Width=4,Background=Brushes.Transparent},Card(Below(header,list),10)));
+        var chapters=Below(Split("*,Auto",Label("章节",17,true),Button("书签",()=>Run(()=>Bookmarks(b,target,data)))),sidebar);
+        return Below(bar,Split("208,10,*",Card(chapters,9),new GridSplitter{Width=4,Background=Brushes.Transparent},Card(Below(header,list),10)));
     }
 
     Control Paragraph(BookDocument b,string target,BookParagraph p,SavedParagraph? draft,FocusNote note)
@@ -212,10 +247,10 @@ sealed partial class Workspace : Window
         {
             Commit();
             store.FocusChange(b.Id,target,[new(p,action,text,Expected:LocalStore.FocusVersion(draft,note)??"")]);
-            ShowTab(1); Say("已保存");
+            anchor=p.Id;ShowTab(1); Say("已保存");
         }
         edit.GotFocus+=(_,_)=>save=Commit;
-        edit.LostFocus+=(_,_)=>Safe(Commit);
+        edit.LostFocus+=(_,_)=>Safe(()=>{Commit();if(save==Commit)save=null;});
         var actions=new WrapPanel();
         actions.Children.Add(Button("保留原文",()=>Change(FocusAction.Keep)));
         actions.Children.Add(Button("重译",()=>Queue("段落",chapter,p.Id)));
@@ -231,14 +266,27 @@ sealed partial class Workspace : Window
         });
         actions.Children.Add(history);
         var content=Column(edit,state,actions);content.Spacing=4;
+        var row=Split("*,*",original,content);
+        actions.Opacity=0;
+        void Reveal()=>actions.Opacity=row.IsPointerOver||row.IsKeyboardFocusWithin?1:0;
+        row.PointerEntered+=(_,_)=>Reveal();row.PointerExited+=(_,_)=>Reveal();
+        row.GotFocus+=(_,_)=>Reveal();row.LostFocus+=(_,_)=>Dispatcher.UIThread.Post(Reveal);
         if(note.Candidate is {} c)
         {
-            var runs=p.TryStructuredDraft(c.Text);
-            var candidate=runs==null?c.Text:BookParagraph.DraftText(runs);
-            content.Children.Add(Label(candidate,font));
-            content.Children.Add(Row(Button("采用候选",()=>Change(FocusAction.Adopt,candidate),true),Button("忽略",()=>Change(FocusAction.Discard))));
+            foreach(var value in new[]{c.Text}.Concat(c.Alternatives??[]).Where(v=>!string.IsNullOrWhiteSpace(v)).Distinct())
+            {
+                var runs=p.TryStructuredDraft(value);
+                var candidate=runs==null?value:BookParagraph.DraftText(runs);
+                content.Children.Add(Label(candidate,font));
+                content.Children.Add(Button("采用候选",()=>{
+                    Commit();
+                    store.FocusChange(b.Id,target,[new(p,FocusAction.Adopt,candidate,Runs:runs,Expected:LocalStore.FocusVersion(draft,note)??"")]);
+                    anchor=p.Id;ShowTab(1);Say("已采用候选译文");
+                },true));
+            }
+            content.Children.Add(Button("忽略",()=>Change(FocusAction.Discard)));
         }
-        return Split("*,*",original,content);
+        return row;
     }
     async Task Export()
     {
@@ -268,8 +316,25 @@ sealed partial class Workspace : Window
     void WriteBook(BookDocument b,string target,string path,EpubExportOptions options)
     {
         var s=SheetFor(b,target);
-        EpubService.Export(b,target,path,store.ReadEdition(b.Id,target),options,supplement:new EpubSupplement(
+        EpubService.Export(b,target,path,store.ReadEdition(b.Id,target),options,Titles(b,target),new EpubSupplement(
             s.Terms.Where(x=>x.Active).Select(x=>new ExportTerm(x.Category,x.Source,x.Target,x.Note)).ToArray(),s.Voice));
+    }
+
+    static string BookmarkKey(BookDocument b,string target)=>$"bookmarks:{b.Id}:{target.ToLowerInvariant()}";
+    Dictionary<string,string> Titles(BookDocument b,string target)=>store.ReadSetting<Dictionary<string,string>>(BookmarkKey(b,target))??new();
+    async Task Bookmarks(BookDocument b,string target,IReadOnlyDictionary<string,SavedParagraph> data)
+    {
+        if(b.Bookmarks.Count==0){Say("本书没有目录书签");return;}
+        var titles=Titles(b,target);
+        var dialog=new Window{Title="书签与目录",Width=520,Height=480,WindowStartupLocation=WindowStartupLocation.CenterOwner};
+        var list=new ListBox{ItemsSource=b.Bookmarks.Select(m=>new string(' ',2*Math.Min(m.Depth,8))+
+            (EpubService.SavedBookmarkTitle(b,m,data,titles)??m.Title)).ToArray(),SelectedIndex=0};
+        dialog.Content=Card(Below(Row(Button("跳转",()=>dialog.Close(true),true),Button("翻译未译书签",()=>{Queue("书签");dialog.Close(false);})),list));
+        if(!await dialog.ShowDialog<bool>(this)||list.SelectedIndex<0)return;
+        var mark=b.Bookmarks[list.SelectedIndex];
+        var index=b.Chapters.ToList().FindIndex(c=>c.Id==mark.ChapterId);
+        if(index<0)return;
+        chapter=index;filter=0;anchor=mark.ParagraphId;store.SaveSetting("chapter:"+b.Id,index);ShowTab(1);
     }
 
     internal async Task CheckAsync(string fixture,string image)
